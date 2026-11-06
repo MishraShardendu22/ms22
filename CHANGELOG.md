@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- PostHog product analytics, sent to the same PostHog Cloud US project as the owner's other sites with `site: "personal"` on every event. Off until `NEXT_PUBLIC_POSTHOG_KEY` is set at build time; `posthog-js` loads when the browser is idle, through the same-origin `/ingest` proxy. No session replay, no heatmaps.
+- Named events: outbound link clicks (GitHub, LinkedIn, project code, live and demo links), resume clicks, email clicks, contact form submissions and detail page views.
+- "Analytics settings" in the footer and a `/privacy` page. Analytics is on by default and off with Global Privacy Control; the choice is stored in the `ghb_analytics_consent` cookie on `mishrashardendu22.is-a.dev`, shared with the owner's other sites.
+
+### Changed
+
+- Ahrefs Web Analytics loads only while analytics is on, after the page is idle, instead of from the document head on every visit.
+
 ## [4.0.0] - 2025-12-10
 
 ### Added
