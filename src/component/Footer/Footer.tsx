@@ -19,6 +19,8 @@ import {
   Users,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { AnalyticsSettings } from "@/component/Analytics/AnalyticsSettings";
 import { ContactFormWrapper } from "@/component/Contact/ContactFormWrapper";
 import {
   GitHubIcon,
@@ -107,6 +109,20 @@ function ColumnHeading({ children }: { children: React.ReactNode }) {
     <h3 className="text-3xl sm:text-4xl font-normal text-[#f3ebdd] font-serif tracking-tight mb-5 sm:mb-7">
       {children}
     </h3>
+  );
+}
+
+function PrivacyLinks() {
+  return (
+    <div className="flex flex-col items-start gap-1">
+      <Link
+        href="/privacy"
+        className="text-sm sm:text-base text-[#8e8374] hover:text-[#d9a55b] underline-offset-4 hover:underline transition-colors"
+      >
+        Privacy
+      </Link>
+      <AnalyticsSettings />
+    </div>
   );
 }
 
@@ -222,6 +238,9 @@ export function FooterSectionMobile() {
           <p>Shardendu Mishra</p>
           <ScrollToTop variant="mobile" />
         </div>
+        <div className="mt-4">
+          <PrivacyLinks />
+        </div>
       </div>
     </footer>
   );
@@ -281,6 +300,8 @@ export function FooterSection() {
             <p className="text-sm sm:text-base lg:text-lg text-[#8e8374]">
               © 2026 Shardendu Mishra. All rights reserved.
             </p>
+
+            <PrivacyLinks />
 
             <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
               <div className="flex items-center gap-2.5 sm:gap-3 text-sm sm:text-base lg:text-lg text-[#b9ae9d]">
