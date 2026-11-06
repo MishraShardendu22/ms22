@@ -57,6 +57,7 @@ export const TextContent = () => {
             <a
               key={key}
               href={link.url}
+              data-analytics-link={key === "resume" ? "resume" : undefined}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#161311] hover:bg-[#1e1a16] border border-[#2f2923] hover:border-[#413930] rounded-md transition-all duration-200 text-xs font-medium text-[#b9ae9d] hover:text-[#f3ebdd]"

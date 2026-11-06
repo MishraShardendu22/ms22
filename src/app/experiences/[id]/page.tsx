@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { TrackDetailView } from "@/component/Analytics/TrackDetailView";
 import { DetailTreeView } from "@/component/DetailTree";
 import {
   experiencesAPI,
@@ -46,6 +47,7 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
   return (
     <main className="flex-1 min-h-screen bg-transparent">
       <DetailTreeView data={treeData} />
+      <TrackDetailView kind="experience" id={id} title={treeData.title} />
     </main>
   );
 }

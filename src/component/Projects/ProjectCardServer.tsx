@@ -24,6 +24,8 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
       {project.project_repository && (
         <Link
           href={project.project_repository}
+          data-analytics-link="project_code"
+          data-analytics-project={project.inline?.id}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-medium bg-[#1e1a16] text-[#b9ae9d] border border-[#2f2923] rounded-md hover:border-[#d9a55b]/40 hover:text-[#d9a55b] transition-colors"
@@ -37,6 +39,8 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
       {project.project_live_link && (
         <Link
           href={project.project_live_link}
+          data-analytics-link="project_live"
+          data-analytics-project={project.inline?.id}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-medium bg-[#1e1a16] text-[#b9ae9d] border border-[#2f2923] rounded-md hover:border-[#d9a55b]/40 hover:text-[#d9a55b] transition-colors"
@@ -50,6 +54,8 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
       {project.project_video && (
         <Link
           href={project.project_video}
+          data-analytics-link="project_demo"
+          data-analytics-project={project.inline?.id}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-medium bg-[#1e1a16] text-[#b9ae9d] border border-[#2f2923] rounded-md hover:border-[#d9a55b]/40 hover:text-[#e6b56c] transition-colors"
@@ -143,6 +149,8 @@ export async function ProjectsDisplayMobile() {
                   {project.project_repository && (
                     <Link
                       href={project.project_repository}
+                      data-analytics-link="project_code"
+                      data-analytics-project={projectId}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-medium bg-[#1e1a16] text-[#b9ae9d] border border-[#2f2923] rounded-md hover:border-[#d9a55b]/40 hover:text-[#d9a55b] transition-colors"
@@ -154,6 +162,8 @@ export async function ProjectsDisplayMobile() {
                   {project.project_live_link && (
                     <Link
                       href={project.project_live_link}
+                      data-analytics-link="project_live"
+                      data-analytics-project={projectId}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-medium bg-[#1e1a16] text-[#b9ae9d] border border-[#2f2923] rounded-md hover:border-[#d9a55b]/40 hover:text-[#d9a55b] transition-colors"
