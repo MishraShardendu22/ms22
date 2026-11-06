@@ -3,8 +3,19 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 
+// Product analytics (docs/ANALYTICS.md). With NEXT_PUBLIC_POSTHOG_KEY set at
+// build time, /ingest/* on this origin is proxied to PostHog Cloud US, so
+// the browser talks only to this site. Without it there is no /ingest.
+const analyticsProxy = Boolean(process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim());
+const POSTHOG_API_HOST = "https://us.i.posthog.com";
+const POSTHOG_ASSET_HOST = "https://us-assets.i.posthog.com";
+
 const nextConfig: NextConfig = {
   output: "standalone",
+  // PostHog's API paths end in a slash (/ingest/e/); Next.js would answer
+  // them with a redirect. redirects() below removes the trailing slash from
+  // every other path, as Next.js does by default.
+  skipTrailingSlashRedirect: analyticsProxy,
   reactCompiler: true,
   turbopack: {
     root: path.resolve(__dirname),
@@ -34,7 +45,7 @@ const nextConfig: NextConfig = {
   async headers() {
     const headerEntries = [
       {
-        source: "/((?!_next).*)",
+        source: "/((?!_next|ingest/).*)",
         headers: [
           {
             key: "Cache-Control",
@@ -121,10 +132,31 @@ const nextConfig: NextConfig = {
     return headerEntries;
   },
   async rewrites() {
-    return [];
+    if (!analyticsProxy) return [];
+    return [
+      {
+        source: "/ingest/static/:path*",
+        destination: `${POSTHOG_ASSET_HOST}/static/:path*`,
+      },
+      {
+        source: "/ingest/array/:path*",
+        destination: `${POSTHOG_ASSET_HOST}/array/:path*`,
+      },
+      {
+        source: "/ingest/:path*",
+        destination: `${POSTHOG_API_HOST}/:path*`,
+      },
+    ];
   },
   async redirects() {
-    return [];
+    if (!analyticsProxy) return [];
+    return [
+      {
+        source: "/:path((?!ingest/).+)/",
+        destination: "/:path",
+        permanent: true,
+      },
+    ];
   },
 };
 
