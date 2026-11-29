@@ -7,7 +7,7 @@
 
 export const PRIMARY_DOMAIN = "mishrashardendu22.dev";
 
-/** The portfolio's previous address, kept for the sibling sites still served there. */
+/** The portfolio's previous address; only the frozen resume showcase is still served there. */
 export const LEGACY_DOMAIN = "mishrashardendu22.is-a.dev";
 
 const rawBaseUrl =
@@ -38,14 +38,12 @@ export const DomainName: string = (() => {
  * at its new host with the env var, or change its default once that host serves.
  */
 export const SUBDOMAINS = {
-  // blog.mishrashardendu22.dev has no TLS certificate yet.
-  blogs: process.env.NEXT_PUBLIC_BLOGS_URL || `https://blogs.${LEGACY_DOMAIN}`,
+  blogs: process.env.NEXT_PUBLIC_BLOGS_URL || `https://blog.${PRIMARY_DOMAIN}`,
   // Frozen resume showcase: stays on this host.
   github:
     process.env.NEXT_PUBLIC_GITHUB_BACKUP_URL ||
     `https://github.${LEGACY_DOMAIN}`,
-  // admin.mishrashardendu22.dev has no TLS certificate yet.
-  admin: process.env.NEXT_PUBLIC_ADMIN_URL || `https://admin.${LEGACY_DOMAIN}`,
+  admin: process.env.NEXT_PUBLIC_ADMIN_URL || `https://admin.${PRIMARY_DOMAIN}`,
   // Holdfast product docs and the Observatory design system site.
   docs:
     process.env.NEXT_PUBLIC_DOCS_URL ||

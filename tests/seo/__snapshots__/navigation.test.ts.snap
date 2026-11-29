@@ -83,7 +83,7 @@ exports[`navigation integrity > keeps navigation links stable 1`] = `
     "name": "Contact",
   },
   {
-    "href": "https://blogs.mishrashardendu22.is-a.dev/read",
+    "href": "https://blog.mishrashardendu22.dev/read",
     "icon": {
       "$$typeof": Symbol(react.forward_ref),
       "render": [Function],

@@ -44,12 +44,12 @@ describe("domain defaults", () => {
     expect(result.sitemap).toBe("https://mishrashardendu22.dev/sitemap.xml");
   });
 
-  it("keeps sibling sites on hosts that serve today", async () => {
+  it("points sibling sites at their live hosts", async () => {
     const { SUBDOMAINS } = await loadDomains();
     expect(SUBDOMAINS).toEqual({
-      blogs: "https://blogs.mishrashardendu22.is-a.dev",
+      blogs: "https://blog.mishrashardendu22.dev",
       github: "https://github.mishrashardendu22.is-a.dev",
-      admin: "https://admin.mishrashardendu22.is-a.dev",
+      admin: "https://admin.mishrashardendu22.dev",
       docs: "https://holdfast-docs.mishrashardendu22.dev",
       design: "https://holdfast-design.mishrashardendu22.dev",
       observatoryCdn: "https://observatory-cdn.mishrashardendu22.dev",
