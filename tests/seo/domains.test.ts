@@ -36,6 +36,14 @@ describe("domain defaults", () => {
     );
   });
 
+  it("points the generated robots.txt at the new sitemap", async () => {
+    await loadDomains();
+    const { default: robots } = await import("@/app/robots");
+    const result = robots();
+    expect(result.host).toBe("https://mishrashardendu22.dev");
+    expect(result.sitemap).toBe("https://mishrashardendu22.dev/sitemap.xml");
+  });
+
   it("keeps sibling sites on hosts that serve today", async () => {
     const { SUBDOMAINS } = await loadDomains();
     expect(SUBDOMAINS).toEqual({
@@ -53,11 +61,23 @@ describe("domain defaults", () => {
     const { BaseURL, SUBDOMAINS } = await loadDomains({
       NEXT_PUBLIC_BASE_URL: "https://example.test/",
       NEXT_PUBLIC_BLOGS_URL: "https://blog.example.test",
+      NEXT_PUBLIC_GITHUB_BACKUP_URL: "https://github.example.test",
+      NEXT_PUBLIC_ADMIN_URL: "https://admin.example.test",
       NEXT_PUBLIC_DOCS_URL: "https://docs.example.test",
+      NEXT_PUBLIC_DESIGN_URL: "https://design.example.test",
+      NEXT_PUBLIC_OBSERVATORY_CDN_URL: "https://cdn.example.test",
+      NEXT_PUBLIC_FROZEN_UI_URL: "https://frozen.example.test",
     });
     expect(BaseURL).toBe("https://example.test");
-    expect(SUBDOMAINS.blogs).toBe("https://blog.example.test");
-    expect(SUBDOMAINS.docs).toBe("https://docs.example.test");
+    expect(SUBDOMAINS).toEqual({
+      blogs: "https://blog.example.test",
+      github: "https://github.example.test",
+      admin: "https://admin.example.test",
+      docs: "https://docs.example.test",
+      design: "https://design.example.test",
+      observatoryCdn: "https://cdn.example.test",
+      frozenUi: "https://frozen.example.test",
+    });
   });
 });
 
@@ -68,26 +88,19 @@ describe("static SEO files", () => {
   // The old root host, not its sibling subdomains such as blogs.<old host>.
   const oldRoot = /(?<![.\w-])mishrashardendu22\.is-a\.dev/;
 
-  it.each(["sitemap.xml", "robots.txt", "llms.txt", "humans.txt"])(
+  it.each(["llms.txt", "humans.txt"])(
     "%s does not name the old portfolio address",
     (name) => {
       expect(read(name)).not.toMatch(oldRoot);
     },
   );
 
-  it("lists only new-domain URLs in sitemap.xml", () => {
-    const locs = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(
-      (match) => match[1],
-    );
-    expect(locs.length).toBeGreaterThan(0);
-    for (const loc of locs) {
-      expect(loc.startsWith("https://mishrashardendu22.dev/")).toBe(true);
-    }
-  });
-
-  it("points robots.txt at the new sitemap", () => {
-    expect(read("robots.txt")).toContain(
-      "Sitemap: https://mishrashardendu22.dev/sitemap.xml",
-    );
-  });
+  // src/app/sitemap.ts and src/app/robots.ts build these from BaseURL. A copy
+  // in public/ would be a second, unserved source that drifts from them.
+  it.each(["sitemap.xml", "robots.txt"])(
+    "%s comes only from the app route, not public/",
+    (name) => {
+      expect(fs.existsSync(path.join(publicDir, name))).toBe(false);
+    },
+  );
 });
