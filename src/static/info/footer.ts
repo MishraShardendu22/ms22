@@ -48,7 +48,7 @@ export const SocialMedia = {
     icon: "Twitter",
   },
   LinkedIn: {
-    url: "https://www.linkedin.com/in/shardendumishra22",
+    url: "https://www.linkedin.com/in/mishrashardendu22/",
     icon: "LinkedIn",
   },
   YouTube: {
@@ -63,7 +63,7 @@ export const SocialMedia = {
 
 export const CodingProfiles = {
   LeetCode: {
-    url: "https://leetcode.com/u/ShardenduMishra22/",
+    url: "https://leetcode.com/u/MishraShardendu22/",
     icon: "LeetCode",
   },
   "GitHub Main": {

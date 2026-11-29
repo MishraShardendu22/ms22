@@ -38,8 +38,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     name: "LinkedIn",
-    username: "@shardendumishra22",
-    url: "https://www.linkedin.com/in/shardendumishra22/",
+    username: "@mishrashardendu22",
+    url: "https://www.linkedin.com/in/mishrashardendu22/",
     category: "social",
     color: "from-blue-600 to-blue-800",
     description: "Professional network and career updates",
@@ -103,8 +103,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   // Coding Platforms
   {
     name: "LeetCode",
-    username: "@ShardenduMishra22",
-    url: "https://leetcode.com/u/ShardenduMishra22/",
+    username: "@MishraShardendu22",
+    url: "https://leetcode.com/u/MishraShardendu22/",
     category: "coding",
     color: "from-yellow-500 to-orange-600",
     description: "Competitive programming and problem solving",

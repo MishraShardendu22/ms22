@@ -7,7 +7,7 @@
 - Systems Lab: https://github.mishrashardendu22.is-a.dev
 - Documentation: https://holdfast-docs.mishrashardendu22.dev
 - GitHub: https://github.com/MishraShardendu22
-- LinkedIn: https://linkedin.com/in/shardendu-mishra
+- LinkedIn: https://www.linkedin.com/in/mishrashardendu22/
 
 ## Primary Sections
 - [Portfolio Homepage](https://mishrashardendu22.dev/) — Interactive developer terminal, featured systems, and live stack metrics.

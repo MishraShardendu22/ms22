@@ -403,7 +403,7 @@ This project is licensed under the MIT License - see the [LICENSE](./LICENSE) fi
 
 - **Email**: <mishrashardendu221@gmail.com>
 - **Website**: [mishrashardendu22.dev](https://mishrashardendu22.dev)
-- **LinkedIn**: [linkedin.com/in/shardendu-mishra](https://linkedin.com/in/shardendu-mishra)
+- **LinkedIn**: [linkedin.com/in/mishrashardendu22](https://www.linkedin.com/in/mishrashardendu22/)
 - **GitHub**: [@MishraShardendu22](https://github.com/MishraShardendu22)
 - **Twitter**: [@Shardendu_M](https://twitter.com/Shardendu_M)
 
