@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The blog and admin panel defaults moved to `blog.mishrashardendu22.dev` and
+  `admin.mishrashardendu22.dev` (both served with TLS now); the old
+  `blogs.`/`admin.mishrashardendu22.is-a.dev` hosts become permanent redirects.
+  Only the frozen GitHub Backup showcase and `shardendu.is-a.dev` stay on is-a.dev.
 - The portfolio moved from `mishrashardendu22.is-a.dev` to `mishrashardendu22.dev`.
   `PRIMARY_DOMAIN`, the Docker and Compose `NEXT_PUBLIC_BASE_URL` defaults,
   `llms.txt`, `humans.txt`, `package.json` and the docs now name the new

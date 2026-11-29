@@ -12,7 +12,7 @@
 
 **Professional portfolio website showcasing software development projects, experience, skills, and certifications.**
 
-[Live Demo](https://mishrashardendu22.dev) • [Blog](https://blogs.mishrashardendu22.is-a.dev/read) • [Admin Panel](https://admin.mishrashardendu22.is-a.dev) • [Backend Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite)
+[Live Demo](https://mishrashardendu22.dev) • [Blog](https://blog.mishrashardendu22.dev/read) • [Admin Panel](https://admin.mishrashardendu22.dev) • [Backend Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite)
 
 </div>
 
@@ -285,8 +285,8 @@ NEXT_PUBLIC_BASE_URL=https://mishrashardendu22.dev
 NEXT_PUBLIC_BACKEND_URL=https://portfolio-backend-2iw4.onrender.com
 
 # Sibling sites (optional; defaults live in src/static/domains.ts)
-# NEXT_PUBLIC_BLOGS_URL=https://blogs.mishrashardendu22.is-a.dev
-# NEXT_PUBLIC_ADMIN_URL=https://admin.mishrashardendu22.is-a.dev
+# NEXT_PUBLIC_BLOGS_URL=https://blog.mishrashardendu22.dev
+# NEXT_PUBLIC_ADMIN_URL=https://admin.mishrashardendu22.dev
 # NEXT_PUBLIC_DOCS_URL=https://holdfast-docs.mishrashardendu22.dev
 # NEXT_PUBLIC_DESIGN_URL=https://holdfast-design.mishrashardendu22.dev
 # NEXT_PUBLIC_GITHUB_BACKUP_URL=https://github.mishrashardendu22.is-a.dev
@@ -320,8 +320,8 @@ This portfolio is part of a complete ecosystem:
 | Project | Technology | Purpose | URL |
 |---------|-----------|---------|-----|
 | **Portfolio** (This repo) | Next.js 16 | Main portfolio website | [mishrashardendu22.dev](https://mishrashardendu22.dev) |
-| **Blog** | Svelte 5 | Technical blog | [blogs.mishrashardendu22.is-a.dev](https://blogs.mishrashardendu22.is-a.dev/read) |
-| **Admin Panel** | Preact | Content management | [admin.mishrashardendu22.is-a.dev](https://admin.mishrashardendu22.is-a.dev) |
+| **Blog** | Svelte 5 | Technical blog | [blog.mishrashardendu22.dev](https://blog.mishrashardendu22.dev/read) |
+| **Admin Panel** | Preact | Content management | [admin.mishrashardendu22.dev](https://admin.mishrashardendu22.dev) |
 | **Backend API** | Go/Fiber | Portfolio REST API | [GitHub Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite) |
 
 ---
