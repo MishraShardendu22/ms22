@@ -143,12 +143,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
     description: "Interactive system design specifications & design system",
   },
   {
-    name: "Observatory Documentation",
+    name: "Holdfast Docs",
     username: SUBDOMAINS.docs.replace(/^https?:\/\//, ""),
     url: SUBDOMAINS.docs,
     category: "projects",
     color: "from-blue-500 to-cyan-600",
-    description: "Comprehensive architecture docs, guides & API specs",
+    description: "Guides and reference for Holdfast, the GitHub backup product",
   },
 ];
 
