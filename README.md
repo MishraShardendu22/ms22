@@ -12,7 +12,7 @@
 
 **Professional portfolio website showcasing software development projects, experience, skills, and certifications.**
 
-[Live Demo](https://mishrashardendu22.is-a.dev) • [Blog](https://blogs.mishrashardendu22.is-a.dev/read) • [Admin Panel](http://admin.mishrashardendu22.is-a.dev) • [Backend Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite)
+[Live Demo](https://mishrashardendu22.dev) • [Blog](https://blogs.mishrashardendu22.is-a.dev/read) • [Admin Panel](https://admin.mishrashardendu22.is-a.dev) • [Backend Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite)
 
 </div>
 
@@ -281,8 +281,14 @@ Create a `.env` file in the root directory with the following variables:
 
 ```env
 # Base URLs
-NEXT_PUBLIC_BASE_URL=https://mishrashardendu22.is-a.dev
+NEXT_PUBLIC_BASE_URL=https://mishrashardendu22.dev
 NEXT_PUBLIC_BACKEND_URL=https://portfolio-backend-2iw4.onrender.com
+
+# Sibling sites (optional; defaults live in src/static/domains.ts)
+# NEXT_PUBLIC_BLOGS_URL=https://blogs.mishrashardendu22.is-a.dev
+# NEXT_PUBLIC_ADMIN_URL=https://admin.mishrashardendu22.is-a.dev
+# NEXT_PUBLIC_DOCS_URL=https://holdfast-docs.mishrashardendu22.dev
+# NEXT_PUBLIC_DESIGN_URL=https://holdfast-design.mishrashardendu22.dev
 
 # GitHub Configuration
 NEXT_PUBLIC_GITHUB_TOKEN=your_github_token_here
@@ -310,9 +316,9 @@ This portfolio is part of a complete ecosystem:
 
 | Project | Technology | Purpose | URL |
 |---------|-----------|---------|-----|
-| **Portfolio** (This repo) | Next.js 16 | Main portfolio website | [mishrashardendu22.is-a.dev](https://mishrashardendu22.is-a.dev) |
+| **Portfolio** (This repo) | Next.js 16 | Main portfolio website | [mishrashardendu22.dev](https://mishrashardendu22.dev) |
 | **Blog** | Svelte 5 | Technical blog | [blogs.mishrashardendu22.is-a.dev](https://blogs.mishrashardendu22.is-a.dev/read) |
-| **Admin Panel** | Preact | Content management | [admin.mishrashardendu22.is-a.dev](http://admin.mishrashardendu22.is-a.dev) |
+| **Admin Panel** | Preact | Content management | [admin.mishrashardendu22.is-a.dev](https://admin.mishrashardendu22.is-a.dev) |
 | **Backend API** | Go/Fiber | Portfolio REST API | [GitHub Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite) |
 
 ---
@@ -393,7 +399,7 @@ This project is licensed under the MIT License - see the [LICENSE](./LICENSE) fi
 **Shardendu Mishra**
 
 - **Email**: <mishrashardendu221@gmail.com>
-- **Website**: [mishrashardendu22.is-a.dev](https://mishrashardendu22.is-a.dev)
+- **Website**: [mishrashardendu22.dev](https://mishrashardendu22.dev)
 - **LinkedIn**: [linkedin.com/in/shardendu-mishra](https://linkedin.com/in/shardendu-mishra)
 - **GitHub**: [@MishraShardendu22](https://github.com/MishraShardendu22)
 - **Twitter**: [@Shardendu_M](https://twitter.com/Shardendu_M)

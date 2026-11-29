@@ -56,9 +56,29 @@ vercel --prod
 ### Custom Domain
 
 1. Go to Project Settings → Domains
-2. Add your domain (e.g., `mishrashardendu22.is-a.dev`)
+2. Add your domain (e.g., `mishrashardendu22.dev`)
 3. Configure DNS records as shown
 4. Wait for SSL certificate provisioning
+5. Set `NEXT_PUBLIC_BASE_URL` to the same `https://` origin. Canonical tags,
+   `sitemap.xml`, `robots.txt`, the RSS feed and JSON-LD are built from it.
+
+### Moving to a new domain
+
+The site moved from `mishrashardendu22.is-a.dev` to `mishrashardendu22.dev`.
+For a move like this:
+
+1. Update `PRIMARY_DOMAIN` in `src/static/domains.ts` and the static files in
+   `public/` (`sitemap.xml`, `robots.txt`, `llms.txt`, `humans.txt`).
+2. Set `NEXT_PUBLIC_BASE_URL` to the new origin and redeploy.
+3. Redirect the old domain to the new one with a permanent (308) redirect that
+   keeps the path, so links and search rankings carry over.
+4. In Google Search Console, add the new domain, submit
+   `https://<new-domain>/sitemap.xml`, and run Change of Address from the old
+   property. The `verification.google` meta tag in `src/app/layout.tsx` and
+   `public/google*.html` are served on every domain, so they verify the new
+   property as well.
+5. Sibling sites in `SUBDOMAINS` keep their own defaults; move each one only
+   when its new host serves with TLS.
 
 ---
 
@@ -152,7 +172,7 @@ pm2 startup
    ```nginx
    server {
        listen 80;
-       server_name mishrashardendu22.is-a.dev;
+       server_name mishrashardendu22.dev;
 
        location / {
            proxy_pass http://localhost:3000;
