@@ -29,7 +29,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
 # Define standard public environment variables with fallbacks for build-time static generation
-ARG NEXT_PUBLIC_BASE_URL="https://mishrashardendu22.is-a.dev"
+ARG NEXT_PUBLIC_BASE_URL="https://mishrashardendu22.dev"
 ARG NEXT_PUBLIC_BACKEND_URL="https://portfolio-backend-2iw4.onrender.com"
 ARG NEXT_PUBLIC_GITHUB_USERNAME="MishraShardendu22"
 ARG NEXT_PUBLIC_LEETCODE_USERNAME="ShardenduMishra22"

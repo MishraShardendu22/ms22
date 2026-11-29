@@ -11,6 +11,7 @@ import {
   Link as LinkIcon,
   Mail,
 } from "lucide-react";
+import { SUBDOMAINS } from "./domains";
 
 export interface NavItem {
   name: string;
@@ -31,7 +32,7 @@ export const NAV_ITEMS: NavItem[] = [
   { name: "Contact", href: "/#contact", icon: Mail },
   {
     name: "Blog",
-    href: "https://blogs.mishrashardendu22.is-a.dev/read",
+    href: `${SUBDOMAINS.blogs.replace(/\/$/, "")}/read`,
     icon: FileText,
   },
 ];

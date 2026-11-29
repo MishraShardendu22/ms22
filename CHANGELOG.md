@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The portfolio moved from `mishrashardendu22.is-a.dev` to `mishrashardendu22.dev`.
+  `PRIMARY_DOMAIN`, the Docker and Compose `NEXT_PUBLIC_BASE_URL` defaults,
+  `llms.txt`, `humans.txt`, `package.json` and the docs now name the new
+  address, so the generated canonical tags, `sitemap.xml` and `robots.txt`
+  point search engines at it. On Vercel, `NEXT_PUBLIC_BASE_URL` overrides
+  `PRIMARY_DOMAIN`: it must be `https://mishrashardendu22.dev` (or unset) for
+  the live output to change.
+- Sibling sites keep explicit defaults for hosts that are live today: the blog,
+  admin panel, Observatory CDN and the GitHub Backup showcase stay on
+  `*.mishrashardendu22.is-a.dev`; docs and the design system now link to
+  `holdfast-docs.mishrashardendu22.dev` and `holdfast-design.mishrashardendu22.dev`.
+  Each still follows its `NEXT_PUBLIC_*_URL` override.
+- The navigation's Blog link is built from `SUBDOMAINS.blogs`, so it follows
+  `NEXT_PUBLIC_BLOGS_URL`.
+- The links page card for the docs site is now "Holdfast Docs", matching what
+  `holdfast-docs.mishrashardendu22.dev` serves.
+
+### Removed
+
+- `public/sitemap.xml` and `public/robots.txt`. They were never served: the
+  `src/app/sitemap.ts` and `src/app/robots.ts` routes take precedence, and the
+  static copies had drifted (10 URLs instead of every detail page, no
+  `Disallow: /api/`). The docs now describe the Search Console steps for the
+  move.
+
 ## [4.0.0] - 2025-12-10
 
 ### Added
