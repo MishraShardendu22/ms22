@@ -68,15 +68,40 @@ The site moved from `mishrashardendu22.is-a.dev` to `mishrashardendu22.dev`.
 For a move like this:
 
 1. Update `PRIMARY_DOMAIN` in `src/static/domains.ts` and the static files in
-   `public/` (`sitemap.xml`, `robots.txt`, `llms.txt`, `humans.txt`).
-2. Set `NEXT_PUBLIC_BASE_URL` to the new origin and redeploy.
+   `public/` that name the site (`llms.txt`, `humans.txt`). `sitemap.xml` and
+   `robots.txt` are not files: `src/app/sitemap.ts` and `src/app/robots.ts`
+   build them from `NEXT_PUBLIC_BASE_URL` (or `PRIMARY_DOMAIN` when it is
+   unset). Do not add copies to `public/`; a test fails if one appears.
+2. Set `NEXT_PUBLIC_BASE_URL` on Vercel to the new origin, or unset it, and
+   redeploy. While it still holds the old origin, canonical tags, the sitemap
+   and robots.txt keep naming the old domain. Check with
+   `curl -s https://<new-domain>/robots.txt | grep -E 'Host|Sitemap'`.
 3. Redirect the old domain to the new one with a permanent (308) redirect that
-   keeps the path, so links and search rankings carry over.
-4. In Google Search Console, add the new domain, submit
-   `https://<new-domain>/sitemap.xml`, and run Change of Address from the old
-   property. The `verification.google` meta tag in `src/app/layout.tsx` and
-   `public/google*.html` are served on every domain, so they verify the new
-   property as well.
+   keeps the path, so `https://<old-domain>/projects` goes to
+   `https://<new-domain>/projects`. Until then the old domain serves full
+   pages whose canonical tag points at the new domain; Google treats that as a
+   cross-domain canonical and usually consolidates on the new URLs, but more
+   slowly.
+4. Google Search Console:
+   1. Add `https://<new-domain>/` as a **URL-prefix** property. The
+      `verification.google` meta tag in `src/app/layout.tsx` and
+      `public/google*.html` are served on every domain, so either verifies it.
+      A **Domain** property (`<new-domain>`, covering `www` and every
+      subdomain) can only be verified with a DNS TXT record at the registrar;
+      the meta tag and HTML file do not work for it.
+   2. In the new property, open Sitemaps and submit
+      `https://<new-domain>/sitemap.xml`. Status should read "Success" with the
+      same number of discovered URLs as `<loc>` entries in the live file.
+   3. Only after step 3's redirect is live, open Settings → Change of address
+      in the old `https://<old-domain>/` property and pick the new property.
+      Both properties must be verified by the same Google account, and the
+      tool checks that the old homepage and a sample of pages redirect
+      permanently to the matching new URL; it fails validation otherwise.
+   4. Use URL Inspection on the new homepage and a few detail pages (for
+      example `/projects/<id>`). "Google-selected canonical" should be the new
+      domain. Request indexing for the homepage.
+   5. Over the following weeks, Pages → Indexed should grow on the new
+      property and shrink on the old one.
 5. Sibling sites in `SUBDOMAINS` keep their own defaults; move each one only
    when its new host serves with TLS.
 

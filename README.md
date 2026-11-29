@@ -261,7 +261,7 @@ MishraShardendu22/
 │   ├── icons/                 # App icons (192x192, 512x512)
 │   ├── favicon.ico            # Favicon
 │   ├── manifest.json          # PWA manifest
-│   ├── robots.txt             # SEO crawler config
+│   ├── llms.txt               # Site summary for LLM crawlers
 │   ├── security.txt           # Security policy
 │   └── *.avif                 # Optimized images
 │
@@ -289,6 +289,9 @@ NEXT_PUBLIC_BACKEND_URL=https://portfolio-backend-2iw4.onrender.com
 # NEXT_PUBLIC_ADMIN_URL=https://admin.mishrashardendu22.is-a.dev
 # NEXT_PUBLIC_DOCS_URL=https://holdfast-docs.mishrashardendu22.dev
 # NEXT_PUBLIC_DESIGN_URL=https://holdfast-design.mishrashardendu22.dev
+# NEXT_PUBLIC_GITHUB_BACKUP_URL=https://github.mishrashardendu22.is-a.dev
+# NEXT_PUBLIC_OBSERVATORY_CDN_URL=https://observatory-cdn.mishrashardendu22.is-a.dev
+# NEXT_PUBLIC_FROZEN_UI_URL=https://shardendu.is-a.dev
 
 # GitHub Configuration
 NEXT_PUBLIC_GITHUB_TOKEN=your_github_token_here
