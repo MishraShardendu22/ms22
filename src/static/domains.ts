@@ -55,7 +55,7 @@ export const SUBDOMAINS = {
     `https://holdfast-design.${PRIMARY_DOMAIN}`,
   observatoryCdn:
     process.env.NEXT_PUBLIC_OBSERVATORY_CDN_URL ||
-    `https://observatory-cdn.${LEGACY_DOMAIN}`,
+    `https://observatory-cdn.${PRIMARY_DOMAIN}`,
   frozenUi:
     process.env.NEXT_PUBLIC_FROZEN_UI_URL || "https://shardendu.is-a.dev",
 } as const;
