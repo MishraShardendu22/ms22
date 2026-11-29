@@ -1,7 +1,7 @@
 # Shardendu Mishra - Portfolio Website
 
 <div align="center">
-  
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.0-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2-blue?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
@@ -91,33 +91,33 @@ A modern, high-performance portfolio website built with Next.js 16 and React 19.
 
 ### Frontend
 
-| Technology | Version | Purpose |
-|-----------|---------|---------|
-| Next.js | 16.0.7 | React framework with App Router |
-| React | 19.2.0 | UI library with concurrent features |
-| TypeScript | 5.0+ | Type-safe development |
-| Tailwind CSS | 4.0+ | Utility-first CSS framework |
-| Anime.js | 4.2.2 | Smooth animations and transitions |
-| Lucide React | 0.556.0 | Modern icon library |
-| Recharts | 3.5.1 | Data visualization for stats |
+| Technology   | Version | Purpose                             |
+| ------------ | ------- | ----------------------------------- |
+| Next.js      | 16.0.7  | React framework with App Router     |
+| React        | 19.2.0  | UI library with concurrent features |
+| TypeScript   | 5.0+    | Type-safe development               |
+| Tailwind CSS | 4.0+    | Utility-first CSS framework         |
+| Anime.js     | 4.2.2   | Smooth animations and transitions   |
+| Lucide React | 0.556.0 | Modern icon library                 |
+| Recharts     | 3.5.1   | Data visualization for stats        |
 
 ### Backend & APIs
 
-| Technology | Purpose |
-|-----------|---------|
-| Go/Fiber | High-performance REST API |
-| MongoDB | NoSQL database for portfolio data |
-| EmailJS | Contact form email delivery |
-| Axios | HTTP client with timeout handling |
+| Technology | Purpose                           |
+| ---------- | --------------------------------- |
+| Go/Fiber   | High-performance REST API         |
+| MongoDB    | NoSQL database for portfolio data |
+| EmailJS    | Contact form email delivery       |
+| Axios      | HTTP client with timeout handling |
 
 ### DevOps & Tools
 
-| Technology | Purpose |
-|-----------|---------|
-| Vercel | Deployment and hosting |
-| Biome | Code linting and formatting |
-| pnpm | Fast package manager |
-| Git | Version control |
+| Technology | Purpose                     |
+| ---------- | --------------------------- |
+| Vercel     | Deployment and hosting      |
+| Biome      | Code linting and formatting |
+| pnpm       | Fast package manager        |
+| Git        | Version control             |
 
 ### External Integrations
 
@@ -215,62 +215,62 @@ pnpm clean
 ```md
 MishraShardendu22/
 ├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── page.tsx           # Home page
-│   │   ├── layout.tsx         # Root layout with metadata
-│   │   ├── globals.css        # Global styles
-│   │   ├── projects/          # Projects pages
-│   │   │   ├── page.tsx       # Projects list
-│   │   │   └── [id]/          # Dynamic project detail
-│   │   ├── experiences/       # Experience pages
-│   │   ├── certificates/      # Certificates pages
-│   │   └── volunteer/         # Volunteer work pages
-│   │
-│   ├── component/             # React components
-│   │   ├── Certificates/      # Certificate cards
-│   │   ├── Error/             # Error states
-│   │   ├── Experience/        # Experience cards
-│   │   ├── Footer/            # Footer component
-│   │   ├── Hero/              # Hero section
-│   │   ├── Loading/           # Loading states
-│   │   ├── Projects/          # Project cards
-│   │   ├── Sidebar/           # Navigation sidebar
-│   │   ├── Skill/             # Skills display
-│   │   ├── Stats/             # GitHub/LeetCode stats
-│   │   ├── Timeline/          # Timeline component
-│   │   ├── UnifiedCard/       # Reusable card component
-│   │   └── Volunteer/         # Volunteer cards
-│   │
-│   ├── lib/                   # Utility libraries
-│   │   ├── metadata.ts        # SEO metadata generation
-│   │   ├── structuredData.ts  # JSON-LD schemas
-│   │   └── fetchStats.ts      # Stats fetching utilities
-│   │
-│   ├── static/                # Static data and APIs
-│   │   ├── data.ts            # Configuration constants
-│   │   ├── api/               # API request functions
-│   │   └── info/              # Static information
-│   │
-│   ├── types/                 # TypeScript type definitions
-│   │   └── stats.ts           # Stats interface types
-│   │
-│   └── hooks/                 # Custom React hooks
-│       └── useAnimeOnMount.ts # Animation hook
+│ ├── app/ # Next.js App Router
+│ │ ├── page.tsx # Home page
+│ │ ├── layout.tsx # Root layout with metadata
+│ │ ├── globals.css # Global styles
+│ │ ├── projects/ # Projects pages
+│ │ │ ├── page.tsx # Projects list
+│ │ │ └── [id]/ # Dynamic project detail
+│ │ ├── experiences/ # Experience pages
+│ │ ├── certificates/ # Certificates pages
+│ │ └── volunteer/ # Volunteer work pages
+│ │
+│ ├── component/ # React components
+│ │ ├── Certificates/ # Certificate cards
+│ │ ├── Error/ # Error states
+│ │ ├── Experience/ # Experience cards
+│ │ ├── Footer/ # Footer component
+│ │ ├── Hero/ # Hero section
+│ │ ├── Loading/ # Loading states
+│ │ ├── Projects/ # Project cards
+│ │ ├── Sidebar/ # Navigation sidebar
+│ │ ├── Skill/ # Skills display
+│ │ ├── Stats/ # GitHub/LeetCode stats
+│ │ ├── Timeline/ # Timeline component
+│ │ ├── UnifiedCard/ # Reusable card component
+│ │ └── Volunteer/ # Volunteer cards
+│ │
+│ ├── lib/ # Utility libraries
+│ │ ├── metadata.ts # SEO metadata generation
+│ │ ├── structuredData.ts # JSON-LD schemas
+│ │ └── fetchStats.ts # Stats fetching utilities
+│ │
+│ ├── static/ # Static data and APIs
+│ │ ├── data.ts # Configuration constants
+│ │ ├── api/ # API request functions
+│ │ └── info/ # Static information
+│ │
+│ ├── types/ # TypeScript type definitions
+│ │ └── stats.ts # Stats interface types
+│ │
+│ └── hooks/ # Custom React hooks
+│ └── useAnimeOnMount.ts # Animation hook
 │
-├── public/                    # Static assets
-│   ├── icons/                 # App icons (192x192, 512x512)
-│   ├── favicon.ico            # Favicon
-│   ├── manifest.json          # PWA manifest
-│   ├── llms.txt               # Site summary for LLM crawlers
-│   ├── security.txt           # Security policy
-│   └── *.avif                 # Optimized images
+├── public/ # Static assets
+│ ├── icons/ # App icons (192x192, 512x512)
+│ ├── favicon.ico # Favicon
+│ ├── manifest.json # PWA manifest
+│ ├── llms.txt # Site summary for LLM crawlers
+│ ├── security.txt # Security policy
+│ └── *.avif # Optimized images
 │
-├── biome.json                 # Biome configuration
-├── next.config.ts             # Next.js configuration
-├── tailwind.config.js         # Tailwind CSS config
-├── tsconfig.json              # TypeScript configuration
-├── package.json               # Dependencies and scripts
-└── README.md                  # This file
+├── biome.json # Biome configuration
+├── next.config.ts # Next.js configuration
+├── tailwind.config.js # Tailwind CSS config
+├── tsconfig.json # TypeScript configuration
+├── package.json # Dependencies and scripts
+└── README.md # This file
 ```
 
 ---
@@ -317,12 +317,12 @@ See `.env.example` for a template with all available options.
 
 This portfolio is part of a complete ecosystem:
 
-| Project | Technology | Purpose | URL |
-|---------|-----------|---------|-----|
-| **Portfolio** (This repo) | Next.js 16 | Main portfolio website | [mishrashardendu22.dev](https://mishrashardendu22.dev) |
-| **Blog** | Svelte 5 | Technical blog | [blog.mishrashardendu22.dev](https://blog.mishrashardendu22.dev/read) |
-| **Admin Panel** | Preact | Content management | [admin.mishrashardendu22.dev](https://admin.mishrashardendu22.dev) |
-| **Backend API** | Go/Fiber | Portfolio REST API | [GitHub Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite) |
+| Project                   | Technology | Purpose                | URL                                                                                           |
+| ------------------------- | ---------- | ---------------------- | --------------------------------------------------------------------------------------------- |
+| **Portfolio** (This repo) | Next.js 16 | Main portfolio website | [mishrashardendu22.dev](https://mishrashardendu22.dev)                                        |
+| **Blog**                  | Svelte 5   | Technical blog         | [blog.mishrashardendu22.dev](https://blog.mishrashardendu22.dev/read)                         |
+| **Admin Panel**           | Preact     | Content management     | [admin.mishrashardendu22.dev](https://admin.mishrashardendu22.dev)                            |
+| **Backend API**           | Go/Fiber   | Portfolio REST API     | [GitHub Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite) |
 
 ---
 

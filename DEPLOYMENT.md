@@ -21,6 +21,7 @@ Vercel is the recommended platform for deploying Next.js applications.
 ### Automatic Deployment
 
 1. **Push to GitHub**
+
    ```bash
    git add .
    git commit -m "deploy: update portfolio"
@@ -189,11 +190,13 @@ pm2 startup
 ### Using Nginx
 
 1. **Build the application**
+
    ```bash
    pnpm build
    ```
 
 2. **Configure Nginx**
+
    ```nginx
    server {
        listen 80;
@@ -211,6 +214,7 @@ pm2 startup
    ```
 
 3. **Start the application**
+
    ```bash
    pnpm start
    ```
@@ -236,6 +240,7 @@ WantedBy=multi-user.target
 ```
 
 Enable and start:
+
 ```bash
 sudo systemctl enable portfolio
 sudo systemctl start portfolio
@@ -292,11 +297,13 @@ CMD ["node", "server.js"]
 ```
 
 2. **Build Docker Image**
+
    ```bash
    docker build -t portfolio:latest .
    ```
 
 3. **Run Container**
+
    ```bash
    docker run -p 3000:3000 --env-file .env portfolio:latest
    ```
@@ -306,7 +313,7 @@ CMD ["node", "server.js"]
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
+version: "3.8"
 
 services:
   portfolio:
@@ -321,6 +328,7 @@ services:
 ```
 
 Run with:
+
 ```bash
 docker-compose up -d
 ```
@@ -379,6 +387,7 @@ NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 ### Build Failures
 
 **Issue**: Build fails with "Module not found"
+
 ```bash
 # Clear cache and reinstall
 rm -rf node_modules .next
@@ -387,6 +396,7 @@ pnpm build
 ```
 
 **Issue**: TypeScript errors
+
 ```bash
 # Run type check
 pnpm type-check
@@ -398,17 +408,20 @@ pnpm lint:fix
 ### Runtime Errors
 
 **Issue**: API calls fail
+
 - Check environment variables are set correctly
 - Verify backend URL is accessible
 - Check CORS configuration
 
 **Issue**: Images not loading
+
 - Verify image paths are correct
 - Check Next.js image domains configuration in `next.config.ts`
 
 ### Performance Issues
 
 **Issue**: Slow page loads
+
 - Enable compression in your web server
 - Verify CDN is configured correctly
 - Check bundle size with `pnpm build`
@@ -417,6 +430,7 @@ pnpm lint:fix
 ### SSL/HTTPS Issues
 
 **Issue**: Mixed content warnings
+
 - Ensure all external resources use HTTPS
 - Check `NEXT_PUBLIC_BASE_URL` uses HTTPS
 
@@ -438,30 +452,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - uses: pnpm/action-setup@v2
         with:
           version: 10
-      
+
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'pnpm'
-      
+          node-version: "20"
+          cache: "pnpm"
+
       - run: pnpm install --frozen-lockfile
-      
+
       - run: pnpm build
         env:
           NEXT_PUBLIC_BASE_URL: ${{ secrets.BASE_URL }}
           NEXT_PUBLIC_BACKEND_URL: ${{ secrets.BACKEND_URL }}
-      
+
       - name: Deploy to Vercel
         uses: amondnet/vercel-action@v25
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
           vercel-org-id: ${{ secrets.ORG_ID }}
           vercel-project-id: ${{ secrets.PROJECT_ID }}
-          vercel-args: '--prod'
+          vercel-args: "--prod"
 ```
 
 ---
@@ -469,6 +483,7 @@ jobs:
 ## Support
 
 For deployment issues:
+
 - Check the [Next.js deployment documentation](https://nextjs.org/docs/deployment)
 - Visit [GitHub Issues](https://github.com/MishraShardendu22/MS22/issues)
 - Email: mishrashardendu221@gmail.com
