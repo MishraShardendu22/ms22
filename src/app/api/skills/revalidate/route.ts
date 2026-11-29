@@ -6,7 +6,7 @@ import { type NextRequest, NextResponse } from "next/server";
  * Can be called by GitHub Actions webhook on commit or by the frontend sync button.
  *
  * Example GitHub Action curl:
- * curl -X POST https://mishrashardendu22.is-a.dev/api/skills/revalidate -H "Authorization: Bearer <SECRET>"
+ * curl -X POST https://mishrashardendu22.dev/api/skills/revalidate -H "Authorization: Bearer <SECRET>"
  */
 export async function POST(req: NextRequest) {
   try {

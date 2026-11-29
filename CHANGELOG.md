@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The portfolio moved from `mishrashardendu22.is-a.dev` to `mishrashardendu22.dev`.
+  `PRIMARY_DOMAIN`, the Docker and Compose `NEXT_PUBLIC_BASE_URL` defaults, the
+  static `sitemap.xml`, `robots.txt`, `llms.txt` and `humans.txt`, `package.json`
+  and the docs now name the new address, so canonical tags, the sitemap and
+  robots.txt point search engines at it.
+- Sibling sites keep explicit defaults for hosts that are live today: the blog,
+  admin panel, Observatory CDN and the GitHub Backup showcase stay on
+  `*.mishrashardendu22.is-a.dev`; docs and the design system now link to
+  `holdfast-docs.mishrashardendu22.dev` and `holdfast-design.mishrashardendu22.dev`.
+  Each still follows its `NEXT_PUBLIC_*_URL` override.
+- The navigation's Blog link is built from `SUBDOMAINS.blogs`, so it follows
+  `NEXT_PUBLIC_BLOGS_URL`.
+
 ## [4.0.0] - 2025-12-10
 
 ### Added

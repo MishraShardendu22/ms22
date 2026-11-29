@@ -1,5 +1,5 @@
 # https://www.robotstxt.org/robotstxt.html
-# Robots.txt for mishrashardendu22.is-a.dev - Main Portfolio Site
+# Robots.txt for mishrashardendu22.dev - Main Portfolio Site
 # Max SEO & AI Agent reach - all crawlers and AI scrapers fully allowed
 
 User-agent: *
@@ -61,10 +61,10 @@ User-agent: SemrushBot
 Allow: /
 
 # Sitemap location
-Sitemap: https://mishrashardendu22.is-a.dev/sitemap.xml
+Sitemap: https://mishrashardendu22.dev/sitemap.xml
 
 # RSS Feed
-Feed: https://mishrashardendu22.is-a.dev/feed.xml
+Feed: https://mishrashardendu22.dev/feed.xml
 
 # Host
-Host: https://mishrashardendu22.is-a.dev
+Host: https://mishrashardendu22.dev

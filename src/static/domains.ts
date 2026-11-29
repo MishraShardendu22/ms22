@@ -1,11 +1,14 @@
 /**
  * Centralized Domain Configuration
  * Single source of truth for all domain names and URLs across the portfolio.
- * To change the domain in the future, simply update PRIMARY_DOMAIN or set NEXT_PUBLIC_BASE_URL.
- * This does NOT hurt SEO because all values are evaluated during SSG/SSR into static HTML.
+ * To change the domain in the future, update PRIMARY_DOMAIN or set NEXT_PUBLIC_BASE_URL.
+ * All values are evaluated during SSG/SSR into static HTML.
  */
 
-export const PRIMARY_DOMAIN = "mishrashardendu22.is-a.dev";
+export const PRIMARY_DOMAIN = "mishrashardendu22.dev";
+
+/** The portfolio's previous address, kept for the sibling sites still served there. */
+export const LEGACY_DOMAIN = "mishrashardendu22.is-a.dev";
 
 const rawBaseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || `https://${PRIMARY_DOMAIN}`;
@@ -29,18 +32,30 @@ export const DomainName: string = (() => {
   }
 })();
 
+/**
+ * Sibling sites. Each default is a full URL for a host that is live today, so a
+ * site that has not moved to PRIMARY_DOMAIN yet keeps its old address. Point one
+ * at its new host with the env var, or change its default once that host serves.
+ */
 export const SUBDOMAINS = {
-  blogs: process.env.NEXT_PUBLIC_BLOGS_URL || `https://blogs.${PRIMARY_DOMAIN}`,
+  // blog.mishrashardendu22.dev has no TLS certificate yet.
+  blogs: process.env.NEXT_PUBLIC_BLOGS_URL || `https://blogs.${LEGACY_DOMAIN}`,
+  // Frozen resume showcase: stays on this host.
   github:
     process.env.NEXT_PUBLIC_GITHUB_BACKUP_URL ||
-    `https://github.${PRIMARY_DOMAIN}`,
-  admin: process.env.NEXT_PUBLIC_ADMIN_URL || `https://admin.${PRIMARY_DOMAIN}`,
-  docs: process.env.NEXT_PUBLIC_DOCS_URL || `https://docs.${PRIMARY_DOMAIN}`,
+    `https://github.${LEGACY_DOMAIN}`,
+  // admin.mishrashardendu22.dev has no TLS certificate yet.
+  admin: process.env.NEXT_PUBLIC_ADMIN_URL || `https://admin.${LEGACY_DOMAIN}`,
+  // Holdfast product docs and the Observatory design system site.
+  docs:
+    process.env.NEXT_PUBLIC_DOCS_URL ||
+    `https://holdfast-docs.${PRIMARY_DOMAIN}`,
   design:
-    process.env.NEXT_PUBLIC_DESIGN_URL || `https://design.${PRIMARY_DOMAIN}`,
+    process.env.NEXT_PUBLIC_DESIGN_URL ||
+    `https://holdfast-design.${PRIMARY_DOMAIN}`,
   observatoryCdn:
     process.env.NEXT_PUBLIC_OBSERVATORY_CDN_URL ||
-    `https://observatory-cdn.${PRIMARY_DOMAIN}`,
+    `https://observatory-cdn.${LEGACY_DOMAIN}`,
   frozenUi:
     process.env.NEXT_PUBLIC_FROZEN_UI_URL || "https://shardendu.is-a.dev",
 } as const;

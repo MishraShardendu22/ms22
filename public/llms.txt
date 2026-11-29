@@ -2,23 +2,23 @@
 > Personal portfolio, projects, skills, certifications, and technical architecture runbooks by Shardendu Mishra.
 
 ## Overview
-- Website: https://mishrashardendu22.is-a.dev
+- Website: https://mishrashardendu22.dev
 - Blog: https://blogs.mishrashardendu22.is-a.dev
 - Systems Lab: https://github.mishrashardendu22.is-a.dev
-- Documentation: https://docs.mishrashardendu22.is-a.dev
+- Documentation: https://holdfast-docs.mishrashardendu22.dev
 - GitHub: https://github.com/MishraShardendu22
 - LinkedIn: https://linkedin.com/in/shardendu-mishra
 
 ## Primary Sections
-- [Portfolio Homepage](https://mishrashardendu22.is-a.dev/) — Interactive developer terminal, featured systems, and live stack metrics.
-- [Projects Index](https://mishrashardendu22.is-a.dev/projects) — Enterprise automation systems, full-stack Next.js applications, and open-source tooling.
-- [Work Experiences](https://mishrashardendu22.is-a.dev/experiences) — Professional software engineering roles, architecture achievements, and engineering impact.
-- [Agent Skills & Runbooks](https://mishrashardendu22.is-a.dev/skills) — Standardized agent skill runbooks (`SKILL.md`) for Antigravity, Claude Code, and Cursor.
-- [CLI Quick-Install Hub](https://mishrashardendu22.is-a.dev/skills/cli) — One-line shell and PowerShell commands to pull agent skills directly into autonomous workspaces.
-- [Certificates](https://mishrashardendu22.is-a.dev/certificates) — Technical certifications and verified cloud/systems credentials.
-- [Community & Volunteering](https://mishrashardendu22.is-a.dev/volunteer) — Open-source mentorship, community events, and tech community contributions.
-- [Contact Channels](https://mishrashardendu22.is-a.dev/contact) — Direct communication channels, verification proofs, and developer contact form.
-- [Quick Links](https://mishrashardendu22.is-a.dev/links) — Consolidated social, repository, and platform links.
+- [Portfolio Homepage](https://mishrashardendu22.dev/) — Interactive developer terminal, featured systems, and live stack metrics.
+- [Projects Index](https://mishrashardendu22.dev/projects) — Enterprise automation systems, full-stack Next.js applications, and open-source tooling.
+- [Work Experiences](https://mishrashardendu22.dev/experiences) — Professional software engineering roles, architecture achievements, and engineering impact.
+- [Agent Skills & Runbooks](https://mishrashardendu22.dev/skills) — Standardized agent skill runbooks (`SKILL.md`) for Antigravity, Claude Code, and Cursor.
+- [CLI Quick-Install Hub](https://mishrashardendu22.dev/skills/cli) — One-line shell and PowerShell commands to pull agent skills directly into autonomous workspaces.
+- [Certificates](https://mishrashardendu22.dev/certificates) — Technical certifications and verified cloud/systems credentials.
+- [Community & Volunteering](https://mishrashardendu22.dev/volunteer) — Open-source mentorship, community events, and tech community contributions.
+- [Contact Channels](https://mishrashardendu22.dev/contact) — Direct communication channels, verification proofs, and developer contact form.
+- [Quick Links](https://mishrashardendu22.dev/links) — Consolidated social, repository, and platform links.
 
 ## Core Technical Skills
 - Languages: TypeScript, JavaScript, Go, Python, SQL, HTML5, CSS3/Tailwind
@@ -27,5 +27,5 @@
 - AI & Agentic: Antigravity CLI, Claude Code, Cursor, LLM tool integration, Vector search
 
 ## Sitemaps & Discovery
-- [XML Sitemap](https://mishrashardendu22.is-a.dev/sitemap.xml)
-- [Robots.txt](https://mishrashardendu22.is-a.dev/robots.txt)
+- [XML Sitemap](https://mishrashardendu22.dev/sitemap.xml)
+- [Robots.txt](https://mishrashardendu22.dev/robots.txt)
