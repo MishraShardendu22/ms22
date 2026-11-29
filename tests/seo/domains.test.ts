@@ -52,7 +52,7 @@ describe("domain defaults", () => {
       admin: "https://admin.mishrashardendu22.is-a.dev",
       docs: "https://holdfast-docs.mishrashardendu22.dev",
       design: "https://holdfast-design.mishrashardendu22.dev",
-      observatoryCdn: "https://observatory-cdn.mishrashardendu22.is-a.dev",
+      observatoryCdn: "https://observatory-cdn.mishrashardendu22.dev",
       frozenUi: "https://shardendu.is-a.dev",
     });
   });
