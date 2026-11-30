@@ -31,7 +31,7 @@
   ],
   "engines": {
     "node": ">=22.13.0",
-    "pnpm": ">=10.0.0"
+    "pnpm": ">=12.0.0"
   },
   "scripts": {
     "dev": "next dev",
@@ -74,5 +74,5 @@
     "typescript": "^7.0.2",
     "vitest": "^5.1.1"
   },
-  "packageManager": "pnpm@10.34.9"
+  "packageManager": "pnpm@12.23.0"
 }

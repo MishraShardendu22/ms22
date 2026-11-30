@@ -43,7 +43,7 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 ### Prerequisites
 
 - Node.js 20.0.0+
-- pnpm 10.0.0+
+- pnpm 12.0.0+
 - Git
 
 ### Local Development

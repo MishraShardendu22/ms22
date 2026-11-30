@@ -258,7 +258,7 @@ sudo systemctl start portfolio
 FROM node:20-alpine AS base
 
 # Install pnpm
-RUN npm install -g pnpm@10
+RUN npm install -g pnpm@12
 
 # Dependencies stage
 FROM base AS deps
