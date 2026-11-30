@@ -13,7 +13,7 @@ export const SocialLinks = {
     icon: GitHubIcon,
   },
   LinkedIn: {
-    url: "https://www.linkedin.com/in/shardendumishra22",
+    url: "https://www.linkedin.com/in/mishrashardendu22/",
     icon: LinkedInIcon,
   },
   Instagram: {

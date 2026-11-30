@@ -42,8 +42,8 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 ### Prerequisites
 
-- Node.js 20.0.0+
-- pnpm 10.0.0+
+- Node.js 22.22.2+ on 22.x, 24.15.0+ on 24.x, or 26+ (the range jsdom supports)
+- pnpm 12.0.0+
 - Git
 
 ### Local Development
@@ -159,21 +159,26 @@ feat(component): brief description of changes
 
 ```markdown
 ## Description
+
 Brief description of changes
 
 ## Type of Change
+
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Breaking change
 - [ ] Documentation update
 
 ## Testing
+
 How has this been tested?
 
 ## Screenshots (if applicable)
+
 Add screenshots for UI changes
 
 ## Checklist
+
 - [ ] Code follows project style guidelines
 - [ ] Self-review completed
 - [ ] Documentation updated
@@ -225,6 +230,7 @@ src/component/
 ## Questions?
 
 Feel free to:
+
 - Open an issue for questions
 - Reach out via email: mishrashardendu221@gmail.com
 - Check existing discussions

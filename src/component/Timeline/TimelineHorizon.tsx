@@ -134,7 +134,7 @@ export const TimelineHorizon = ({
       const effectiveEnd = exp.end_date ? exp.endMonth : now;
       const endIndex = getMonthIndex(effectiveEnd);
 
-      const safeStart = startIndex >= 0 ? startIndex : 0;
+      const safeStart = Math.max(startIndex, 0);
       const safeEnd = endIndex >= 0 ? endIndex : totalMonths - 1;
 
       const left = safeStart * monthWidth + 12;

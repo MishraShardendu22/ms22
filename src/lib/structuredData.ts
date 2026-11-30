@@ -149,10 +149,10 @@ export function generateProfilePageSchema() {
       sameAs: [
         "https://github.com/MishraShardendu22",
         "https://github.com/ShardenduMishra22",
-        "https://www.linkedin.com/in/shardendumishra22/",
+        "https://www.linkedin.com/in/mishrashardendu22/",
         "https://x.com/Shardendu_M",
         "https://www.instagram.com/mishrashardendu22/",
-        "https://leetcode.com/u/ShardenduMishra22/",
+        "https://leetcode.com/u/MishraShardendu22/",
         "https://www.reddit.com/user/SouLVaGeTa/",
         "https://t.me/MishraShardendu22",
         "https://www.youtube.com/@Shardendu_Mishra",

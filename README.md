@@ -1,7 +1,7 @@
 # Shardendu Mishra - Portfolio Website
 
 <div align="center">
-  
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.0-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2-blue?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
@@ -91,33 +91,33 @@ A modern, high-performance portfolio website built with Next.js 16 and React 19.
 
 ### Frontend
 
-| Technology | Version | Purpose |
-|-----------|---------|---------|
-| Next.js | 16.0.7 | React framework with App Router |
-| React | 19.2.0 | UI library with concurrent features |
-| TypeScript | 5.0+ | Type-safe development |
-| Tailwind CSS | 4.0+ | Utility-first CSS framework |
-| Anime.js | 4.2.2 | Smooth animations and transitions |
-| Lucide React | 0.556.0 | Modern icon library |
-| Recharts | 3.5.1 | Data visualization for stats |
+| Technology   | Version | Purpose                             |
+| ------------ | ------- | ----------------------------------- |
+| Next.js      | 16.0.7  | React framework with App Router     |
+| React        | 19.2.0  | UI library with concurrent features |
+| TypeScript   | 5.0+    | Type-safe development               |
+| Tailwind CSS | 4.0+    | Utility-first CSS framework         |
+| Anime.js     | 4.2.2   | Smooth animations and transitions   |
+| Lucide React | 0.556.0 | Modern icon library                 |
+| Recharts     | 3.5.1   | Data visualization for stats        |
 
 ### Backend & APIs
 
-| Technology | Purpose |
-|-----------|---------|
-| Go/Fiber | High-performance REST API |
-| MongoDB | NoSQL database for portfolio data |
-| EmailJS | Contact form email delivery |
-| Axios | HTTP client with timeout handling |
+| Technology | Purpose                           |
+| ---------- | --------------------------------- |
+| Go/Fiber   | High-performance REST API         |
+| MongoDB    | NoSQL database for portfolio data |
+| EmailJS    | Contact form email delivery       |
+| Axios      | HTTP client with timeout handling |
 
 ### DevOps & Tools
 
-| Technology | Purpose |
-|-----------|---------|
-| Vercel | Deployment and hosting |
-| Biome | Code linting and formatting |
-| pnpm | Fast package manager |
-| Git | Version control |
+| Technology | Purpose                     |
+| ---------- | --------------------------- |
+| Vercel     | Deployment and hosting      |
+| Biome      | Code linting and formatting |
+| pnpm       | Fast package manager        |
+| Git        | Version control             |
 
 ### External Integrations
 
@@ -212,7 +212,7 @@ pnpm clean
 
 ## 📁 Project Structure
 
-```md
+```text
 MishraShardendu22/
 ├── src/
 │   ├── app/                    # Next.js App Router
@@ -317,12 +317,12 @@ See `.env.example` for a template with all available options.
 
 This portfolio is part of a complete ecosystem:
 
-| Project | Technology | Purpose | URL |
-|---------|-----------|---------|-----|
-| **Portfolio** (This repo) | Next.js 16 | Main portfolio website | [mishrashardendu22.dev](https://mishrashardendu22.dev) |
-| **Blog** | Svelte 5 | Technical blog | [blog.mishrashardendu22.dev](https://blog.mishrashardendu22.dev/read) |
-| **Admin Panel** | Preact | Content management | [admin.mishrashardendu22.dev](https://admin.mishrashardendu22.dev) |
-| **Backend API** | Go/Fiber | Portfolio REST API | [GitHub Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite) |
+| Project                   | Technology | Purpose                | URL                                                                                           |
+| ------------------------- | ---------- | ---------------------- | --------------------------------------------------------------------------------------------- |
+| **Portfolio** (This repo) | Next.js 16 | Main portfolio website | [mishrashardendu22.dev](https://mishrashardendu22.dev)                                        |
+| **Blog**                  | Svelte 5   | Technical blog         | [blog.mishrashardendu22.dev](https://blog.mishrashardendu22.dev/read)                         |
+| **Admin Panel**           | Preact     | Content management     | [admin.mishrashardendu22.dev](https://admin.mishrashardendu22.dev)                            |
+| **Backend API**           | Go/Fiber   | Portfolio REST API     | [GitHub Repo](https://github.com/MishraShardendu22/MishraShardendu22-Backend-PersonalWebsite) |
 
 ---
 
@@ -403,7 +403,7 @@ This project is licensed under the MIT License - see the [LICENSE](./LICENSE) fi
 
 - **Email**: <mishrashardendu221@gmail.com>
 - **Website**: [mishrashardendu22.dev](https://mishrashardendu22.dev)
-- **LinkedIn**: [linkedin.com/in/shardendu-mishra](https://linkedin.com/in/shardendu-mishra)
+- **LinkedIn**: [linkedin.com/in/mishrashardendu22](https://www.linkedin.com/in/mishrashardendu22/)
 - **GitHub**: [@MishraShardendu22](https://github.com/MishraShardendu22)
 - **Twitter**: [@Shardendu_M](https://twitter.com/Shardendu_M)
 

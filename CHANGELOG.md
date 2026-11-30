@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 #### Features
+
 - Dynamic project showcase with filtering and search
 - Professional experience timeline with company logos
 - Comprehensive skills matrix organized by categories
@@ -69,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accessibility features (WCAG 2.1 AA)
 
 #### Technical
+
 - Next.js 16.0.7 with App Router
 - React 19.2.0 with concurrent features
 - TypeScript 5.0+ with strict mode
@@ -85,6 +87,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - EmailJS email service integration
 
 #### Documentation
+
 - Comprehensive README.md with badges and examples
 - CONTRIBUTING.md with development guidelines
 - DEPLOYMENT.md with multi-platform guides
