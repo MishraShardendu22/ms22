@@ -42,7 +42,7 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 ### Prerequisites
 
-- Node.js 20.0.0+
+- Node.js 22.22.2+ on 22.x, 24.15.0+ on 24.x, or 26+ (the range jsdom supports)
 - pnpm 12.0.0+
 - Git
 
