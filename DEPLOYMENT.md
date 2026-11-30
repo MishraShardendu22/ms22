@@ -139,7 +139,7 @@ netlify deploy --prod
 2. **Build Settings**
    - Build command: `pnpm build`
    - Publish directory: `.next`
-   - Node version: `20.0.0`
+   - Node version: `22.22.2` (or newer, see `engines` in package.json)
 
 3. **Environment Variables**
    - Go to Site Settings → Build & Deploy → Environment
@@ -255,7 +255,7 @@ sudo systemctl start portfolio
 1. **Create Dockerfile**
 
 ```dockerfile
-FROM node:20-alpine AS base
+FROM node:22-alpine AS base
 
 # Install pnpm
 RUN npm install -g pnpm@12
@@ -453,13 +453,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Reads the pnpm version from packageManager in package.json
       - uses: pnpm/action-setup@v2
-        with:
-          version: 10
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "pnpm"
 
       - run: pnpm install --frozen-lockfile
