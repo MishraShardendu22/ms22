@@ -212,65 +212,65 @@ pnpm clean
 
 ## 📁 Project Structure
 
-```md
+```text
 MishraShardendu22/
 ├── src/
-│ ├── app/ # Next.js App Router
-│ │ ├── page.tsx # Home page
-│ │ ├── layout.tsx # Root layout with metadata
-│ │ ├── globals.css # Global styles
-│ │ ├── projects/ # Projects pages
-│ │ │ ├── page.tsx # Projects list
-│ │ │ └── [id]/ # Dynamic project detail
-│ │ ├── experiences/ # Experience pages
-│ │ ├── certificates/ # Certificates pages
-│ │ └── volunteer/ # Volunteer work pages
-│ │
-│ ├── component/ # React components
-│ │ ├── Certificates/ # Certificate cards
-│ │ ├── Error/ # Error states
-│ │ ├── Experience/ # Experience cards
-│ │ ├── Footer/ # Footer component
-│ │ ├── Hero/ # Hero section
-│ │ ├── Loading/ # Loading states
-│ │ ├── Projects/ # Project cards
-│ │ ├── Sidebar/ # Navigation sidebar
-│ │ ├── Skill/ # Skills display
-│ │ ├── Stats/ # GitHub/LeetCode stats
-│ │ ├── Timeline/ # Timeline component
-│ │ ├── UnifiedCard/ # Reusable card component
-│ │ └── Volunteer/ # Volunteer cards
-│ │
-│ ├── lib/ # Utility libraries
-│ │ ├── metadata.ts # SEO metadata generation
-│ │ ├── structuredData.ts # JSON-LD schemas
-│ │ └── fetchStats.ts # Stats fetching utilities
-│ │
-│ ├── static/ # Static data and APIs
-│ │ ├── data.ts # Configuration constants
-│ │ ├── api/ # API request functions
-│ │ └── info/ # Static information
-│ │
-│ ├── types/ # TypeScript type definitions
-│ │ └── stats.ts # Stats interface types
-│ │
-│ └── hooks/ # Custom React hooks
-│ └── useAnimeOnMount.ts # Animation hook
+│   ├── app/                    # Next.js App Router
+│   │   ├── page.tsx           # Home page
+│   │   ├── layout.tsx         # Root layout with metadata
+│   │   ├── globals.css        # Global styles
+│   │   ├── projects/          # Projects pages
+│   │   │   ├── page.tsx       # Projects list
+│   │   │   └── [id]/          # Dynamic project detail
+│   │   ├── experiences/       # Experience pages
+│   │   ├── certificates/      # Certificates pages
+│   │   └── volunteer/         # Volunteer work pages
+│   │
+│   ├── component/             # React components
+│   │   ├── Certificates/      # Certificate cards
+│   │   ├── Error/             # Error states
+│   │   ├── Experience/        # Experience cards
+│   │   ├── Footer/            # Footer component
+│   │   ├── Hero/              # Hero section
+│   │   ├── Loading/           # Loading states
+│   │   ├── Projects/          # Project cards
+│   │   ├── Sidebar/           # Navigation sidebar
+│   │   ├── Skill/             # Skills display
+│   │   ├── Stats/             # GitHub/LeetCode stats
+│   │   ├── Timeline/          # Timeline component
+│   │   ├── UnifiedCard/       # Reusable card component
+│   │   └── Volunteer/         # Volunteer cards
+│   │
+│   ├── lib/                   # Utility libraries
+│   │   ├── metadata.ts        # SEO metadata generation
+│   │   ├── structuredData.ts  # JSON-LD schemas
+│   │   └── fetchStats.ts      # Stats fetching utilities
+│   │
+│   ├── static/                # Static data and APIs
+│   │   ├── data.ts            # Configuration constants
+│   │   ├── api/               # API request functions
+│   │   └── info/              # Static information
+│   │
+│   ├── types/                 # TypeScript type definitions
+│   │   └── stats.ts           # Stats interface types
+│   │
+│   └── hooks/                 # Custom React hooks
+│       └── useAnimeOnMount.ts # Animation hook
 │
-├── public/ # Static assets
-│ ├── icons/ # App icons (192x192, 512x512)
-│ ├── favicon.ico # Favicon
-│ ├── manifest.json # PWA manifest
-│ ├── llms.txt # Site summary for LLM crawlers
-│ ├── security.txt # Security policy
-│ └── *.avif # Optimized images
+├── public/                    # Static assets
+│   ├── icons/                 # App icons (192x192, 512x512)
+│   ├── favicon.ico            # Favicon
+│   ├── manifest.json          # PWA manifest
+│   ├── llms.txt               # Site summary for LLM crawlers
+│   ├── security.txt           # Security policy
+│   └── *.avif                 # Optimized images
 │
-├── biome.json # Biome configuration
-├── next.config.ts # Next.js configuration
-├── tailwind.config.js # Tailwind CSS config
-├── tsconfig.json # TypeScript configuration
-├── package.json # Dependencies and scripts
-└── README.md # This file
+├── biome.json                 # Biome configuration
+├── next.config.ts             # Next.js configuration
+├── tailwind.config.js         # Tailwind CSS config
+├── tsconfig.json              # TypeScript configuration
+├── package.json               # Dependencies and scripts
+└── README.md                  # This file
 ```
 
 ---
