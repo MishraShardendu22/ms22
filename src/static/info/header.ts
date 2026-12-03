@@ -4,6 +4,7 @@ import {
   LinkedInIcon,
   ResumeIcon,
   TwitterXIcon,
+  YouTubeIcon,
 } from "@/component/Icons";
 import type { Introduction } from "./types";
 
@@ -15,6 +16,10 @@ export const SocialLinks = {
   LinkedIn: {
     url: "https://www.linkedin.com/in/mishrashardendu22/",
     icon: LinkedInIcon,
+  },
+  YouTube: {
+    url: "https://www.youtube.com/@mishrashardendu22",
+    icon: YouTubeIcon,
   },
   Instagram: {
     url: "https://www.instagram.com/mishrashardendu22/",

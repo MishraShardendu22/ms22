@@ -8,6 +8,7 @@
 - Documentation: https://holdfast-docs.mishrashardendu22.dev
 - GitHub: https://github.com/MishraShardendu22
 - LinkedIn: https://www.linkedin.com/in/mishrashardendu22/
+- YouTube: https://www.youtube.com/@mishrashardendu22
 
 ## Primary Sections
 - [Portfolio Homepage](https://mishrashardendu22.dev/) — Interactive developer terminal, featured systems, and live stack metrics.

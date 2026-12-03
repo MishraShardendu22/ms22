@@ -15,6 +15,7 @@ export const GRID_COLS: Record<number, string> = {
 export const BUTTON_LABELS: Record<string, string> = {
   GitHub: "@MishraShardendu22",
   LinkedIn: "@mishrashardendu22",
+  YouTube: "@mishrashardendu22",
   Instagram: "@mishrashardendu22",
   Twitter: "@Shardendu_M",
   resume: "View Resume",

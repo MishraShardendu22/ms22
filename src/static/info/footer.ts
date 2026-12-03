@@ -52,7 +52,7 @@ export const SocialMedia = {
     icon: "LinkedIn",
   },
   YouTube: {
-    url: "https://www.youtube.com/@Shardendu_Mishra",
+    url: "https://www.youtube.com/@mishrashardendu22",
     icon: "YouTube",
   },
   Instagram: {
