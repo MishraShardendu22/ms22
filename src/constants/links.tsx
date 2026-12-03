@@ -86,8 +86,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     name: "YouTube",
-    username: "@Shardendu_Mishra",
-    url: "https://www.youtube.com/@Shardendu_Mishra",
+    username: "@mishrashardendu22",
+    url: "https://www.youtube.com/@mishrashardendu22",
     category: "social",
     color: "from-red-500 to-red-700",
     description: "Tech tutorials and coding videos",

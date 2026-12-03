@@ -32,7 +32,7 @@ export const SAME_AS_URLS = [
   "https://leetcode.com/u/MishraShardendu22/",
   "https://www.reddit.com/user/SouLVaGeTa/",
   "https://t.me/MishraShardendu22",
-  "https://www.youtube.com/@Shardendu_Mishra",
+  "https://www.youtube.com/@mishrashardendu22",
   SUBDOMAINS.blogs,
   SUBDOMAINS.github,
   SUBDOMAINS.docs,

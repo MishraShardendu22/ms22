@@ -155,7 +155,7 @@ export function generateProfilePageSchema() {
         "https://leetcode.com/u/MishraShardendu22/",
         "https://www.reddit.com/user/SouLVaGeTa/",
         "https://t.me/MishraShardendu22",
-        "https://www.youtube.com/@Shardendu_Mishra",
+        "https://www.youtube.com/@mishrashardendu22",
       ],
       knowsAbout: [
         "Go Programming",
