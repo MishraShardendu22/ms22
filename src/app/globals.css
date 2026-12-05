@@ -746,6 +746,11 @@ p {
   transform: translateY(-50%) translateX(0);
 }
 
+/* The dock draws its own tooltip outside its scroll container (Sidebar.tsx) */
+.dock .nav-tooltip::after {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .nav-tooltip::after {
     display: none;

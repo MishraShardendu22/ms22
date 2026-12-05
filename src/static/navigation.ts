@@ -3,6 +3,7 @@ import {
   Bot,
   Briefcase,
   Clock,
+  Dumbbell,
   FileText,
   FolderGit2,
   GraduationCap,
@@ -17,6 +18,8 @@ export interface NavItem {
   name: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
+  /** Secondary items (socials, contact, blog) sit below the divider in the dock. */
+  secondary?: boolean;
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -28,11 +31,13 @@ export const NAV_ITEMS: NavItem[] = [
   { name: "Volunteer", href: "/volunteer", icon: Heart },
   { name: "Certifications", href: "/certificates", icon: Award },
   { name: "Agent Skills", href: "/skills", icon: Bot },
-  { name: "My Socials", href: "/links", icon: LinkIcon },
-  { name: "Contact", href: "/#contact", icon: Mail },
+  { name: "Gym Progress", href: "/gym", icon: Dumbbell },
+  { name: "My Socials", href: "/links", icon: LinkIcon, secondary: true },
+  { name: "Contact", href: "/#contact", icon: Mail, secondary: true },
   {
     name: "Blog",
     href: `${SUBDOMAINS.blogs.replace(/\/$/, "")}/read`,
     icon: FileText,
+    secondary: true,
   },
 ];
