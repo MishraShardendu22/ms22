@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest";
+import {
+  buildSeries,
+  buildWeekly,
+  canonicalExercise,
+  parseCsv,
+  parseRecords,
+  parseWorkoutLog,
+} from "@/lib/gym";
+
+const HEADER =
+  "date,day,exercise,machine_setting,set_type,set_number,load_kg,load_basis,reps,rir,notes";
+
+describe("parseCsv", () => {
+  it("handles quoted fields with commas and escaped quotes", () => {
+    expect(parseCsv('a,"b, c","say ""hi"""\r\n1,2,3\n')).toEqual([
+      ["a", "b, c", 'say "hi"'],
+      ["1", "2", "3"],
+    ]);
+  });
+});
+
+describe("canonicalExercise", () => {
+  it("maps old names and grip rows to canonical names", () => {
+    expect(canonicalExercise("Chest press")).toBe("Flat chest press");
+    expect(canonicalExercise("Lat pulldown, very-wide grip")).toBe(
+      "Lat pulldown",
+    );
+    expect(canonicalExercise("Seated row")).toBe("Seated cable row");
+    expect(canonicalExercise("Shoulder press")).toBe("Shoulder press");
+  });
+});
+
+describe("parseWorkoutLog", () => {
+  const log = [
+    HEADER,
+    '2026-12-03,Thursday,"Lat pulldown, very-wide grip",,working,1.1,45,machine stack,5,0,',
+    '2026-12-03,Thursday,"Lat pulldown, wide grip",,working,1.2,45,machine stack,4,0,',
+    '2026-12-03,Thursday,"Lat pulldown, close grip",,working,1.3,45,machine stack,4,0,',
+    "2026-12-03,Thursday,Seated knee raises,,working,1,bodyweight,bodyweight,50,0,",
+    "2026-11-01,Sunday,Chest press,3,unspecified,1,18.75,machine stack,10,,",
+    "2026-12-03,Thursday,Chest press,3,working,1,41.25,machine stack,8,0,",
+    "2026-12-03,Thursday,Chest press,3,working,2,41.25,machine stack,9,0,",
+  ].join("\n");
+  const sets = parseWorkoutLog(log);
+
+  it("merges lat pulldown grip rows into one working set", () => {
+    const pulldown = sets.filter((s) => s.exercise === "Lat pulldown");
+    expect(pulldown).toHaveLength(1);
+    expect(pulldown[0]).toMatchObject({ load: 45, reps: 13, setNumber: "1" });
+  });
+
+  it("keeps bodyweight loads as null", () => {
+    const knee = sets.find((s) => s.exercise === "Seated knee raises");
+    expect(knee?.load).toBeNull();
+    expect(knee?.reps).toBe(50);
+  });
+
+  it("builds a per-session top-set series", () => {
+    const chest = buildSeries(sets).find((s) => s.name === "Flat chest press");
+    expect(chest?.points).toEqual([
+      {
+        date: "2026-11-01",
+        topLoad: 18.75,
+        repsAtTop: 10,
+        volume: 187.5,
+        sets: 1,
+      },
+      {
+        date: "2026-12-03",
+        topLoad: 41.25,
+        repsAtTop: 9,
+        volume: 701.25,
+        sets: 2,
+      },
+    ]);
+  });
+
+  it("groups weeks starting on Sunday and fills empty weeks", () => {
+    const weeks = buildWeekly(sets);
+    expect(weeks.map((w) => w.weekStart)).toEqual([
+      "2026-11-01",
+      "2026-11-08",
+      "2026-11-15",
+      "2026-11-22",
+      "2026-11-29",
+    ]);
+    expect(weeks[1]).toEqual({ weekStart: "2026-11-08", volume: 0, sets: 0 });
+  });
+});
+
+describe("parseRecords", () => {
+  it("prettifies exercise ids", () => {
+    const [r] = parseRecords(
+      "exercise,pr_type,load_value,load_unit,reps_or_rounds,date,machine_setting,notes\nchest_press,load_pr,37.5,kg,11,2026-11-29,3,x\n",
+    );
+    expect(r).toMatchObject({
+      exercise: "Flat chest press",
+      load: "37.5",
+      reps: "11",
+    });
+  });
+});

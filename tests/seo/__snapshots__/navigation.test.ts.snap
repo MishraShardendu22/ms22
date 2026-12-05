@@ -67,12 +67,21 @@ exports[`navigation integrity > keeps navigation links stable 1`] = `
     "name": "Agent Skills",
   },
   {
+    "href": "/gym",
+    "icon": {
+      "$$typeof": Symbol(react.forward_ref),
+      "render": [Function],
+    },
+    "name": "Gym Progress",
+  },
+  {
     "href": "/links",
     "icon": {
       "$$typeof": Symbol(react.forward_ref),
       "render": [Function],
     },
     "name": "My Socials",
+    "secondary": true,
   },
   {
     "href": "/#contact",
@@ -81,6 +90,7 @@ exports[`navigation integrity > keeps navigation links stable 1`] = `
       "render": [Function],
     },
     "name": "Contact",
+    "secondary": true,
   },
   {
     "href": "https://blog.mishrashardendu22.dev/read",
@@ -89,6 +99,7 @@ exports[`navigation integrity > keeps navigation links stable 1`] = `
       "render": [Function],
     },
     "name": "Blog",
+    "secondary": true,
   },
 ]
 `;

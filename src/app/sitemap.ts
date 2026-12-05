@@ -93,6 +93,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   });
   addRoute("/links", "monthly", 0.9);
+  addRoute("/gym", "daily", 0.6);
   addRoute("/contact", "yearly", 0.6);
 
   try {
