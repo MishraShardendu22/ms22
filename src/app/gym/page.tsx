@@ -108,7 +108,7 @@ export default async function GymPage() {
             <section className="bg-[#161311] border border-[#2f2923] rounded-2xl p-4">
               <SectionTitle
                 title="Training calendar"
-                note={`Sets logged per day since ${formatShortDate(data.firstDate)}. Hover a day for the count.`}
+                note={`Every day since tracking began on ${formatShortDate(data.firstDate)}. Hover a day for its set count.`}
               />
               <TrainingCalendar
                 setsPerDay={data.setsPerDay}

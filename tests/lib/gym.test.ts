@@ -6,6 +6,7 @@ import {
   parseCsv,
   parseRecords,
   parseWorkoutLog,
+  trainingStats,
 } from "@/lib/gym";
 
 const HEADER =
@@ -99,5 +100,34 @@ describe("parseRecords", () => {
       load: "37.5",
       reps: "11",
     });
+  });
+});
+
+describe("trainingStats", () => {
+  const sets = {
+    "2026-11-22": 10,
+    "2026-11-23": 12,
+    "2026-11-24": 8,
+    "2026-11-30": 6,
+    "2026-12-01": 9,
+    "2026-12-05": 14,
+  };
+
+  it("counts streaks, ignoring an unlogged today", () => {
+    const s = trainingStats(sets, "2026-11-22", "2026-12-06");
+    expect(s).toMatchObject({
+      daysTrained: 6,
+      daysTracked: 15,
+      currentStreak: 1,
+      longestStreak: 3,
+      daysThisWeek: 0,
+    });
+    expect(s.avgSetsPerDay).toBeCloseTo(59 / 6);
+  });
+
+  it("counts this week from Sunday", () => {
+    expect(trainingStats(sets, "2026-11-22", "2026-12-05").daysThisWeek).toBe(
+      3,
+    );
   });
 });

@@ -377,3 +377,71 @@ export async function getGymData(): Promise<GymData | null> {
     return null;
   }
 }
+
+export interface TrainingStats {
+  daysTrained: number;
+  daysTracked: number;
+  currentStreak: number;
+  longestStreak: number;
+  daysThisWeek: number;
+  avgSetsPerDay: number;
+}
+
+function shiftDate(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Consistency numbers for the calendar. The current streak counts back from
+ * today, or from yesterday when today has nothing logged yet (the day isn't over).
+ */
+export function trainingStats(
+  setsPerDay: Record<string, number>,
+  firstDate: string,
+  today: string,
+): TrainingStats {
+  const trained = (d: string) => (setsPerDay[d] ?? 0) > 0;
+  const days = Object.keys(setsPerDay).filter(trained).sort();
+
+  let longest = 0;
+  let run = 0;
+  let prev = "";
+  for (const d of days) {
+    run = prev && shiftDate(prev, 1) === d ? run + 1 : 1;
+    longest = Math.max(longest, run);
+    prev = d;
+  }
+
+  let current = 0;
+  let cursor = trained(today) ? today : shiftDate(today, -1);
+  while (trained(cursor)) {
+    current++;
+    cursor = shiftDate(cursor, -1);
+  }
+
+  const weekday = new Date(`${today}T00:00:00Z`).getUTCDay();
+  let daysThisWeek = 0;
+  for (let i = 0; i <= weekday; i++) {
+    if (trained(shiftDate(today, -i))) daysThisWeek++;
+  }
+
+  const daysTracked = firstDate
+    ? Math.round(
+        (Date.parse(`${today}T00:00:00Z`) -
+          Date.parse(`${firstDate}T00:00:00Z`)) /
+          86_400_000,
+      ) + 1
+    : 0;
+  const totalSets = days.reduce((sum, d) => sum + setsPerDay[d], 0);
+
+  return {
+    daysTrained: days.length,
+    daysTracked,
+    currentStreak: current,
+    longestStreak: longest,
+    daysThisWeek,
+    avgSetsPerDay: days.length ? totalSets / days.length : 0,
+  };
+}
