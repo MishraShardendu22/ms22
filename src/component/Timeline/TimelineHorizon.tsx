@@ -91,6 +91,245 @@ function computeTrackLayout(
   };
 }
 
+type LaneType = ProcessedExperience["type"];
+
+const LANE_THEME: Record<
+  LaneType,
+  {
+    title: string;
+    dot: string;
+    text: string;
+    hoverBorder: string;
+    hoveredCard: string;
+  }
+> = {
+  work: {
+    title: "Work Experience",
+    dot: "bg-[#d9a55b]",
+    text: "text-[#d9a55b]",
+    hoverBorder: "hover:border-[#d9a55b]",
+    hoveredCard:
+      "border-[#d9a55b] shadow-[0_16px_36px_rgba(0,0,0,0.95),0_0_24px_rgba(217,165,91,0.28)] ring-1 ring-[#d9a55b]/40",
+  },
+  volunteer: {
+    title: "Open Source & Community",
+    dot: "bg-[#4caf7d]",
+    text: "text-[#4caf7d]",
+    hoverBorder: "hover:border-[#4caf7d]",
+    hoveredCard:
+      "border-[#4caf7d] shadow-[0_16px_36px_rgba(0,0,0,0.95),0_0_24px_rgba(76,175,125,0.28)] ring-1 ring-[#4caf7d]/40",
+  },
+};
+
+type LayoutMode = "overlap" | "expanded";
+
+interface TimelineLaneProps {
+  type: LaneType;
+  layout: { items: LayoutTrackItem[]; trackCount: number };
+  months: ProcessedTimelineData["months"];
+  monthWidth: number;
+  isMobile: boolean;
+  layoutMode: LayoutMode;
+  onLayoutModeChange: (mode: LayoutMode) => void;
+  hoveredKey: string | null;
+  onHoverChange: (key: string | null) => void;
+  onSelect: (exp: ProcessedExperience) => void;
+}
+
+const LAYOUT_OPTIONS: {
+  mode: LayoutMode;
+  label: string;
+  title: string;
+  Icon: typeof Layers;
+}[] = [
+  {
+    mode: "expanded",
+    label: "Expanded",
+    title: "One row per role",
+    Icon: AlignJustify,
+  },
+  {
+    mode: "overlap",
+    label: "Stacked",
+    title: "Compact stacked view",
+    Icon: Layers,
+  },
+];
+
+/**
+ * One lane of role cards. Each card's text sits in a sticky block, so a
+ * long role keeps its title in view while the timeline scrolls past it.
+ * The lane and cards use overflow-clip, not overflow-hidden, because
+ * overflow-hidden would make them scroll containers and break the sticky.
+ */
+const TimelineLane = ({
+  type,
+  layout,
+  months,
+  monthWidth,
+  isMobile,
+  layoutMode,
+  onLayoutModeChange,
+  hoveredKey,
+  onHoverChange,
+  onSelect,
+}: TimelineLaneProps) => {
+  const theme = LANE_THEME[type];
+  const isOverlap = layoutMode === "overlap";
+  const cardHeight = isMobile ? 52 : 56;
+  const overlapOffset = 30;
+  const trackGap = 8;
+  const paddingY = 12;
+  const { trackCount } = layout;
+
+  const laneHeight =
+    trackCount <= 1
+      ? paddingY * 2 + cardHeight
+      : isOverlap
+        ? paddingY * 2 + (trackCount - 1) * overlapOffset + cardHeight
+        : paddingY * 2 + trackCount * cardHeight + (trackCount - 1) * trackGap;
+
+  return (
+    <div className="mb-8 last:mb-0">
+      <div className="flex items-center justify-between mb-3">
+        <div className="sticky left-1 flex items-center gap-2">
+          <span className={`w-2 h-2 rounded-full ${theme.dot}`} />
+          <h4
+            className={`text-xs font-mono uppercase tracking-widest font-bold ${theme.text}`}
+          >
+            {theme.title}
+          </h4>
+          <span className="text-[11px] font-mono text-[#8e8374]">
+            · {layout.items.length} roles
+          </span>
+        </div>
+        {trackCount > 1 && (
+          <div className="sticky right-1 flex items-center gap-1 p-0.5 rounded-lg bg-[#14110f] border border-[#2f2923]">
+            {LAYOUT_OPTIONS.map(({ mode, label, title, Icon }) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => onLayoutModeChange(mode)}
+                aria-pressed={layoutMode === mode}
+                className={`flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono transition-colors cursor-pointer ${
+                  layoutMode === mode
+                    ? `bg-[#1e1a16] font-bold border border-[#2f2923] ${theme.text}`
+                    : "text-[#8e8374] hover:text-[#f3ebdd] border border-transparent"
+                }`}
+                title={title}
+              >
+                <Icon className="w-3 h-3" />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div
+        style={{ height: `${laneHeight}px` }}
+        className="relative bg-[#100d0b] rounded-xl border border-[#2f2923]/60 overflow-clip transition-[height] duration-300"
+      >
+        {months.map((m, idx) => (
+          <div
+            key={`${type}-grid-${m.year}-${m.month}`}
+            style={{ left: `${idx * monthWidth}px` }}
+            className={`absolute top-0 bottom-0 pointer-events-none border-l ${
+              m.isYearStart ? "border-[#2f2923]/40" : "border-[#2f2923]/15"
+            }`}
+          />
+        ))}
+
+        {layout.items.map((item) => {
+          const top = isOverlap
+            ? paddingY + item.trackIndex * overlapOffset
+            : paddingY + item.trackIndex * (cardHeight + trackGap);
+          const itemKey = `${type}-${item.exp.name}-${item.exp.position}-${item.exp.start_date}`;
+          const isHovered = hoveredKey === itemKey;
+          const zIndex = isHovered ? 50 : isOverlap ? 10 + item.trackIndex : 10;
+
+          return (
+            <button
+              key={itemKey}
+              type="button"
+              onClick={() => onSelect(item.exp)}
+              onMouseEnter={() => onHoverChange(itemKey)}
+              onMouseLeave={() => onHoverChange(null)}
+              onFocus={() => onHoverChange(itemKey)}
+              onBlur={() => onHoverChange(null)}
+              style={{
+                left: `${item.left}px`,
+                width: `${item.width}px`,
+                top: `${top}px`,
+                height: `${cardHeight}px`,
+                zIndex,
+              }}
+              className={`absolute block text-left rounded-xl border bg-[#161311] shadow-md overflow-clip cursor-pointer select-none transition-[border-color,box-shadow,opacity] duration-200 focus-visible:outline-none ${
+                isHovered
+                  ? theme.hoveredCard
+                  : hoveredKey !== null
+                    ? "border-[#2f2923] opacity-60"
+                    : `border-[#2f2923] ${theme.hoverBorder}`
+              }`}
+              title={`${item.exp.position} at ${item.exp.name} (${item.spanText})`}
+            >
+              <span className="sticky left-2 flex w-fit max-w-full items-start gap-2.5 px-3 py-2">
+                <span className="shrink-0 w-7 h-7 rounded-md bg-[#1e1a16] border border-[#2f2923] flex items-center justify-center p-0.5 overflow-hidden">
+                  {item.exp.logo ? (
+                    <Image
+                      src={item.exp.logo}
+                      alt=""
+                      width={22}
+                      height={22}
+                      className="object-contain"
+                      sizes="22px"
+                    />
+                  ) : (
+                    <span
+                      className="text-[10px] font-bold"
+                      style={{ color: item.companyColor }}
+                    >
+                      {item.exp.name.slice(0, 2)}
+                    </span>
+                  )}
+                </span>
+
+                <span className="min-w-0 flex flex-col gap-1 leading-none">
+                  <span className="flex items-center gap-1.5 min-w-0 h-4">
+                    <span className="truncate text-xs font-semibold text-[#f3ebdd]">
+                      {item.exp.position}
+                    </span>
+                    <span
+                      className={`truncate text-[10px] font-mono ${theme.text}`}
+                    >
+                      · {item.exp.name}
+                    </span>
+                    {item.isCurrent && (
+                      <span
+                        className={`shrink-0 w-1.5 h-1.5 rounded-full ${theme.dot} animate-pulse`}
+                        title="Active role"
+                      />
+                    )}
+                  </span>
+                  <span className="truncate text-[10px] font-mono text-[#8e8374]">
+                    {item.spanText}
+                    {item.durationText && (
+                      <span className="text-[#b9ae9d]">
+                        {" "}
+                        · {item.durationText}
+                      </span>
+                    )}
+                  </span>
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 export const TimelineHorizon = ({
   experiences,
   timelineData,
@@ -101,9 +340,7 @@ export const TimelineHorizon = ({
   const [selectedExp, setSelectedExp] = useState<ProcessedExperience | null>(
     null,
   );
-  const [layoutMode, setLayoutMode] = useState<"overlap" | "expanded">(
-    "overlap",
-  );
+  const [layoutMode, setLayoutMode] = useState<LayoutMode>("expanded");
   const [hoveredExpKey, setHoveredExpKey] = useState<string | null>(null);
 
   const workRoles = useMemo(
@@ -159,42 +396,23 @@ export const TimelineHorizon = ({
     [volunteerRoles, getCapsuleLayout],
   );
 
-  const isOverlap = layoutMode === "overlap";
-  const cardHeight = isMobile ? 66 : 72;
-  const overlapOffset = isMobile ? 30 : 34;
-  const trackGap = 8;
-  const paddingY = 12;
-
-  // Calculate dynamic container heights:
-  // In overlapping mode: only small vertical step (overlapOffset) per overlapping item.
-  // In expanded mode: full separate row heights with gap.
-  const computeLaneHeight = (trackCount: number) => {
-    if (trackCount <= 1) return paddingY * 2 + cardHeight;
-    if (isOverlap) {
-      return paddingY * 2 + (trackCount - 1) * overlapOffset + cardHeight;
-    }
-    return paddingY * 2 + trackCount * cardHeight + (trackCount - 1) * trackGap;
-  };
-
-  const workLaneHeight = computeLaneHeight(workLayout.trackCount);
-  const volunteerLaneHeight = computeLaneHeight(volunteerLayout.trackCount);
-
-  // Auto-scroll to Current Month on mount
+  // Open on the most recent activity: put the right edge of the latest
+  // role about one month from the right of the view, so the screen starts
+  // full of cards instead of empty months after the last role ended.
   useEffect(() => {
-    if (!containerRef.current || totalMonths === 0) return;
-    const currentYear = new Date().getFullYear();
-    const currentMonth = new Date().getMonth();
-    const currentIndex = timelineData.months.findIndex(
-      (m) => m.year === currentYear && m.month === currentMonth,
+    const container = containerRef.current;
+    if (!container || totalMonths === 0) return;
+    const latestRight = Math.max(
+      0,
+      ...[...workLayout.items, ...volunteerLayout.items].map(
+        (item) => item.left + item.width,
+      ),
     );
-    if (currentIndex !== -1 && containerRef.current) {
-      const scrollPos = Math.max(
-        0,
-        currentIndex * monthWidth - containerRef.current.clientWidth / 2,
-      );
-      containerRef.current.scrollLeft = scrollPos;
-    }
-  }, [totalMonths, monthWidth, timelineData.months]);
+    container.scrollLeft = Math.max(
+      0,
+      latestRight + monthWidth - container.clientWidth,
+    );
+  }, [totalMonths, monthWidth, workLayout, volunteerLayout]);
 
   // Close modal on Escape
   useEffect(() => {
@@ -264,335 +482,25 @@ export const TimelineHorizon = ({
             })}
           </div>
 
-          {/* Work Roles Lane */}
-          {workRoles.length > 0 && (
-            <div className="mb-8">
-              <div className="flex items-center justify-between mb-3 px-1">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#d9a55b]" />
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#d9a55b] font-bold">
-                    Work Experience
-                  </h4>
-                </div>
-                <div className="flex items-center gap-2 text-[11px] font-mono text-[#8e8374]">
-                  <span>{workRoles.length} roles</span>
-                  {workLayout.trackCount > 1 && (
-                    <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#14110f] border border-[#2f2923]">
-                      <button
-                        type="button"
-                        onClick={() => setLayoutMode("overlap")}
-                        className={`flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono transition-colors cursor-pointer ${
-                          isOverlap
-                            ? "bg-[#1e1a16] text-[#d9a55b] font-bold border border-[#2f2923]"
-                            : "text-[#8e8374] hover:text-[#f3ebdd]"
-                        }`}
-                        title="Compact overlapping view"
-                      >
-                        <Layers className="w-3 h-3" />
-                        <span>Stacked</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setLayoutMode("expanded")}
-                        className={`flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono transition-colors cursor-pointer ${
-                          !isOverlap
-                            ? "bg-[#1e1a16] text-[#d9a55b] font-bold border border-[#2f2923]"
-                            : "text-[#8e8374] hover:text-[#f3ebdd]"
-                        }`}
-                        title="Expanded parallel rows"
-                      >
-                        <AlignJustify className="w-3 h-3" />
-                        <span>Expanded</span>
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Lane Container with Dynamic Height */}
-              <div
-                style={{ height: `${workLaneHeight}px` }}
-                className="relative bg-[#100d0b] rounded-xl border border-[#2f2923]/60 p-2 overflow-hidden transition-all duration-300"
-              >
-                {/* Vertical Month Grid Guidelines */}
-                {timelineData.months.map((m, idx) => (
-                  <div
-                    key={`work-grid-${m.year}-${m.month}`}
-                    style={{ left: `${idx * monthWidth}px` }}
-                    className={`absolute top-0 bottom-0 pointer-events-none transition-opacity ${
-                      m.isYearStart
-                        ? "border-l border-[#2f2923]/40"
-                        : "border-l border-[#2f2923]/15"
-                    }`}
-                  />
-                ))}
-
-                {/* Work Role Capsules */}
-                {workLayout.items.map((item) => {
-                  const top = isOverlap
-                    ? paddingY + item.trackIndex * overlapOffset
-                    : paddingY + item.trackIndex * (cardHeight + trackGap);
-                  const itemKey = `work-${item.exp.name}-${item.exp.position}-${item.exp.start_date}`;
-                  const isHovered = hoveredExpKey === itemKey;
-                  const zIndex = isHovered
-                    ? 50
-                    : isOverlap
-                      ? 10 + item.trackIndex
-                      : 10;
-
-                  return (
-                    <button
-                      key={itemKey}
-                      type="button"
-                      onClick={() => setSelectedExp(item.exp)}
-                      onMouseEnter={() => setHoveredExpKey(itemKey)}
-                      onMouseLeave={() => setHoveredExpKey(null)}
-                      onFocus={() => setHoveredExpKey(itemKey)}
-                      onBlur={() => setHoveredExpKey(null)}
-                      style={{
-                        left: `${item.left}px`,
-                        width: `${item.width}px`,
-                        top: `${top}px`,
-                        height: `${cardHeight}px`,
-                        zIndex,
-                        transform: "none",
-                      }}
-                      className={`absolute text-left rounded-xl border bg-[#161311] px-3 py-2 flex flex-col justify-between transition-all duration-200 shadow-md overflow-hidden group cursor-pointer select-none focus:outline-none ${
-                        isHovered
-                          ? "border-[#d9a55b] shadow-[0_16px_36px_rgba(0,0,0,0.95),0_0_24px_rgba(217,165,91,0.28)] ring-1 ring-[#d9a55b]/40"
-                          : hoveredExpKey !== null
-                            ? "border-[#2f2923] opacity-70"
-                            : "border-[#2f2923] hover:border-[#d9a55b]"
-                      }`}
-                      title={`${item.exp.position} at ${item.exp.name} (${item.spanText})`}
-                    >
-                      {/* Top Row: Logo, Role, Company, Duration, Status (visible in overlapping strip) */}
-                      <div className="flex items-center gap-2.5 min-w-0 h-[26px]">
-                        <div className="shrink-0 w-6 h-6 rounded-md bg-[#1e1a16] border border-[#2f2923] flex items-center justify-center p-0.5 overflow-hidden">
-                          {item.exp.logo ? (
-                            <Image
-                              src={item.exp.logo}
-                              alt={item.exp.name}
-                              width={20}
-                              height={20}
-                              className="object-contain"
-                              sizes="20px"
-                            />
-                          ) : (
-                            <span
-                              className="text-[9px] font-bold"
-                              style={{ color: item.companyColor }}
-                            >
-                              {item.exp.name.slice(0, 2)}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="min-w-0 flex-1 leading-none">
-                          <p className="text-xs font-semibold text-[#f3ebdd] truncate group-hover:text-[#f3ebdd] transition-colors">
-                            {item.exp.position}
-                          </p>
-                          <p className="text-[10px] font-mono text-[#d9a55b] truncate mt-0.5">
-                            {item.exp.name}
-                          </p>
-                        </div>
-
-                        <div className="shrink-0 flex items-center gap-1.5">
-                          {item.durationText && (
-                            <span className="px-1.5 py-0.5 rounded bg-[#1e1a16] border border-[#2f2923]/60 text-[9px] font-mono text-[#b9ae9d] hidden sm:inline-block">
-                              {item.durationText}
-                            </span>
-                          )}
-                          {item.isCurrent && (
-                            <span
-                              className="w-2 h-2 rounded-full bg-[#d9a55b]"
-                              title="Active Role"
-                            />
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Bottom Row: Date Range & Duration */}
-                      <div className="flex items-center justify-between text-[10px] font-mono text-[#8e8374] pt-1.5 border-t border-[#2f2923]/40 mt-auto">
-                        <span className="truncate">{item.spanText}</span>
-                        <span className="shrink-0 ml-2 text-[9px] text-[#b9ae9d] flex items-center gap-1">
-                          <span>{item.durationText}</span>
-                          <span className="opacity-0 group-hover:opacity-100 text-[#d9a55b] transition-opacity">
-                            ↗
-                          </span>
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Volunteer Roles Lane */}
-          {volunteerRoles.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between mb-3 px-1">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#4caf7d]" />
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#4caf7d] font-bold">
-                    Open Source &amp; Community
-                  </h4>
-                </div>
-                <div className="flex items-center gap-2 text-[11px] font-mono text-[#8e8374]">
-                  <span>{volunteerRoles.length} roles</span>
-                  {volunteerLayout.trackCount > 1 && (
-                    <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#14110f] border border-[#2f2923]">
-                      <button
-                        type="button"
-                        onClick={() => setLayoutMode("overlap")}
-                        className={`flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono transition-colors cursor-pointer ${
-                          isOverlap
-                            ? "bg-[#1e1a16] text-[#4caf7d] font-bold border border-[#2f2923]"
-                            : "text-[#8e8374] hover:text-[#f3ebdd]"
-                        }`}
-                        title="Compact overlapping view"
-                      >
-                        <Layers className="w-3 h-3" />
-                        <span>Stacked</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setLayoutMode("expanded")}
-                        className={`flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono transition-colors cursor-pointer ${
-                          !isOverlap
-                            ? "bg-[#1e1a16] text-[#4caf7d] font-bold border border-[#2f2923]"
-                            : "text-[#8e8374] hover:text-[#f3ebdd]"
-                        }`}
-                        title="Expanded parallel rows"
-                      >
-                        <AlignJustify className="w-3 h-3" />
-                        <span>Expanded</span>
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Lane Container with Dynamic Height */}
-              <div
-                style={{ height: `${volunteerLaneHeight}px` }}
-                className="relative bg-[#100d0b] rounded-xl border border-[#2f2923]/60 p-2 overflow-hidden transition-all duration-300"
-              >
-                {/* Vertical Month Grid Guidelines */}
-                {timelineData.months.map((m, idx) => (
-                  <div
-                    key={`volunteer-grid-${m.year}-${m.month}`}
-                    style={{ left: `${idx * monthWidth}px` }}
-                    className={`absolute top-0 bottom-0 pointer-events-none transition-opacity ${
-                      m.isYearStart
-                        ? "border-l border-[#2f2923]/40"
-                        : "border-l border-[#2f2923]/15"
-                    }`}
-                  />
-                ))}
-
-                {/* Volunteer Role Capsules */}
-                {volunteerLayout.items.map((item) => {
-                  const top = isOverlap
-                    ? paddingY + item.trackIndex * overlapOffset
-                    : paddingY + item.trackIndex * (cardHeight + trackGap);
-                  const itemKey = `volunteer-${item.exp.name}-${item.exp.position}-${item.exp.start_date}`;
-                  const isHovered = hoveredExpKey === itemKey;
-                  const zIndex = isHovered
-                    ? 50
-                    : isOverlap
-                      ? 10 + item.trackIndex
-                      : 10;
-
-                  return (
-                    <button
-                      key={itemKey}
-                      type="button"
-                      onClick={() => setSelectedExp(item.exp)}
-                      onMouseEnter={() => setHoveredExpKey(itemKey)}
-                      onMouseLeave={() => setHoveredExpKey(null)}
-                      onFocus={() => setHoveredExpKey(itemKey)}
-                      onBlur={() => setHoveredExpKey(null)}
-                      style={{
-                        left: `${item.left}px`,
-                        width: `${item.width}px`,
-                        top: `${top}px`,
-                        height: `${cardHeight}px`,
-                        zIndex,
-                        transform: "none",
-                      }}
-                      className={`absolute text-left rounded-xl border bg-[#161311] px-3 py-2 flex flex-col justify-between transition-all duration-200 shadow-md overflow-hidden group cursor-pointer select-none focus:outline-none ${
-                        isHovered
-                          ? "border-[#4caf7d] shadow-[0_16px_36px_rgba(0,0,0,0.95),0_0_24px_rgba(76,175,125,0.28)] ring-1 ring-[#4caf7d]/40"
-                          : hoveredExpKey !== null
-                            ? "border-[#2f2923] opacity-70"
-                            : "border-[#2f2923] hover:border-[#4caf7d]"
-                      }`}
-                      title={`${item.exp.position} at ${item.exp.name} (${item.spanText})`}
-                    >
-                      {/* Top Row: Logo, Role, Organization, Duration, Status (visible in overlapping strip) */}
-                      <div className="flex items-center gap-2.5 min-w-0 h-[26px]">
-                        <div className="shrink-0 w-6 h-6 rounded-md bg-[#1e1a16] border border-[#2f2923] flex items-center justify-center p-0.5 overflow-hidden">
-                          {item.exp.logo ? (
-                            <Image
-                              src={item.exp.logo}
-                              alt={item.exp.name}
-                              width={20}
-                              height={20}
-                              className="object-contain"
-                              sizes="20px"
-                            />
-                          ) : (
-                            <span
-                              className="text-[9px] font-bold"
-                              style={{ color: item.companyColor }}
-                            >
-                              {item.exp.name.slice(0, 2)}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="min-w-0 flex-1 leading-none">
-                          <p className="text-xs font-semibold text-[#f3ebdd] truncate group-hover:text-[#f3ebdd] transition-colors">
-                            {item.exp.position}
-                          </p>
-                          <p className="text-[10px] font-mono text-[#4caf7d] truncate mt-0.5">
-                            {item.exp.name}
-                          </p>
-                        </div>
-
-                        <div className="shrink-0 flex items-center gap-1.5">
-                          {item.durationText && (
-                            <span className="px-1.5 py-0.5 rounded bg-[#1e1a16] border border-[#2f2923]/60 text-[9px] font-mono text-[#b9ae9d] hidden sm:inline-block">
-                              {item.durationText}
-                            </span>
-                          )}
-                          {item.isCurrent && (
-                            <span
-                              className="w-2 h-2 rounded-full bg-[#4caf7d]"
-                              title="Active Role"
-                            />
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Bottom Row: Date Range & Duration */}
-                      <div className="flex items-center justify-between text-[10px] font-mono text-[#8e8374] pt-1.5 border-t border-[#2f2923]/40 mt-auto">
-                        <span className="truncate">{item.spanText}</span>
-                        <span className="shrink-0 ml-2 text-[9px] text-[#b9ae9d] flex items-center gap-1">
-                          <span>{item.durationText}</span>
-                          <span className="opacity-0 group-hover:opacity-100 text-[#4caf7d] transition-opacity">
-                            ↗
-                          </span>
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          {(["work", "volunteer"] as const).map((type) => {
+            const layout = type === "work" ? workLayout : volunteerLayout;
+            if (layout.items.length === 0) return null;
+            return (
+              <TimelineLane
+                key={type}
+                type={type}
+                layout={layout}
+                months={timelineData.months}
+                monthWidth={monthWidth}
+                isMobile={isMobile}
+                layoutMode={layoutMode}
+                onLayoutModeChange={setLayoutMode}
+                hoveredKey={hoveredExpKey}
+                onHoverChange={setHoveredExpKey}
+                onSelect={setSelectedExp}
+              />
+            );
+          })}
         </div>
       </div>
 
