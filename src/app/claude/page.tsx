@@ -1,5 +1,5 @@
 import { ExternalLink } from "lucide-react";
-import { DailyTokensChart } from "@/component/ClaudeUsage/DailyTokensChart";
+import { UsageHeatmap } from "@/component/ClaudeUsage/UsageHeatmap";
 import { formatShortDate } from "@/component/Gym";
 import { EmptyState } from "@/component/Section";
 import {
@@ -9,6 +9,12 @@ import {
 } from "@/lib/claudeUsage";
 
 export const revalidate = 3600;
+
+function todayInKolkata(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+  }).format(new Date());
+}
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
@@ -86,31 +92,19 @@ export default async function ClaudeUsagePage() {
                 label="Messages"
                 value={formatCount(data.stats.totals.messages)}
               />
-              <StatTile
-                label="Tool calls"
-                value={formatCount(data.toolCalls)}
-              />
-              <StatTile label="Active days" value={String(data.activeDays)} />
-              <StatTile
-                label="Models used"
-                value={String(data.models.length)}
-              />
-              <StatTile
-                label="Using since"
-                value={
-                  data.stats.firstSessionDate
-                    ? formatShortDate(data.stats.firstSessionDate.slice(0, 10))
-                    : "–"
-                }
-              />
             </section>
 
             <section className="bg-[#161311] border border-[#2f2923] rounded-2xl p-4">
               <SectionTitle
-                title="Tokens per day"
-                note="All models, cache reads included. Hover a day for its messages and tool calls."
+                title="Activity"
+                note="Tokens per day, darker is more. Hover a day for its tokens, messages and tool calls."
               />
-              <DailyTokensChart days={data.days} />
+              <UsageHeatmap
+                days={data.days}
+                firstDate={data.stats.firstSessionDate.slice(0, 10)}
+                today={todayInKolkata()}
+                favoriteModel={data.models[0]?.name ?? "–"}
+              />
             </section>
 
             <section className="bg-[#161311] border border-[#2f2923] rounded-2xl p-4 overflow-x-auto">
