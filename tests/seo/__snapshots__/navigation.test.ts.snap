@@ -75,6 +75,14 @@ exports[`navigation integrity > keeps navigation links stable 1`] = `
     "name": "Gym Progress",
   },
   {
+    "href": "/claude",
+    "icon": {
+      "$$typeof": Symbol(react.forward_ref),
+      "render": [Function],
+    },
+    "name": "Claude Usage",
+  },
+  {
     "href": "/links",
     "icon": {
       "$$typeof": Symbol(react.forward_ref),
