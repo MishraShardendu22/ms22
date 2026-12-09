@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { tokenThresholds } from "@/component/ClaudeUsage/UsageHeatmap";
 import {
-  fillMissingDays,
   formatCount,
   modelName,
   summarizeUsage,
@@ -60,29 +60,14 @@ describe("summarizeUsage", () => {
   it("sums totals across models and days", () => {
     expect(s.totalTokens).toBe(44);
     expect(s.outputTokens).toBe(11);
-    expect(s.toolCalls).toBe(7);
     expect(s.days.map((d) => d.tokens)).toEqual([0, 44]);
-  });
-
-  it("counts only days with messages as active", () => {
-    expect(s.activeDays).toBe(1);
   });
 });
 
-describe("fillMissingDays", () => {
-  it("adds zero days between active days", () => {
-    const day = (date: string) => ({
-      date,
-      tokens: 1,
-      messages: 1,
-      toolCalls: 1,
-    });
-    const filled = fillMissingDays([day("2026-12-01"), day("2026-11-29")]);
-    expect(filled.map((d) => [d.date, d.tokens])).toEqual([
-      ["2026-11-29", 1],
-      ["2026-11-30", 0],
-      ["2026-12-01", 1],
-    ]);
+describe("tokenThresholds", () => {
+  it("splits active days into quartiles and ignores idle days", () => {
+    expect(tokenThresholds([0, 10, 20, 30, 40, 50])).toEqual([20, 30, 40]);
+    expect(tokenThresholds([0, 0])).toEqual([]);
   });
 });
 

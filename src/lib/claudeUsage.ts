@@ -50,8 +50,6 @@ export interface UsageSummary {
   days: DailyPoint[];
   totalTokens: number;
   outputTokens: number;
-  toolCalls: number;
-  activeDays: number;
 }
 
 /** "claude-opus-5-5" -> "Opus 5.5", "claude-haiku-4-5-20251001" -> "Haiku 4.5" */
@@ -77,46 +75,22 @@ export function modelTotal(t: ModelTokens): number {
   );
 }
 
-/** Idle days are absent from the export; add them as zeros so the chart's x-axis is real time. */
-export function fillMissingDays(days: DailyPoint[]): DailyPoint[] {
-  const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date));
-  const filled: DailyPoint[] = [];
-  for (const day of sorted) {
-    const prev = filled.at(-1);
-    if (prev) {
-      const cursor = new Date(`${prev.date}T00:00:00Z`);
-      for (;;) {
-        cursor.setUTCDate(cursor.getUTCDate() + 1);
-        const date = cursor.toISOString().slice(0, 10);
-        if (date >= day.date) break;
-        filled.push({ date, tokens: 0, messages: 0, toolCalls: 0 });
-      }
-    }
-    filled.push(day);
-  }
-  return filled;
-}
-
 export function summarizeUsage(stats: UsageStats): UsageSummary {
   const models = Object.entries(stats.models)
     .map(([id, t]) => ({ id, name: modelName(id), ...t, total: modelTotal(t) }))
     .sort((a, b) => b.total - a.total);
-  const days = fillMissingDays(
-    stats.daily.map((d) => ({
-      date: d.date,
-      tokens: Object.values(d.tokensByModel).reduce((s, n) => s + n, 0),
-      messages: d.messages,
-      toolCalls: d.toolCalls,
-    })),
-  );
+  const days = stats.daily.map((d) => ({
+    date: d.date,
+    tokens: Object.values(d.tokensByModel).reduce((s, n) => s + n, 0),
+    messages: d.messages,
+    toolCalls: d.toolCalls,
+  }));
   return {
     stats,
     models,
     days,
     totalTokens: models.reduce((s, m) => s + m.total, 0),
     outputTokens: models.reduce((s, m) => s + m.outputTokens, 0),
-    toolCalls: days.reduce((s, d) => s + d.toolCalls, 0),
-    activeDays: days.filter((d) => d.messages > 0).length,
   };
 }
 

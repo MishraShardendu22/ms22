@@ -1,6 +1,7 @@
 import {
   Award,
   Bot,
+  BrainCircuit,
   Briefcase,
   Clock,
   Dumbbell,
@@ -11,7 +12,6 @@ import {
   Home,
   Link as LinkIcon,
   Mail,
-  Sparkles,
 } from "lucide-react";
 import { SUBDOMAINS } from "./domains";
 
@@ -33,7 +33,7 @@ export const NAV_ITEMS: NavItem[] = [
   { name: "Certifications", href: "/certificates", icon: Award },
   { name: "Agent Skills", href: "/skills", icon: Bot },
   { name: "Gym Progress", href: "/gym", icon: Dumbbell },
-  { name: "Claude Usage", href: "/claude", icon: Sparkles },
+  { name: "Claude Usage", href: "/claude", icon: BrainCircuit },
   { name: "My Socials", href: "/links", icon: LinkIcon, secondary: true },
   { name: "Contact", href: "/#contact", icon: Mail, secondary: true },
   {
