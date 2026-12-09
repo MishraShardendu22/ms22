@@ -68,6 +68,7 @@ export const InternalRoutes = {
   contact: "/contact",
   links: "/links",
   gym: "/gym",
+  claude: "/claude",
   feed: "/feed.xml",
 } as const;
 
