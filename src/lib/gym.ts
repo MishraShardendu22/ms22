@@ -4,13 +4,16 @@
  * The repository is updated after every workout. This module fetches the raw
  * CSV/JSON files through the GitHub contents API (authenticated with the
  * server-side GITHUB_TOKEN when present, so the rate limit is not a concern),
- * caches them for 30 minutes, and turns the per-set log into chart-ready series.
+ * caches them for 5 minutes, and turns the per-set log into chart-ready series.
+ *
+ * Nothing about the program lives here: the split, exercise names, name
+ * aliases and the page's text all come from the repository's program.json.
  */
 
 export const GYM_REPO = "MishraShardendu22/gym-progression-tracker";
 export const GYM_REPO_URL = `https://github.com/${GYM_REPO}`;
 export const GYM_CACHE_TAG = "gym-data";
-const REVALIDATE_SECONDS = 1800;
+const REVALIDATE_SECONDS = 300;
 
 export interface GymSet {
   date: string;
@@ -51,13 +54,41 @@ export interface WeeklyVolume {
   sets: number;
 }
 
+/** The parts of program.json this page reads. */
+export interface GymProgram {
+  site?: { tagline?: string; sets_per_exercise?: number; pr_rule?: string };
+  days?: Record<
+    string,
+    {
+      name?: string;
+      exercises?: string[];
+      daily_block?: boolean;
+      neck?: boolean;
+    }
+  >;
+  daily_block?: string[];
+  aliases?: Record<string, string>;
+  alias_prefixes?: Record<string, string>;
+}
+
+export interface SplitDay {
+  day: string;
+  name: string;
+  exercises: string[];
+  dailyBlock: boolean;
+  neck: boolean;
+  rest: boolean;
+}
+
 export interface GymData {
   sets: GymSet[];
   series: ExerciseSeries[];
   records: PersonalRecord[];
   weekly: WeeklyVolume[];
   setsPerDay: Record<string, number>;
-  schedule: Record<string, string>;
+  site: NonNullable<GymProgram["site"]>;
+  split: SplitDay[];
+  dailyBlock: string[];
   firstDate: string;
   lastDate: string;
   sessionCount: number;
@@ -65,35 +96,51 @@ export interface GymData {
   totalVolume: number;
 }
 
-/** Old exercise names in the log mapped to the canonical names in EXERCISES.md. */
-const ALIASES: Record<string, string> = {
-  "chest press": "Flat chest press",
-  "flat chest press": "Flat chest press",
-  "incline press": "Incline chest press",
-  "incline chest press": "Incline chest press",
-  "seated row": "Seated cable row",
-  "seated cable row": "Seated cable row",
-  "abdominal machine": "Abdominal crunch",
-  "abdominal crunch": "Abdominal crunch",
-  "leg press": "Wide-stance leg press",
-  "wide-stance leg press": "Wide-stance leg press",
-  "romanian deadlift": "Dumbbell RDL",
-  "dumbbell romanian deadlift": "Dumbbell RDL",
-  "lateral raise": "Cable lateral raise",
-  "cable lateral raise": "Cable lateral raise",
-  "side-lying leg raise": "Side leg raise",
-  "standing side leg raise": "Side leg raise",
-  "leg side raise": "Side leg raise",
-  "leg side exercise": "Side leg raise",
-  "biceps curl": "Biceps curl",
-};
+export function parseProgram(text: string): GymProgram {
+  try {
+    const parsed = JSON.parse(text) as unknown;
+    return parsed && typeof parsed === "object" ? (parsed as GymProgram) : {};
+  } catch {
+    return {};
+  }
+}
 
-export function canonicalExercise(raw: string): string {
+/** Every exercise program.json names, in split order, then the daily block. */
+export function programExercises(program: GymProgram): string[] {
+  const names = Object.values(program.days ?? {}).flatMap(
+    (d) => d.exercises ?? [],
+  );
+  return [...new Set([...names, ...(program.daily_block ?? [])])];
+}
+
+/** Lowercase, drop apostrophes, treat "-" and "_" as spaces. */
+function nameKey(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[-_\s]+/g, " ")
+    .trim();
+}
+
+/**
+ * Map a logged name (or a personal-records.csv id) to the name program.json
+ * uses: prefixes first ("Lat pulldown, wide grip"), then aliases for old names,
+ * then a loose match against the program's own exercise names.
+ */
+export function canonicalExercise(
+  raw: string,
+  program: GymProgram = {},
+): string {
   const name = raw.trim();
   const lower = name.toLowerCase();
-  if (lower.startsWith("lat pulldown")) return "Lat pulldown";
-  if (lower.startsWith("neck isometric")) return "Neck isometric";
-  return ALIASES[lower] ?? name;
+  for (const [prefix, target] of Object.entries(program.alias_prefixes ?? {})) {
+    if (lower.startsWith(prefix.toLowerCase())) return target;
+  }
+  for (const [alias, target] of Object.entries(program.aliases ?? {})) {
+    if (nameKey(alias) === nameKey(name)) return target;
+  }
+  const key = nameKey(name);
+  return programExercises(program).find((n) => nameKey(n) === key) ?? name;
 }
 
 /** Minimal RFC 4180 CSV parser (quoted fields, escaped quotes, CRLF). */
@@ -150,16 +197,19 @@ function rowsToObjects(text: string): Record<string, string>[] {
 }
 
 /**
- * Parse workout-log.csv into sets. Lat pulldown is logged one row per grip
- * (set 1.1/1.2/1.3); those rows are merged into one working set with the
- * grip reps summed, matching how the sets are performed.
+ * Parse workout-log.csv into sets. Older rows split one set into parts
+ * numbered 1.1/1.2/1.3 (lat pulldown grips); those are merged into one
+ * working set with the reps summed, matching how the set is performed.
  */
-export function parseWorkoutLog(text: string): GymSet[] {
+export function parseWorkoutLog(
+  text: string,
+  program: GymProgram = {},
+): GymSet[] {
   const merged = new Map<string, GymSet>();
   const out: GymSet[] = [];
   for (const r of rowsToObjects(text)) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date ?? "")) continue;
-    const exercise = canonicalExercise(r.exercise ?? "");
+    const exercise = canonicalExercise(r.exercise ?? "", program);
     const set: GymSet = {
       date: r.date,
       exercise,
@@ -169,10 +219,8 @@ export function parseWorkoutLog(text: string): GymSet[] {
       loadBasis: (r.load_basis ?? "").trim(),
       reps: toNumber(r.reps),
     };
-    const gripSet =
-      exercise === "Lat pulldown" && /^\d+\.\d+$/.test(set.setNumber);
-    if (gripSet) {
-      const key = `${set.date}|${set.setNumber.split(".")[0]}`;
+    if (/^\d+\.\d+$/.test(set.setNumber)) {
+      const key = `${set.date}|${exercise}|${set.setNumber.split(".")[0]}`;
       const existing = merged.get(key);
       if (existing) {
         existing.reps = (existing.reps ?? 0) + (set.reps ?? 0);
@@ -186,29 +234,22 @@ export function parseWorkoutLog(text: string): GymSet[] {
   return out;
 }
 
-/** Exercises charted for load progression, in display order. */
-const CHARTED = [
-  "Flat chest press",
-  "Incline chest press",
-  "Shoulder press",
-  "Lat pulldown",
-  "Seated cable row",
-  "Wide-stance leg press",
-  "Dumbbell RDL",
-  "Calf raise",
-  "Biceps curl",
-  "Triceps",
-  "Pectoral fly",
-  "Abdominal crunch",
-  "Back extension",
-  "Farmer's carry",
-];
+/** Loads that are not the lifted weight (bodyweight, weight added to bodyweight). */
+const UNCHARTED_BASIS = new Set(["bodyweight", "added weight"]);
 
-export function buildSeries(sets: GymSet[]): ExerciseSeries[] {
+/**
+ * One chart per exercise with a logged load on at least two days. Program
+ * exercises come first in split order; anything else follows by name.
+ */
+export function buildSeries(
+  sets: GymSet[],
+  program: GymProgram = {},
+): ExerciseSeries[] {
   const byExercise = new Map<string, Map<string, GymSet[]>>();
   for (const s of sets) {
     if (s.load === null || s.reps === null || s.reps <= 0) continue;
     if (s.setType === "warm-up" || s.setType === "near_failure") continue;
+    if (UNCHARTED_BASIS.has(s.loadBasis.toLowerCase())) continue;
     const days = byExercise.get(s.exercise) ?? new Map<string, GymSet[]>();
     const list = days.get(s.date) ?? [];
     list.push(s);
@@ -217,7 +258,15 @@ export function buildSeries(sets: GymSet[]): ExerciseSeries[] {
   }
 
   const series: ExerciseSeries[] = [];
-  for (const name of CHARTED) {
+  const order = programExercises(program);
+  const rank = (n: string) => {
+    const i = order.indexOf(n);
+    return i === -1 ? order.length : i;
+  };
+  const names = [...byExercise.keys()].sort(
+    (a, b) => rank(a) - rank(b) || a.localeCompare(b),
+  );
+  for (const name of names) {
     const days = byExercise.get(name);
     if (!days) continue;
     const points: SessionPoint[] = [...days.entries()]
@@ -276,11 +325,14 @@ export function buildWeekly(sets: GymSet[]): WeeklyVolume[] {
   return filled;
 }
 
-export function parseRecords(text: string): PersonalRecord[] {
+export function parseRecords(
+  text: string,
+  program: GymProgram = {},
+): PersonalRecord[] {
   return rowsToObjects(text)
     .filter((r) => r.exercise)
     .map((r) => ({
-      exercise: prettyExerciseId(r.exercise),
+      exercise: prettyExerciseId(r.exercise, program),
       type: r.pr_type ?? "",
       load: r.load_value ?? "",
       unit: (r.load_unit ?? "").replaceAll("_", " "),
@@ -289,48 +341,55 @@ export function parseRecords(text: string): PersonalRecord[] {
     }));
 }
 
-function prettyExerciseId(id: string): string {
-  const special: Record<string, string> = {
-    chest_press: "Flat chest press",
-    incline_press: "Incline chest press",
-    seated_row: "Seated cable row",
-    abdominal_machine: "Abdominal crunch",
-    leg_press: "Leg press (stance not recorded)",
-    dumbbell_romanian_deadlift: "Dumbbell RDL",
-    farmers_carry: "Farmer's carry",
-    pull_ups: "Pull-ups",
-  };
-  if (special[id]) return special[id];
-  const text = id.replaceAll("_", " ");
-  return text.charAt(0).toUpperCase() + text.slice(1);
+function prettyExerciseId(id: string, program: GymProgram): string {
+  const name = canonicalExercise(id.replaceAll("_", " "), program);
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+const WEEKDAYS = [
+  "sunday",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+];
+
+/** The week from program.json, Sunday first. A day with no exercises is a rest day. */
+export function buildSplit(program: GymProgram): SplitDay[] {
+  const days = program.days ?? {};
+  return WEEKDAYS.filter((d) => days[d]).map((d) => {
+    const exercises = days[d].exercises ?? [];
+    return {
+      day: d,
+      name: days[d].name ?? "",
+      exercises,
+      dailyBlock: Boolean(days[d].daily_block),
+      neck: Boolean(days[d].neck),
+      rest: exercises.length === 0,
+    };
+  });
 }
 
 export function summarize(
   sets: GymSet[],
   recordsText: string,
-  stateText: string,
+  program: GymProgram,
 ): GymData {
   const dates = [...new Set(sets.map((s) => s.date))].sort();
   const setsPerDay: Record<string, number> = {};
   for (const s of sets) setsPerDay[s.date] = (setsPerDay[s.date] ?? 0) + 1;
 
-  let schedule: Record<string, string> = {};
-  try {
-    const state = JSON.parse(stateText) as {
-      weekly_schedule?: Record<string, string>;
-    };
-    schedule = state.weekly_schedule ?? {};
-  } catch {
-    schedule = {};
-  }
-
   return {
     sets,
-    series: buildSeries(sets),
-    records: parseRecords(recordsText),
+    series: buildSeries(sets, program),
+    records: parseRecords(recordsText, program),
     weekly: buildWeekly(sets),
     setsPerDay,
-    schedule,
+    site: program.site ?? {},
+    split: buildSplit(program),
+    dailyBlock: program.daily_block ?? [],
     firstDate: dates[0] ?? "",
     lastDate: dates.at(-1) ?? "",
     sessionCount: dates.length,
@@ -366,12 +425,13 @@ async function fetchRepoFile(path: string): Promise<string> {
 
 export async function getGymData(): Promise<GymData | null> {
   try {
-    const [log, records, state] = await Promise.all([
+    const [log, records, programText] = await Promise.all([
       fetchRepoFile("workout-log.csv"),
       fetchRepoFile("personal-records.csv"),
-      fetchRepoFile("current-state.json"),
+      fetchRepoFile("program.json"),
     ]);
-    return summarize(parseWorkoutLog(log), records, state);
+    const program = parseProgram(programText);
+    return summarize(parseWorkoutLog(log, program), records, program);
   } catch (error) {
     console.error("Error fetching gym data:", error);
     return null;

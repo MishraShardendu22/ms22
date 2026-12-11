@@ -4,7 +4,7 @@ import { generatePageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = generatePageMetadata({
   title: "Gym Progress",
   description:
-    "My strength training progress: every logged set, lift-by-lift load progression, weekly volume, personal records and my current 7-day split, updated from my training log on GitHub.",
+    "My strength training progress: every logged set, lift-by-lift load progression, weekly volume, personal records and my current weekly split, updated from my training log on GitHub.",
   path: "/gym",
   keywords: [
     "gym progress",
