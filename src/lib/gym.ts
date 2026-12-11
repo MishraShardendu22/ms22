@@ -56,7 +56,15 @@ export interface WeeklyVolume {
 
 /** The parts of program.json this page reads. */
 export interface GymProgram {
-  site?: { tagline?: string; sets_per_exercise?: number; pr_rule?: string };
+  site?: {
+    tagline?: string;
+    /** First day the page counts; earlier log rows are ignored. */
+    start_date?: string;
+    sets_per_exercise?: number;
+    /** Fewest reps a set needs to count as a load PR. */
+    pr_min_reps?: number;
+    pr_rule?: string;
+  };
   days?: Record<
     string,
     {
@@ -123,7 +131,7 @@ function nameKey(name: string): string {
 }
 
 /**
- * Map a logged name (or a personal-records.csv id) to the name program.json
+ * Map a logged name to the name program.json
  * uses: prefixes first ("Lat pulldown, wide grip"), then aliases for old names,
  * then a loose match against the program's own exercise names.
  */
@@ -325,25 +333,67 @@ export function buildWeekly(sets: GymSet[]): WeeklyVolume[] {
   return filled;
 }
 
-export function parseRecords(
-  text: string,
+/** Unit label for a record, from the set's load basis. */
+function recordUnit(basis: string): string {
+  const b = basis.toLowerCase();
+  if (b === "bodyweight") return "bodyweight";
+  for (const part of ["dumbbell", "hand", "leg", "side"]) {
+    if (b.includes(part)) return `kg per ${part}`;
+  }
+  return "kg";
+}
+
+/**
+ * Personal records worked out from the log: per exercise, the heaviest load
+ * done for at least pr_min_reps reps (more reps break a tie, the first day
+ * it was done is shown). Bodyweight exercises count the most reps.
+ */
+export function buildRecords(
+  sets: GymSet[],
   program: GymProgram = {},
 ): PersonalRecord[] {
-  return rowsToObjects(text)
-    .filter((r) => r.exercise)
-    .map((r) => ({
-      exercise: prettyExerciseId(r.exercise, program),
-      type: r.pr_type ?? "",
-      load: r.load_value ?? "",
-      unit: (r.load_unit ?? "").replaceAll("_", " "),
-      reps: r.reps_or_rounds ?? "",
-      date: r.date ?? "",
+  const minReps = program.site?.pr_min_reps ?? 1;
+  const best = new Map<string, GymSet>();
+  for (const s of [...sets].sort((a, b) => a.date.localeCompare(b.date))) {
+    if (s.setType === "warm-up" || s.reps === null || s.reps <= 0) continue;
+    const basis = s.loadBasis.toLowerCase();
+    if (basis === "added weight") continue;
+    const bodyweight = basis === "bodyweight";
+    if (!bodyweight && (s.load === null || s.reps < minReps)) continue;
+    const prev = best.get(s.exercise);
+    const better = !prev
+      ? true
+      : bodyweight
+        ? s.reps > (prev.reps ?? 0)
+        : (s.load ?? 0) > (prev.load ?? 0) ||
+          ((s.load ?? 0) === (prev.load ?? 0) && s.reps > (prev.reps ?? 0));
+    if (better) best.set(s.exercise, s);
+  }
+  const order = programExercises(program);
+  const rank = (n: string) => {
+    const i = order.indexOf(n);
+    return i === -1 ? order.length : i;
+  };
+  return [...best.values()]
+    .sort(
+      (a, b) =>
+        rank(a.exercise) - rank(b.exercise) ||
+        a.exercise.localeCompare(b.exercise),
+    )
+    .map((s) => ({
+      exercise: s.exercise,
+      type: s.loadBasis.toLowerCase() === "bodyweight" ? "reps_pr" : "load_pr",
+      load: s.load === null ? "" : String(s.load),
+      unit: recordUnit(s.loadBasis),
+      reps: String(s.reps),
+      date: s.date,
     }));
 }
 
-function prettyExerciseId(id: string, program: GymProgram): string {
-  const name = canonicalExercise(id.replaceAll("_", " "), program);
-  return name.charAt(0).toUpperCase() + name.slice(1);
+/** Log rows on or after program.json's site.start_date (all rows when unset). */
+export function fromStart(sets: GymSet[], program: GymProgram = {}): GymSet[] {
+  const start = program.site?.start_date ?? "";
+  return start ? sets.filter((s) => s.date >= start) : sets;
 }
 
 const WEEKDAYS = [
@@ -372,11 +422,8 @@ export function buildSplit(program: GymProgram): SplitDay[] {
   });
 }
 
-export function summarize(
-  sets: GymSet[],
-  recordsText: string,
-  program: GymProgram,
-): GymData {
+export function summarize(allSets: GymSet[], program: GymProgram): GymData {
+  const sets = fromStart(allSets, program);
   const dates = [...new Set(sets.map((s) => s.date))].sort();
   const setsPerDay: Record<string, number> = {};
   for (const s of sets) setsPerDay[s.date] = (setsPerDay[s.date] ?? 0) + 1;
@@ -384,7 +431,7 @@ export function summarize(
   return {
     sets,
     series: buildSeries(sets, program),
-    records: parseRecords(recordsText, program),
+    records: buildRecords(sets, program),
     weekly: buildWeekly(sets),
     setsPerDay,
     site: program.site ?? {},
@@ -425,13 +472,12 @@ async function fetchRepoFile(path: string): Promise<string> {
 
 export async function getGymData(): Promise<GymData | null> {
   try {
-    const [log, records, programText] = await Promise.all([
+    const [log, programText] = await Promise.all([
       fetchRepoFile("workout-log.csv"),
-      fetchRepoFile("personal-records.csv"),
       fetchRepoFile("program.json"),
     ]);
     const program = parseProgram(programText);
-    return summarize(parseWorkoutLog(log, program), records, program);
+    return summarize(parseWorkoutLog(log, program), program);
   } catch (error) {
     console.error("Error fetching gym data:", error);
     return null;

@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildRecords,
   buildSeries,
   buildSplit,
   buildWeekly,
   canonicalExercise,
+  fromStart,
   type GymProgram,
   parseCsv,
   parseProgram,
-  parseRecords,
   parseWorkoutLog,
   trainingStats,
 } from "@/lib/gym";
@@ -162,17 +163,52 @@ describe("parseWorkoutLog", () => {
   });
 });
 
-describe("parseRecords", () => {
-  it("prettifies exercise ids", () => {
-    const [r] = parseRecords(
-      "exercise,pr_type,load_value,load_unit,reps_or_rounds,date,machine_setting,notes\nchest_press,load_pr,37.5,kg,11,2026-11-29,3,x\n",
-      PROGRAM,
+describe("buildRecords and fromStart", () => {
+  const program: GymProgram = {
+    ...PROGRAM,
+    site: { start_date: "2026-11-22", pr_min_reps: 10 },
+  };
+  const sets = parseWorkoutLog(
+    [
+      HEADER,
+      "2026-11-01,Sunday,Chest press,3,working,1,50,machine stack,10,,",
+      "2026-11-22,Sunday,Chest press,3,working,1,40,machine stack,12,,",
+      "2026-11-29,Sunday,Chest press,3,working,1,45,machine stack,9,,",
+      "2026-12-06,Sunday,Chest press,3,working,1,40,machine stack,13,,",
+      "2026-11-23,Monday,Pull-ups,,working,1,,bodyweight,6,,",
+      "2026-11-30,Monday,Pull-ups,,working,1,,bodyweight,7,,",
+      "2026-11-24,Tuesday,Farmer's carry,,working,1,20,per hand,1,,",
+    ].join("\n"),
+    program,
+  );
+
+  it("drops rows before the start date", () => {
+    expect(fromStart(sets, program).map((s) => s.date)).not.toContain(
+      "2026-11-01",
     );
-    expect(r).toMatchObject({
-      exercise: "Flat chest press",
-      load: "37.5",
-      reps: "11",
-    });
+    expect(fromStart(sets)).toHaveLength(sets.length);
+  });
+
+  it("takes the heaviest load with enough reps, then the most reps", () => {
+    const records = buildRecords(fromStart(sets, program), program);
+    expect(records).toEqual([
+      {
+        exercise: "Flat chest press",
+        type: "load_pr",
+        load: "40",
+        unit: "kg",
+        reps: "13",
+        date: "2026-12-06",
+      },
+      {
+        exercise: "Pull-ups",
+        type: "reps_pr",
+        load: "",
+        unit: "bodyweight",
+        reps: "7",
+        date: "2026-11-30",
+      },
+    ]);
   });
 });
 
