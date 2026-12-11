@@ -7,9 +7,14 @@ import {
   WeeklyVolumeChart,
 } from "@/component/Gym";
 import { EmptyState } from "@/component/Section";
-import { GYM_REPO_URL, getGymData } from "@/lib/gym";
+import {
+  GYM_REPO_URL,
+  type GymData,
+  getGymData,
+  type SplitDay,
+} from "@/lib/gym";
 
-export const revalidate = 1800;
+export const revalidate = 300;
 
 const WEEKDAYS = [
   "sunday",
@@ -20,6 +25,31 @@ const WEEKDAYS = [
   "friday",
   "saturday",
 ];
+
+function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** "6 training days a week, Wednesday rest, 2 working sets per exercise." */
+function splitNote(data: GymData): string {
+  const rest = data.split.filter((d) => d.rest).map((d) => capitalize(d.day));
+  const parts = [
+    `${data.split.length - rest.length} training days a week`,
+    rest.length ? `${rest.join(" and ")} rest` : "no rest day",
+  ];
+  const sets = data.site.sets_per_exercise;
+  if (sets) parts.push(`${sets} working sets per exercise`);
+  return `${parts.join(", ")}.`;
+}
+
+function dayText(d: SplitDay): string {
+  if (d.rest) return "No gym.";
+  const extras = [
+    d.dailyBlock ? "daily block" : "",
+    d.neck ? "neck isometrics" : "",
+  ].filter(Boolean);
+  return [...d.exercises, ...extras].join(", ");
+}
 
 function todayInKolkata(): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -63,8 +93,8 @@ export default async function GymPage() {
               Gym Progress
             </h1>
             <p className="mt-1 text-sm text-[#8e8374]">
-              Strength-biased hypertrophy, every working set to failure. Pulled
-              live from my training repository.
+              {data?.site.tagline ? `${data.site.tagline} ` : ""}Pulled live
+              from my training repository.
             </p>
           </div>
           <a
@@ -169,7 +199,7 @@ export default async function GymPage() {
               <div className="bg-[#161311] border border-[#2f2923] rounded-2xl p-4">
                 <SectionTitle
                   title="Personal records"
-                  note="Load PRs need at least 10 clean reps to failure."
+                  note={data.site.pr_rule}
                 />
                 <table className="w-full text-left text-sm">
                   <thead className="font-mono text-[11px] uppercase text-[#8e8374]">
@@ -201,41 +231,37 @@ export default async function GymPage() {
               </div>
 
               <div className="bg-[#161311] border border-[#2f2923] rounded-2xl p-4">
-                <SectionTitle
-                  title="Current split"
-                  note="7 days a week, 2 working sets per exercise."
-                />
+                <SectionTitle title="Current split" note={splitNote(data)} />
                 <ul className="space-y-2">
-                  {WEEKDAYS.filter((d) => data.schedule[d]).map((d) => {
+                  {data.split.map((d) => {
                     const isToday =
                       WEEKDAYS[new Date(`${today}T00:00:00Z`).getUTCDay()] ===
-                      d;
+                      d.day;
                     return (
                       <li
-                        key={d}
+                        key={d.day}
                         className={`rounded-lg border px-3 py-2 text-sm ${
                           isToday
                             ? "border-[#d9a55b]/50 bg-[#1e1a16]"
                             : "border-[#2f2923]"
-                        }`}
+                        } ${d.rest ? "border-dashed" : ""}`}
                       >
                         <span className="font-mono text-xs uppercase text-[#d9a55b]">
-                          {d.slice(0, 3)}
+                          {d.day.slice(0, 3)}
+                          {d.name ? ` · ${d.name}` : ""}
                           {isToday ? " · today" : ""}
                         </span>
-                        <p className="mt-0.5 text-[#f3ebdd]">
-                          {data.schedule[d]}
-                        </p>
+                        <p className="mt-0.5 text-[#f3ebdd]">{dayText(d)}</p>
                       </li>
                     );
                   })}
-                  {data.schedule.every_day && (
+                  {data.dailyBlock.length > 0 && (
                     <li className="rounded-lg border border-dashed border-[#2f2923] px-3 py-2 text-sm">
                       <span className="font-mono text-xs uppercase text-[#d9a55b]">
-                        Every day
+                        Daily block · every training day
                       </span>
                       <p className="mt-0.5 text-[#f3ebdd]">
-                        {data.schedule.every_day}
+                        {data.dailyBlock.join(", ")}
                       </p>
                     </li>
                   )}

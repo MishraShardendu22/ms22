@@ -1,13 +1,40 @@
 import { describe, expect, it } from "vitest";
 import {
   buildSeries,
+  buildSplit,
   buildWeekly,
   canonicalExercise,
+  type GymProgram,
   parseCsv,
+  parseProgram,
   parseRecords,
   parseWorkoutLog,
   trainingStats,
 } from "@/lib/gym";
+
+const PROGRAM: GymProgram = {
+  site: { sets_per_exercise: 2, pr_rule: "PRs need 10 reps." },
+  days: {
+    sunday: {
+      name: "Push A",
+      exercises: ["Flat chest press", "Shoulder press"],
+      daily_block: true,
+    },
+    monday: {
+      name: "Pull A",
+      exercises: ["Lat pulldown", "Seated cable row"],
+      daily_block: true,
+      neck: true,
+    },
+    wednesday: { name: "Rest day", exercises: [] },
+  },
+  daily_block: ["Pull-ups", "Farmer's carry", "Wrist curl"],
+  aliases: {
+    "chest press": "Flat chest press",
+    "seated row": "Seated cable row",
+  },
+  alias_prefixes: { "lat pulldown": "Lat pulldown" },
+};
 
 const HEADER =
   "date,day,exercise,machine_setting,set_type,set_number,load_kg,load_basis,reps,rir,notes";
@@ -22,13 +49,38 @@ describe("parseCsv", () => {
 });
 
 describe("canonicalExercise", () => {
-  it("maps old names and grip rows to canonical names", () => {
-    expect(canonicalExercise("Chest press")).toBe("Flat chest press");
-    expect(canonicalExercise("Lat pulldown, very-wide grip")).toBe(
+  it("maps old names and grip rows to program.json names", () => {
+    expect(canonicalExercise("Chest press", PROGRAM)).toBe("Flat chest press");
+    expect(canonicalExercise("Lat pulldown, very-wide grip", PROGRAM)).toBe(
       "Lat pulldown",
     );
-    expect(canonicalExercise("Seated row")).toBe("Seated cable row");
-    expect(canonicalExercise("Shoulder press")).toBe("Shoulder press");
+    expect(canonicalExercise("Seated row", PROGRAM)).toBe("Seated cable row");
+    expect(canonicalExercise("Shoulder press", PROGRAM)).toBe("Shoulder press");
+  });
+
+  it("matches record ids loosely against program names", () => {
+    expect(canonicalExercise("farmers carry", PROGRAM)).toBe("Farmer's carry");
+    expect(canonicalExercise("pull ups", PROGRAM)).toBe("Pull-ups");
+  });
+
+  it("keeps names it does not know", () => {
+    expect(canonicalExercise("Chest press")).toBe("Chest press");
+  });
+});
+
+describe("parseProgram and buildSplit", () => {
+  it("returns an empty program for bad JSON", () => {
+    expect(parseProgram("not json")).toEqual({});
+  });
+
+  it("lists days Sunday first and marks days without exercises as rest", () => {
+    const split = buildSplit(parseProgram(JSON.stringify(PROGRAM)));
+    expect(split.map((d) => [d.day, d.name, d.rest])).toEqual([
+      ["sunday", "Push A", false],
+      ["monday", "Pull A", false],
+      ["wednesday", "Rest day", true],
+    ]);
+    expect(split[1]).toMatchObject({ dailyBlock: true, neck: true });
   });
 });
 
@@ -43,7 +95,7 @@ describe("parseWorkoutLog", () => {
     "2026-12-03,Thursday,Chest press,3,working,1,41.25,machine stack,8,0,",
     "2026-12-03,Thursday,Chest press,3,working,2,41.25,machine stack,9,0,",
   ].join("\n");
-  const sets = parseWorkoutLog(log);
+  const sets = parseWorkoutLog(log, PROGRAM);
 
   it("merges lat pulldown grip rows into one working set", () => {
     const pulldown = sets.filter((s) => s.exercise === "Lat pulldown");
@@ -58,7 +110,9 @@ describe("parseWorkoutLog", () => {
   });
 
   it("builds a per-session top-set series", () => {
-    const chest = buildSeries(sets).find((s) => s.name === "Flat chest press");
+    const chest = buildSeries(sets, PROGRAM).find(
+      (s) => s.name === "Flat chest press",
+    );
     expect(chest?.points).toEqual([
       {
         date: "2026-11-01",
@@ -75,6 +129,24 @@ describe("parseWorkoutLog", () => {
         sets: 2,
       },
     ]);
+  });
+
+  it("orders charts by the split and skips bodyweight loads", () => {
+    const more = parseWorkoutLog(
+      [
+        HEADER,
+        "2026-11-01,Sunday,Calf raise,,working,1,40,machine stack,10,,",
+        "2026-11-02,Monday,Calf raise,,working,1,45,machine stack,10,,",
+        "2026-11-01,Sunday,Seated row,,working,1,40,machine stack,10,,",
+        "2026-11-02,Monday,Seated row,,working,1,45,machine stack,10,,",
+        "2026-11-01,Sunday,Pull-ups,,working,1,5,added weight,6,,",
+        "2026-11-02,Monday,Pull-ups,,working,1,5,added weight,6,,",
+      ].join("\n"),
+      PROGRAM,
+    );
+    expect(buildSeries([...sets, ...more], PROGRAM).map((s) => s.name)).toEqual(
+      ["Flat chest press", "Seated cable row", "Calf raise"],
+    );
   });
 
   it("groups weeks starting on Sunday and fills empty weeks", () => {
@@ -94,6 +166,7 @@ describe("parseRecords", () => {
   it("prettifies exercise ids", () => {
     const [r] = parseRecords(
       "exercise,pr_type,load_value,load_unit,reps_or_rounds,date,machine_setting,notes\nchest_press,load_pr,37.5,kg,11,2026-11-29,3,x\n",
+      PROGRAM,
     );
     expect(r).toMatchObject({
       exercise: "Flat chest press",
