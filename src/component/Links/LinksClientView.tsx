@@ -479,7 +479,7 @@ export function LinksClientView() {
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-serif text-[#f3ebdd] tracking-tight mb-2">
-              Shardendu Mishra &mdash;{" "}
+              Shardendu Sankritya Mishra &mdash;{" "}
               <em className="italic text-[#d9a55b]">Digital Passport</em>
             </h2>
             <p className="text-xs sm:text-sm text-[#b9ae9d] max-w-md leading-relaxed mb-6">
@@ -523,7 +523,7 @@ export function LinksClientView() {
               <div className="relative p-2 rounded-lg bg-white shadow-md">
                 <Image
                   src={CDN_SHARDENDU_QR_AVIF}
-                  alt="QR code for Shardendu Mishra's Gravatar contact card"
+                  alt="QR code for Shardendu Sankritya Mishra's Gravatar contact card"
                   width={128}
                   height={128}
                   className="w-32 h-32 object-contain block"

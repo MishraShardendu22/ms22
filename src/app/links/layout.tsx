@@ -4,10 +4,10 @@ import { generatePageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = generatePageMetadata({
   title: "Links & Social Media",
   description:
-    "Find Shardendu Mishra everywhere: Holdfast, the blog and design system, Instagram, X, LinkedIn, YouTube, GitHub, GitLab, LeetCode and Medium.",
+    "Find Shardendu Sankritya Mishra everywhere: Holdfast, the blog and design system, Instagram, X, LinkedIn, YouTube, GitHub, GitLab, LeetCode and Medium.",
   path: "/links",
   keywords: [
-    "Shardendu Mishra Links",
+    "Shardendu Sankritya Mishra Links",
     "Social Media Links",
     "Developer Links",
     "GitHub Profile",
@@ -16,7 +16,7 @@ export const metadata: Metadata = generatePageMetadata({
     "Holdfast",
     "Instagram",
     "LeetCode Profile",
-    "Contact Shardendu Mishra",
+    "Contact Shardendu Sankritya Mishra",
     "Developer Portfolio Links",
     "Tech Blog",
     "Coding Projects",

@@ -55,16 +55,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BaseURL),
   title: {
-    template: "%s | Shardendu Mishra",
-    default: "Shardendu Mishra | Software Developer and Engineer",
+    template: "%s | Shardendu Sankritya Mishra",
+    default: "Shardendu Sankritya Mishra | Software Developer and Engineer",
   },
   description:
     "Software Developer specializing in Go, React, Next.js & TypeScript. Building scalable web applications with Docker, Kubernetes & cloud-native tech.",
-  applicationName: "Shardendu Mishra Portfolio",
+  applicationName: "Shardendu Sankritya Mishra Portfolio",
   keywords: SEO_KEYWORDS,
-  authors: [{ name: "Shardendu Mishra", url: BaseURL }],
-  creator: "Shardendu Mishra",
-  publisher: "Shardendu Mishra",
+  authors: [{ name: "Shardendu Sankritya Mishra", url: BaseURL }],
+  creator: "Shardendu Sankritya Mishra",
+  publisher: "Shardendu Sankritya Mishra",
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -95,29 +95,29 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: BaseURL,
-    title: "Shardendu Mishra - Software Developer and Engineer",
+    title: "Shardendu Sankritya Mishra - Software Developer and Engineer",
     description:
       "Software Developer specializing in Go, React, Next.js & TypeScript. Building scalable web applications with Docker, Kubernetes & cloud-native tech.",
-    siteName: "Shardendu Mishra Portfolio",
+    siteName: "Shardendu Sankritya Mishra Portfolio",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Shardendu Mishra - Software Developer Portfolio",
+        alt: "Shardendu Sankritya Mishra - Software Developer Portfolio",
         type: "image/png",
       },
       {
         url: CDN_PROFESSIONAL_AVIF,
         width: 512,
         height: 512,
-        alt: "Shardendu Mishra Professional Photo",
+        alt: "Shardendu Sankritya Mishra Professional Photo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shardendu Mishra - Software Developer and Engineer",
+    title: "Shardendu Sankritya Mishra - Software Developer and Engineer",
     description:
       "Software Developer specializing in Go, React, Next.js & TypeScript. Building scalable web applications with Docker, Kubernetes & cloud-native tech.",
     site: "@Shardendu_M",
@@ -127,7 +127,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Shardendu Mishra - Software Developer Portfolio",
+        alt: "Shardendu Sankritya Mishra - Software Developer Portfolio",
       },
     ],
   },
@@ -175,7 +175,7 @@ export const metadata: Metadata = {
     "application-name": "Shardendu Portfolio",
     "msapplication-TileColor": "#000000",
     "msapplication-config": "/browserconfig.xml",
-    author: "Shardendu Mishra",
+    author: "Shardendu Sankritya Mishra",
   },
 };
 
@@ -198,7 +198,7 @@ export default function RootLayout({
         <link
           rel="alternate"
           type="application/rss+xml"
-          title="RSS Feed for Shardendu Mishra"
+          title="RSS Feed for Shardendu Sankritya Mishra"
           href="/feed.xml"
         />
         <script
@@ -231,7 +231,7 @@ export default function RootLayout({
                 margin: "0 0 1rem",
               }}
             >
-              Shardendu Mishra - Software Developer
+              Shardendu Sankritya Mishra - Software Developer
             </p>
             <p>
               Please enable JavaScript to view the full portfolio experience.

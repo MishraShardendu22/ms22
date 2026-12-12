@@ -27,7 +27,7 @@ export async function generateMetadata({
       const position = volunteer.position || "Volunteer";
       const cleanDesc = stripMarkdown(volunteer.description || "");
       const description =
-        `${position} at ${volunteer.organisation}. ${cleanDesc.slice(0, 80) || "Volunteer experience by Shardendu Mishra."}`.slice(
+        `${position} at ${volunteer.organisation}. ${cleanDesc.slice(0, 80) || "Volunteer experience by Shardendu Sankritya Mishra."}`.slice(
           0,
           160,
         );
@@ -39,14 +39,14 @@ export async function generateMetadata({
           volunteer.organisation,
           position,
           ...(volunteer.technologies || []),
-          "Shardendu Mishra",
+          "Shardendu Sankritya Mishra",
           "Volunteer",
         ],
         openGraph: {
-          title: `${volunteer.organisation} - ${position} | Shardendu Mishra`,
+          title: `${volunteer.organisation} - ${position} | Shardendu Sankritya Mishra`,
           description: description,
           url: `${baseUrl}/volunteer/${id}`,
-          siteName: "Shardendu Mishra Portfolio",
+          siteName: "Shardendu Sankritya Mishra Portfolio",
           type: "article",
           locale: "en_US",
           images: [
@@ -54,13 +54,13 @@ export async function generateMetadata({
               url: `${baseUrl}/opengraph-image`,
               width: 1200,
               height: 630,
-              alt: `${volunteer.organisation} - Volunteer Experience by Shardendu Mishra`,
+              alt: `${volunteer.organisation} - Volunteer Experience by Shardendu Sankritya Mishra`,
             },
           ],
         },
         twitter: {
           card: "summary_large_image",
-          title: `${volunteer.organisation} - ${position} | Shardendu Mishra`,
+          title: `${volunteer.organisation} - ${position} | Shardendu Sankritya Mishra`,
           description: description,
           creator: "@Shardendu_M",
         },
@@ -86,8 +86,9 @@ export async function generateMetadata({
   }
 
   return {
-    title: "Volunteer Details | Shardendu Mishra",
-    description: "View volunteer experience details by Shardendu Mishra.",
+    title: "Volunteer Details | Shardendu Sankritya Mishra",
+    description:
+      "View volunteer experience details by Shardendu Sankritya Mishra.",
     alternates: {
       canonical: `${baseUrl}/volunteer`,
     },

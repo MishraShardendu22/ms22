@@ -16,7 +16,7 @@ export const metadata: Metadata = generatePageMetadata({
     "Autonomous Coding",
     "Developer Guardrails",
     "SKILL.md",
-    "Shardendu Mishra",
+    "Shardendu Sankritya Mishra",
     "AI Engineering",
     "Agent Workflows",
   ],

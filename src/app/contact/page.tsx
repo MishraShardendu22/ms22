@@ -8,12 +8,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = generatePageMetadata({
   title: "Contact",
   description:
-    "Get in touch with Shardendu Mishra for software engineering opportunities, collaborations, consulting, or general inquiries.",
+    "Get in touch with Shardendu Sankritya Mishra for software engineering opportunities, collaborations, consulting, or general inquiries.",
   path: "/contact",
   keywords: [
     "contact",
     "hire developer",
-    "Shardendu Mishra contact",
+    "Shardendu Sankritya Mishra contact",
     "software engineer",
     "collaborate",
     "email",

@@ -28,7 +28,7 @@ export async function generateMetadata({
         experience.experience_time_line?.[0]?.position || "Software Developer";
       const cleanDesc = stripMarkdown(experience.description || "");
       const description =
-        `${position} at ${experience.company_name}. ${cleanDesc.slice(0, 100) || "Professional work experience by Shardendu Mishra."}`.slice(
+        `${position} at ${experience.company_name}. ${cleanDesc.slice(0, 100) || "Professional work experience by Shardendu Sankritya Mishra."}`.slice(
           0,
           160,
         );
@@ -40,14 +40,14 @@ export async function generateMetadata({
           experience.company_name,
           position,
           ...(experience.technologies || []),
-          "Shardendu Mishra",
+          "Shardendu Sankritya Mishra",
           "Work Experience",
         ],
         openGraph: {
-          title: `${experience.company_name} - ${position} | Shardendu Mishra`,
+          title: `${experience.company_name} - ${position} | Shardendu Sankritya Mishra`,
           description: description,
           url: `${baseUrl}/experiences/${id}`,
-          siteName: "Shardendu Mishra Portfolio",
+          siteName: "Shardendu Sankritya Mishra Portfolio",
           type: "article",
           locale: "en_US",
           images: [
@@ -55,13 +55,13 @@ export async function generateMetadata({
               url: `${baseUrl}/opengraph-image`,
               width: 1200,
               height: 630,
-              alt: `${experience.company_name} - Experience by Shardendu Mishra`,
+              alt: `${experience.company_name} - Experience by Shardendu Sankritya Mishra`,
             },
           ],
         },
         twitter: {
           card: "summary_large_image",
-          title: `${experience.company_name} - ${position} | Shardendu Mishra`,
+          title: `${experience.company_name} - ${position} | Shardendu Sankritya Mishra`,
           description: description,
           creator: "@Shardendu_M",
         },
@@ -87,9 +87,9 @@ export async function generateMetadata({
   }
 
   return {
-    title: "Experience Details | Shardendu Mishra",
+    title: "Experience Details | Shardendu Sankritya Mishra",
     description:
-      "View professional work experience details by Shardendu Mishra.",
+      "View professional work experience details by Shardendu Sankritya Mishra.",
     alternates: {
       canonical: `${baseUrl}/experiences`,
     },

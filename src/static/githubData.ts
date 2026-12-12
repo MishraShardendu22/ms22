@@ -20,7 +20,7 @@ export const FALLBACK_GITHUB_PROFILE: GitHubData = {
   name: "Shardendu Sankritya Mishra",
   avatar_url: "https://avatars.githubusercontent.com/u/100414963?v=4",
   bio: "Software Engineer and Life Long Science Student - Knowledge is Power but Powerless if got it but do not acknowledge it",
-  location: "Kanpur, Uttar Pradesh",
+  location: "Bangalore, India",
   public_repos: 155,
   followers: 41,
   following: 8,

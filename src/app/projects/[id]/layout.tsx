@@ -28,7 +28,7 @@ export async function generateMetadata({
         project.small_description || project.description || "",
       );
       const description =
-        `${project.project_name} - ${cleanDesc.slice(0, 120) || "A software project by Shardendu Mishra."}`.slice(
+        `${project.project_name} - ${cleanDesc.slice(0, 120) || "A software project by Shardendu Sankritya Mishra."}`.slice(
           0,
           160,
         );
@@ -39,15 +39,15 @@ export async function generateMetadata({
         keywords: [
           project.project_name,
           ...(project.skills || []),
-          "Shardendu Mishra",
+          "Shardendu Sankritya Mishra",
           "Project",
           "Portfolio",
         ],
         openGraph: {
-          title: `${project.project_name} | Shardendu Mishra`,
+          title: `${project.project_name} | Shardendu Sankritya Mishra`,
           description: description,
           url: `${baseUrl}/projects/${id}`,
-          siteName: "Shardendu Mishra Portfolio",
+          siteName: "Shardendu Sankritya Mishra Portfolio",
           type: "article",
           locale: "en_US",
           images: [
@@ -55,13 +55,13 @@ export async function generateMetadata({
               url: `${baseUrl}/opengraph-image`,
               width: 1200,
               height: 630,
-              alt: `${project.project_name} - Project by Shardendu Mishra`,
+              alt: `${project.project_name} - Project by Shardendu Sankritya Mishra`,
             },
           ],
         },
         twitter: {
           card: "summary_large_image",
-          title: `${project.project_name} | Shardendu Mishra`,
+          title: `${project.project_name} | Shardendu Sankritya Mishra`,
           description: description,
           creator: "@Shardendu_M",
         },
@@ -87,8 +87,8 @@ export async function generateMetadata({
   }
 
   return {
-    title: "Project Details | Shardendu Mishra",
-    description: "View software project details by Shardendu Mishra.",
+    title: "Project Details | Shardendu Sankritya Mishra",
+    description: "View software project details by Shardendu Sankritya Mishra.",
     alternates: {
       canonical: `${baseUrl}/projects`,
     },

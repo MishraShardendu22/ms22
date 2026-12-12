@@ -36,7 +36,7 @@ export function generatePageMetadata({
             url: `${normalizedBaseUrl}/opengraph-image`,
             width: 1200,
             height: 630,
-            alt: `${title} - Shardendu Mishra`,
+            alt: `${title} - Shardendu Sankritya Mishra`,
           },
         ];
   const shouldFollow = noIndex ? follow : true;
@@ -46,18 +46,18 @@ export function generatePageMetadata({
     description,
     keywords: [
       ...keywords,
-      "Shardendu Mishra",
+      "Shardendu Sankritya Mishra",
       "Software Developer",
       "Portfolio",
     ],
-    authors: [{ name: "Shardendu Mishra", url: normalizedBaseUrl }],
-    creator: "Shardendu Mishra",
-    publisher: "Shardendu Mishra",
+    authors: [{ name: "Shardendu Sankritya Mishra", url: normalizedBaseUrl }],
+    creator: "Shardendu Sankritya Mishra",
+    publisher: "Shardendu Sankritya Mishra",
     openGraph: {
       title,
       description,
       url,
-      siteName: "Shardendu Mishra Portfolio",
+      siteName: "Shardendu Sankritya Mishra Portfolio",
       images: defaultImages,
       type: "website",
       locale: "en_US",
@@ -91,7 +91,7 @@ export function generatePageMetadata({
     other: {
       "og:url": url,
       "og:type": "website",
-      "article:author": "Shardendu Mishra",
+      "article:author": "Shardendu Sankritya Mishra",
       "twitter:domain": normalizedBaseUrl.replace(/^https?:\/\//, ""),
       "twitter:url": url,
     },

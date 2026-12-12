@@ -2,12 +2,12 @@ import { CDN_PROFESSIONAL_AVIF } from "./cdn";
 import { SUBDOMAINS } from "./data";
 import { IDENTITY_PROFILE_URLS } from "./profiles";
 
-export const SITE_NAME = "Shardendu Mishra";
+export const SITE_NAME = "Shardendu Sankritya Mishra";
 export const SITE_DESCRIPTION =
   "Professional personal website showcasing projects, experiences, skills, and certifications";
 
 export const SEO_KEYWORDS = [
-  "Shardendu Mishra",
+  "Shardendu Sankritya Mishra",
   "Software Engineer",
   "Software Developer",
   "Go Developer",

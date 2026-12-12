@@ -1,5 +1,5 @@
 /* TEAM */
-Engineer: Shardendu Mishra
+Engineer: Shardendu Sankritya Mishra
 Site: https://mishrashardendu22.dev
 Twitter: @Shardendu_M
 GitHub: MishraShardendu22

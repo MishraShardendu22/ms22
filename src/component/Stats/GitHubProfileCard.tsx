@@ -63,7 +63,7 @@ export const GitHubProfileCard = ({
   const bio =
     github.bio ||
     "Software Engineer and Life Long Science Student - Knowledge is Power but Powerless if got it but do not acknowledge it";
-  const location = github.location || "Kanpur, Uttar Pradesh";
+  const location = github.location || "Bangalore, India";
   const followers = github.followers || 41;
   const following = github.following || 8;
   const repos = github.public_repos || 155;

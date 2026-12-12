@@ -131,7 +131,8 @@ export function FooterSectionMobile() {
             </div>
             <div>
               <h2 className="text-3xl font-normal text-[#f3ebdd] font-serif tracking-tight">
-                Shardendu <span className="italic text-[#d9a55b]">Mishra</span>
+                Shardendu Sankritya{" "}
+                <span className="italic text-[#d9a55b]">Mishra</span>
               </h2>
               <p className="text-xs uppercase tracking-[0.3em] text-[#d9a55b]">
                 Software Engineer
@@ -188,7 +189,7 @@ export function FooterSectionMobile() {
         </nav>
 
         <div className="mt-8 flex items-center justify-between border-t border-[#2f2923] pt-5 text-sm sm:text-base text-[#8e8374]">
-          <p>Shardendu Mishra</p>
+          <p>Shardendu Sankritya Mishra</p>
           <ScrollToTop variant="mobile" />
         </div>
       </div>
@@ -207,7 +208,7 @@ export function FooterSection() {
             <div>
               <div className="flex items-center gap-4 mb-4">
                 <h2 className="text-5xl sm:text-6xl lg:text-7xl font-normal text-[#f3ebdd] font-serif tracking-tight leading-none">
-                  Shardendu{" "}
+                  Shardendu Sankritya{" "}
                   <span className="italic text-[#d9a55b]">Mishra</span>
                 </h2>
                 <span className="text-sm sm:text-base px-3.5 py-1 rounded-md border border-[#d9a55b]/30 bg-[#d9a55b]/10 text-[#d9a55b] font-mono font-medium">
@@ -228,7 +229,7 @@ export function FooterSection() {
               <span>
                 by{" "}
                 <span className="font-serif italic text-lg sm:text-xl lg:text-2xl text-[#f3ebdd]">
-                  Shardendu Mishra
+                  Shardendu Sankritya Mishra
                 </span>
               </span>
             </div>
@@ -249,7 +250,7 @@ export function FooterSection() {
             </div>
 
             <p className="text-sm sm:text-base lg:text-lg text-[#8e8374]">
-              © 2026 Shardendu Mishra. All rights reserved.
+              © 2026 Shardendu Sankritya Mishra. All rights reserved.
             </p>
 
             <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
