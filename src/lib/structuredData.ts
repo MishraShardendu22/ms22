@@ -1,5 +1,6 @@
 import { CDN_PROFESSIONAL_AVIF } from "@/static/cdn";
 import { BaseURL } from "@/static/data";
+import { IDENTITY_PROFILE_URLS } from "@/static/profiles";
 import { SAME_AS_URLS } from "@/static/site";
 
 export interface PersonSchema {
@@ -58,7 +59,7 @@ export function generatePersonSchema(): PersonSchema {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Shardendu Mishra",
+    name: "Shardendu Sankritya Mishra",
     url: BaseURL,
     sameAs: SAME_AS_URLS,
     jobTitle: "Software Developer and Engineer",
@@ -77,7 +78,7 @@ export function generateProfessionalServiceSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Shardendu Mishra - Software Development Services",
+    name: "Shardendu Sankritya Mishra - Software Development Services",
     description:
       "Professional software development services specializing in Go, React, Next.js, TypeScript, and cloud-native solutions",
     url: BaseURL,
@@ -140,23 +141,13 @@ export function generateProfilePageSchema() {
     "@type": "ProfilePage",
     mainEntity: {
       "@type": "Person",
-      name: "Shardendu Mishra",
+      name: "Shardendu Sankritya Mishra",
       alternateName: ["MishraShardendu22", "ShardenduMishra22"],
       identifier: "mishrashardendu22",
       description:
         "Software Developer and Engineer specializing in Go, React, and cloud-native solutions",
       image: CDN_PROFESSIONAL_AVIF,
-      sameAs: [
-        "https://github.com/MishraShardendu22",
-        "https://github.com/ShardenduMishra22",
-        "https://www.linkedin.com/in/mishrashardendu22/",
-        "https://x.com/Shardendu_M",
-        "https://www.instagram.com/mishrashardendu22/",
-        "https://leetcode.com/u/MishraShardendu22/",
-        "https://www.reddit.com/user/SouLVaGeTa/",
-        "https://t.me/MishraShardendu22",
-        "https://www.youtube.com/@mishrashardendu22",
-      ],
+      sameAs: IDENTITY_PROFILE_URLS,
       knowsAbout: [
         "Go Programming",
         "React.js",
@@ -187,26 +178,26 @@ export function generateFAQSchema() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "What technologies does Shardendu Mishra specialize in?",
+        name: "What technologies does Shardendu Sankritya Mishra specialize in?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Shardendu Mishra specializes in Go, React, Next.js, TypeScript, JavaScript, Node.js, PostgreSQL, MongoDB, Docker, Kubernetes, and cloud-native technologies.",
+          text: "Shardendu Sankritya Mishra specializes in Go, React, Next.js, TypeScript, JavaScript, Node.js, PostgreSQL, MongoDB, Docker, Kubernetes, and cloud-native technologies.",
         },
       },
       {
         "@type": "Question",
-        name: "Where is Shardendu Mishra currently studying?",
+        name: "Where is Shardendu Sankritya Mishra currently studying?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Shardendu Mishra is currently studying at Indian Institute of Information Technology Dharwad (IIIT Dharwad).",
+          text: "Shardendu Sankritya Mishra is currently studying at Indian Institute of Information Technology Dharwad (IIIT Dharwad).",
         },
       },
       {
         "@type": "Question",
-        name: "What kind of projects does Shardendu Mishra work on?",
+        name: "What kind of projects does Shardendu Sankritya Mishra work on?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Shardendu Mishra works on web applications, backend systems, cloud-native solutions, and open-source contributions using modern technologies.",
+          text: "Shardendu Sankritya Mishra works on web applications, backend systems, cloud-native solutions, and open-source contributions using modern technologies.",
         },
       },
     ],
@@ -217,13 +208,13 @@ export function generateWebSiteSchema(): WebSiteSchema {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Shardendu Mishra Portfolio",
+    name: "Shardendu Sankritya Mishra Portfolio",
     url: BaseURL,
     description:
       "Software Developer and Engineer passionate about building impactful applications with modern technologies.",
     author: {
       "@type": "Person",
-      name: "Shardendu Mishra",
+      name: "Shardendu Sankritya Mishra",
     },
   };
 }
@@ -273,7 +264,7 @@ export function generateProjectSchema(project: {
     ...(project.dateCreated && { dateCreated: project.dateCreated }),
     author: {
       "@type": "Person",
-      name: "Shardendu Mishra",
+      name: "Shardendu Sankritya Mishra",
     },
     ...(project.technologies && {
       programmingLanguage: project.technologies.map((tech) => ({
@@ -299,7 +290,7 @@ export function generateOrganizationSchema(organization: {
     ...(organization.url && { url: organization.url }),
     employee: {
       "@type": "Person",
-      name: "Shardendu Mishra",
+      name: "Shardendu Sankritya Mishra",
       jobTitle: organization.position,
       description: organization.description,
     },
@@ -330,7 +321,7 @@ export function generateCertificationSchema(certificate: {
     ...(certificate.description && { description: certificate.description }),
     about: {
       "@type": "Person",
-      name: "Shardendu Mishra",
+      name: "Shardendu Sankritya Mishra",
     },
   };
 }

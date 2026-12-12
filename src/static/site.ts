@@ -1,12 +1,13 @@
 import { CDN_PROFESSIONAL_AVIF } from "./cdn";
 import { SUBDOMAINS } from "./data";
+import { IDENTITY_PROFILE_URLS } from "./profiles";
 
-export const SITE_NAME = "Shardendu Mishra";
+export const SITE_NAME = "Shardendu Sankritya Mishra";
 export const SITE_DESCRIPTION =
   "Professional personal website showcasing projects, experiences, skills, and certifications";
 
 export const SEO_KEYWORDS = [
-  "Shardendu Mishra",
+  "Shardendu Sankritya Mishra",
   "Software Engineer",
   "Software Developer",
   "Go Developer",
@@ -23,16 +24,8 @@ export const SEO_KEYWORDS = [
 ];
 
 export const SAME_AS_URLS = [
-  "https://github.com/MishraShardendu22",
-  "https://github.com/ShardenduMishra22",
-  "https://www.linkedin.com/in/mishrashardendu22/",
-  "https://x.com/Shardendu_M",
-  "https://twitter.com/Shardendu_M",
-  "https://www.instagram.com/mishrashardendu22/",
-  "https://leetcode.com/u/MishraShardendu22/",
-  "https://www.reddit.com/user/SouLVaGeTa/",
-  "https://t.me/MishraShardendu22",
-  "https://www.youtube.com/@mishrashardendu22",
+  ...IDENTITY_PROFILE_URLS,
+  SUBDOMAINS.holdfast,
   SUBDOMAINS.blogs,
   SUBDOMAINS.github,
   SUBDOMAINS.docs,

@@ -1,5 +1,5 @@
-# Shardendu Mishra — Full-Stack Engineer & AI Systems Developer
-> Personal portfolio, projects, skills, certifications, and technical architecture runbooks by Shardendu Mishra.
+# Shardendu Sankritya Mishra — Full-Stack Engineer & AI Systems Developer
+> Personal portfolio, projects, skills, certifications, and technical architecture runbooks by Shardendu Sankritya Mishra.
 
 ## Overview
 - Website: https://mishrashardendu22.dev

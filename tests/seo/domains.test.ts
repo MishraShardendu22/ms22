@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 const SITE_ENV = [
   "NEXT_PUBLIC_BASE_URL",
   "NEXT_PUBLIC_BLOGS_URL",
+  "NEXT_PUBLIC_HOLDFAST_URL",
   "NEXT_PUBLIC_GITHUB_BACKUP_URL",
   "NEXT_PUBLIC_ADMIN_URL",
   "NEXT_PUBLIC_DOCS_URL",
@@ -48,6 +49,7 @@ describe("domain defaults", () => {
     const { SUBDOMAINS } = await loadDomains();
     expect(SUBDOMAINS).toEqual({
       blogs: "https://blog.mishrashardendu22.dev",
+      holdfast: "https://holdfast.mishrashardendu22.dev",
       github: "https://github.mishrashardendu22.is-a.dev",
       admin: "https://admin.mishrashardendu22.dev",
       docs: "https://holdfast-docs.mishrashardendu22.dev",
@@ -61,6 +63,7 @@ describe("domain defaults", () => {
     const { BaseURL, SUBDOMAINS } = await loadDomains({
       NEXT_PUBLIC_BASE_URL: "https://example.test/",
       NEXT_PUBLIC_BLOGS_URL: "https://blog.example.test",
+      NEXT_PUBLIC_HOLDFAST_URL: "https://holdfast.example.test",
       NEXT_PUBLIC_GITHUB_BACKUP_URL: "https://github.example.test",
       NEXT_PUBLIC_ADMIN_URL: "https://admin.example.test",
       NEXT_PUBLIC_DOCS_URL: "https://docs.example.test",
@@ -71,6 +74,7 @@ describe("domain defaults", () => {
     expect(BaseURL).toBe("https://example.test");
     expect(SUBDOMAINS).toEqual({
       blogs: "https://blog.example.test",
+      holdfast: "https://holdfast.example.test",
       github: "https://github.example.test",
       admin: "https://admin.example.test",
       docs: "https://docs.example.test",

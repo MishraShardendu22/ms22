@@ -6,13 +6,13 @@ test.describe("Home Page", () => {
 
     // Check Title
     await expect(page).toHaveTitle(
-      /Shardendu Mishra \| Software Developer and Engineer/,
+      /Shardendu Sankritya Mishra \| Software Developer and Engineer/,
     );
 
     // Check Heading
     const heading = page.locator("h1");
     await expect(heading).toBeVisible();
-    await expect(heading).toContainText(/Shardendu Mishra/i);
+    await expect(heading).toContainText(/Shardendu Sankritya Mishra/i);
   });
 
   test("should navigate to projects section", async ({ page }) => {

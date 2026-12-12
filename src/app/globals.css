@@ -145,12 +145,6 @@
 html,
 body {
   background-color: var(--bg-000);
-  background-image:
-    linear-gradient(to right, #4f4f4f50 1px, transparent 1px),
-    linear-gradient(to bottom, #4f4f4f50 1px, transparent 1px);
-  background-size: 4rem 4rem;
-  background-position: top left;
-  background-attachment: fixed;
   color: var(--foreground);
   font-family:
     var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -215,11 +209,35 @@ samp {
     var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+/*
+ * The page grid. One vertical line runs down the centre of the content column
+ * and the rest repeat every 4rem from it, so the gutters match on both sides
+ * and the max-w-7xl (20 cells) container edges land on grid lines.
+ *
+ * `calc(50% + 2rem)`: the 50% centres a 4rem tile, the extra 2rem moves its
+ * left edge (where the line is drawn) onto the centre. From md up the content
+ * column starts after the 76px nav dock, so its centre shifts right by 38px.
+ */
 .bg-grid-lines {
+  --grid-cell: 4rem;
+  --grid-center-shift: 0px;
   background-image:
     linear-gradient(to right, #4f4f4f50 1px, transparent 1px),
     linear-gradient(to bottom, #4f4f4f50 1px, transparent 1px);
-  background-size: 4rem 4rem;
+  background-size: var(--grid-cell) var(--grid-cell);
+  background-position: calc(
+      50% +
+      var(--grid-cell) /
+      2 +
+      var(--grid-center-shift)
+    )
+    0;
+}
+
+@media (min-width: 48rem) {
+  .bg-grid-lines {
+    --grid-center-shift: 38px;
+  }
 }
 
 /* ------------------------------

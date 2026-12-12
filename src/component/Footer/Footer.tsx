@@ -1,6 +1,7 @@
 import {
   Award,
   BookOpen,
+  Briefcase,
   Camera,
   Code,
   Code2,
@@ -8,6 +9,7 @@ import {
   Cpu,
   Folder,
   Heart,
+  Link as LinkIcon,
   MapPin,
   Package,
   Play,
@@ -21,21 +23,19 @@ import {
 import Image from "next/image";
 import { ContactFormWrapper } from "@/component/Contact/ContactFormWrapper";
 import {
+  DevToIcon,
   GitHubIcon,
+  GitLabIcon,
+  HashnodeIcon,
   InstagramIcon,
   LeetCodeIcon,
   LinkedInIcon,
+  MediumIcon,
   ObservatoryIcon,
   TwitterXIcon,
   YouTubeIcon,
 } from "@/component/Icons";
-import {
-  CodingProfiles,
-  images,
-  MyWebsites,
-  QuickLinks,
-  SocialMedia,
-} from "@/static/info/footer";
+import { FOOTER_COLUMNS, images } from "@/static/info/footer";
 import { ScrollToTop } from "./ScrollToTop";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -54,7 +54,13 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   BookOpen,
   MapPin,
   Package,
+  Briefcase,
+  Link: LinkIcon,
   GitHub: GitHubIcon,
+  GitLab: GitLabIcon,
+  Medium: MediumIcon,
+  DevTo: DevToIcon,
+  Hashnode: HashnodeIcon,
   LinkedIn: LinkedInIcon,
   Twitter: TwitterXIcon,
   YouTube: YouTubeIcon,
@@ -96,7 +102,11 @@ function NavLink({
             }`}
           />
         )}
-        <span className="font-sans font-medium truncate">{label}</span>
+        <span
+          className={`font-sans font-medium ${compact ? "leading-snug" : "truncate"}`}
+        >
+          {label}
+        </span>
       </a>
     </li>
   );
@@ -121,7 +131,8 @@ export function FooterSectionMobile() {
             </div>
             <div>
               <h2 className="text-3xl font-normal text-[#f3ebdd] font-serif tracking-tight">
-                Shardendu <span className="italic text-[#d9a55b]">Mishra</span>
+                Shardendu Sankritya{" "}
+                <span className="italic text-[#d9a55b]">Mishra</span>
               </h2>
               <p className="text-xs uppercase tracking-[0.3em] text-[#d9a55b]">
                 Software Engineer
@@ -129,7 +140,8 @@ export function FooterSectionMobile() {
             </div>
           </div>
           <p className="mt-4 text-base sm:text-lg text-[#b9ae9d] leading-relaxed">
-            Software Engineer engineering modern, high-impact systems.
+            Curious engineer. I build things, break them, and write down what I
+            learn.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs uppercase tracking-[0.2em]">
             <span className="rounded-md border border-[#2f2923] bg-[#1e1a16] px-3 py-1 text-[#b9ae9d]">
@@ -153,73 +165,31 @@ export function FooterSectionMobile() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <section className="rounded-2xl border border-[#2f2923] bg-[#161311]/40 p-5">
-            <ColumnHeading>Quick Links</ColumnHeading>
-            <ul className="grid grid-cols-2 gap-2">
-              {Object.entries(QuickLinks).map(([key, data]) => (
-                <NavLink
-                  key={key}
-                  href={data.url}
-                  label={key}
-                  icon={data.icon}
-                  compact
-                />
-              ))}
-            </ul>
-          </section>
-
-          <section className="rounded-2xl border border-[#2f2923] bg-[#161311]/40 p-5">
-            <ColumnHeading>My Websites</ColumnHeading>
-            <ul className="grid grid-cols-2 gap-2">
-              {Object.entries(MyWebsites).map(([key, data]) => (
-                <NavLink
-                  key={key}
-                  href={data.url}
-                  label={data.name}
-                  icon={data.icon}
-                  external
-                  compact
-                />
-              ))}
-            </ul>
-          </section>
-
-          <section className="rounded-2xl border border-[#2f2923] bg-[#161311]/40 p-5">
-            <ColumnHeading>Social Media</ColumnHeading>
-            <ul className="grid grid-cols-2 gap-2">
-              {Object.entries(SocialMedia).map(([key, data]) => (
-                <NavLink
-                  key={key}
-                  href={data.url}
-                  label={key}
-                  icon={data.icon}
-                  external
-                  compact
-                />
-              ))}
-            </ul>
-          </section>
-
-          <section className="rounded-2xl border border-[#2f2923] bg-[#161311]/40 p-5">
-            <ColumnHeading>Coding</ColumnHeading>
-            <ul className="grid grid-cols-2 gap-2">
-              {Object.entries(CodingProfiles).map(([key, data]) => (
-                <NavLink
-                  key={key}
-                  href={data.url}
-                  label={key}
-                  icon={data.icon}
-                  external
-                  compact
-                />
-              ))}
-            </ul>
-          </section>
-        </div>
+        <nav aria-label="Footer" className="grid gap-5 sm:grid-cols-2">
+          {FOOTER_COLUMNS.map((column) => (
+            <section
+              key={column.title}
+              className="rounded-2xl border border-[#2f2923] bg-[#161311]/40 p-5"
+            >
+              <ColumnHeading>{column.title}</ColumnHeading>
+              <ul className="grid grid-cols-2 gap-2">
+                {column.links.map((link) => (
+                  <NavLink
+                    key={link.label}
+                    href={link.url}
+                    label={link.label}
+                    icon={link.icon}
+                    external={link.external}
+                    compact
+                  />
+                ))}
+              </ul>
+            </section>
+          ))}
+        </nav>
 
         <div className="mt-8 flex items-center justify-between border-t border-[#2f2923] pt-5 text-sm sm:text-base text-[#8e8374]">
-          <p>Shardendu Mishra</p>
+          <p>Shardendu Sankritya Mishra</p>
           <ScrollToTop variant="mobile" />
         </div>
       </div>
@@ -238,7 +208,7 @@ export function FooterSection() {
             <div>
               <div className="flex items-center gap-4 mb-4">
                 <h2 className="text-5xl sm:text-6xl lg:text-7xl font-normal text-[#f3ebdd] font-serif tracking-tight leading-none">
-                  Shardendu{" "}
+                  Shardendu Sankritya{" "}
                   <span className="italic text-[#d9a55b]">Mishra</span>
                 </h2>
                 <span className="text-sm sm:text-base px-3.5 py-1 rounded-md border border-[#d9a55b]/30 bg-[#d9a55b]/10 text-[#d9a55b] font-mono font-medium">
@@ -246,7 +216,8 @@ export function FooterSection() {
                 </span>
               </div>
               <p className="text-[#b9ae9d] text-lg sm:text-xl lg:text-2xl font-sans leading-relaxed max-w-xl">
-                Software Engineer engineering modern, high-impact systems.
+                Curious engineer. I build things, break them, and write down
+                what I learn.
               </p>
             </div>
 
@@ -258,7 +229,7 @@ export function FooterSection() {
               <span>
                 by{" "}
                 <span className="font-serif italic text-lg sm:text-xl lg:text-2xl text-[#f3ebdd]">
-                  Shardendu Mishra
+                  Shardendu Sankritya Mishra
                 </span>
               </span>
             </div>
@@ -279,7 +250,7 @@ export function FooterSection() {
             </div>
 
             <p className="text-sm sm:text-base lg:text-lg text-[#8e8374]">
-              © 2026 Shardendu Mishra. All rights reserved.
+              © 2026 Shardendu Sankritya Mishra. All rights reserved.
             </p>
 
             <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
@@ -329,66 +300,27 @@ export function FooterSection() {
         </div>
 
         {/* Nav link columns */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-14 sm:mb-20">
-          <div>
-            <ColumnHeading>Quick Links</ColumnHeading>
-            <ul className="space-y-3.5">
-              {Object.entries(QuickLinks).map(([key, data]) => (
-                <NavLink
-                  key={key}
-                  href={data.url}
-                  label={key}
-                  icon={data.icon}
-                />
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <ColumnHeading>My Websites</ColumnHeading>
-            <ul className="space-y-3.5">
-              {Object.entries(MyWebsites).map(([key, data]) => (
-                <NavLink
-                  key={key}
-                  href={data.url}
-                  label={data.name}
-                  icon={data.icon}
-                  external
-                />
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <ColumnHeading>Social Media</ColumnHeading>
-            <ul className="space-y-3.5">
-              {Object.entries(SocialMedia).map(([key, data]) => (
-                <NavLink
-                  key={key}
-                  href={data.url}
-                  label={key}
-                  icon={data.icon}
-                  external
-                />
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <ColumnHeading>Coding</ColumnHeading>
-            <ul className="space-y-3.5">
-              {Object.entries(CodingProfiles).map(([key, data]) => (
-                <NavLink
-                  key={key}
-                  href={data.url}
-                  label={key}
-                  icon={data.icon}
-                  external
-                />
-              ))}
-            </ul>
-          </div>
-        </div>
+        <nav
+          aria-label="Footer"
+          className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-14 sm:mb-20"
+        >
+          {FOOTER_COLUMNS.map((column) => (
+            <div key={column.title}>
+              <ColumnHeading>{column.title}</ColumnHeading>
+              <ul className="space-y-3.5">
+                {column.links.map((link) => (
+                  <NavLink
+                    key={link.label}
+                    href={link.url}
+                    label={link.label}
+                    icon={link.icon}
+                    external={link.external}
+                  />
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
       </div>
     </footer>
   );

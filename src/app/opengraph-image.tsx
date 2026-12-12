@@ -75,7 +75,7 @@ export default async function Image() {
             marginBottom: 20,
           }}
         >
-          Shardendu Mishra
+          Shardendu Sankritya Mishra
         </div>
         <div
           style={{

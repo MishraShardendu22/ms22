@@ -53,12 +53,12 @@ import {
 } from "@/lib/structuredData";
 
 const HOME_METADATA = {
-  title: "Shardendu Mishra | Software Developer and Engineer",
+  title: "Shardendu Sankritya Mishra | Software Developer and Engineer",
   description:
     "Software Developer specializing in Go, React, Next.js & TypeScript. Explore projects, experience, certifications, volunteer work, and contact details.",
   path: "/",
   keywords: [
-    "Shardendu Mishra",
+    "Shardendu Sankritya Mishra",
     "Software Developer",
     "Portfolio",
     "Projects",

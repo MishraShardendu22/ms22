@@ -26,7 +26,7 @@ export async function generateMetadata({
       const certificate = response.data;
       const cleanDesc = stripMarkdown(certificate.description || "");
       const description =
-        `${certificate.title} certification from ${certificate.issuer}. ${cleanDesc.slice(0, 80) || "Professional certification by Shardendu Mishra."}`.slice(
+        `${certificate.title} certification from ${certificate.issuer}. ${cleanDesc.slice(0, 80) || "Professional certification by Shardendu Sankritya Mishra."}`.slice(
           0,
           160,
         );
@@ -38,14 +38,14 @@ export async function generateMetadata({
           certificate.title,
           certificate.issuer,
           ...(certificate.skills || []),
-          "Shardendu Mishra",
+          "Shardendu Sankritya Mishra",
           "Certification",
         ],
         openGraph: {
-          title: `${certificate.title} - ${certificate.issuer} | Shardendu Mishra`,
+          title: `${certificate.title} - ${certificate.issuer} | Shardendu Sankritya Mishra`,
           description: description,
           url: `${baseUrl}/certificates/${id}`,
-          siteName: "Shardendu Mishra Portfolio",
+          siteName: "Shardendu Sankritya Mishra Portfolio",
           type: "article",
           locale: "en_US",
           images: [
@@ -53,13 +53,13 @@ export async function generateMetadata({
               url: `${baseUrl}/opengraph-image`,
               width: 1200,
               height: 630,
-              alt: `${certificate.title} - Certificate by Shardendu Mishra`,
+              alt: `${certificate.title} - Certificate by Shardendu Sankritya Mishra`,
             },
           ],
         },
         twitter: {
           card: "summary_large_image",
-          title: `${certificate.title} - ${certificate.issuer} | Shardendu Mishra`,
+          title: `${certificate.title} - ${certificate.issuer} | Shardendu Sankritya Mishra`,
           description: description,
           creator: "@Shardendu_M",
         },
@@ -85,8 +85,9 @@ export async function generateMetadata({
   }
 
   return {
-    title: "Certificate Details | Shardendu Mishra",
-    description: "View professional certification details by Shardendu Mishra.",
+    title: "Certificate Details | Shardendu Sankritya Mishra",
+    description:
+      "View professional certification details by Shardendu Sankritya Mishra.",
     alternates: {
       canonical: `${baseUrl}/certificates`,
     },

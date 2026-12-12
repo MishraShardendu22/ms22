@@ -203,7 +203,9 @@ async function fetchLatestCommit(): Promise<AgentRepoCommit | null> {
     const message =
       data.commit?.message?.split("\n")[0] || "Update agent skills";
     const author =
-      data.commit?.author?.name || data.author?.login || "Shardendu Mishra";
+      data.commit?.author?.name ||
+      data.author?.login ||
+      "Shardendu Sankritya Mishra";
     const date = data.commit?.author?.date || new Date().toISOString();
     const verified = Boolean(data.commit?.verification?.verified);
     const htmlUrl =

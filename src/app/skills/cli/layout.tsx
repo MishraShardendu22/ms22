@@ -4,7 +4,7 @@ import { generatePageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = generatePageMetadata({
   title: "skills-sync CLI Tool Guide & Documentation",
   description:
-    "Complete documentation and installation guide for skills-sync — the autonomous AI agent skills cross-repository synchronization engine by Shardendu Mishra.",
+    "Complete documentation and installation guide for skills-sync — the autonomous AI agent skills cross-repository synchronization engine by Shardendu Sankritya Mishra.",
   path: "/skills/cli",
   keywords: [
     "skills-sync",
@@ -13,7 +13,7 @@ export const metadata: Metadata = generatePageMetadata({
     "AI agent skills CLI",
     "cross repository sync",
     "SKILL.md",
-    "Shardendu Mishra",
+    "Shardendu Sankritya Mishra",
     "Antigravity skills sync",
     "developer CLI tools",
   ],

@@ -110,8 +110,8 @@ export function Sidebar() {
           <Link
             href="/"
             className="group relative flex items-center justify-center p-1 rounded-lg transition-transform hover:scale-105"
-            data-tooltip="Shardendu Mishra"
-            aria-label="Shardendu Mishra Home"
+            data-tooltip="Shardendu Sankritya Mishra"
+            aria-label="Shardendu Sankritya Mishra Home"
           >
             <Image
               src={CDN_GO_SVG}

@@ -12,7 +12,7 @@ export const ImageContainer = () => {
         {/* Planetary Hero Art */}
         <Image
           src="/images/hero.webp"
-          alt="Shardendu Mishra - Observatory Planetary Artwork"
+          alt="Shardendu Sankritya Mishra - Observatory Planetary Artwork"
           fill
           priority
           sizes="(max-width: 960px) 100vw, 45vw"
@@ -39,7 +39,7 @@ export const ImageContainer = () => {
           <div className="relative w-11 h-11 rounded-md overflow-hidden shrink-0 border border-[#2f2923]">
             <Image
               src={CDN_PROFESSIONAL_AVIF}
-              alt="Shardendu Mishra"
+              alt="Shardendu Sankritya Mishra"
               fill
               className="object-cover"
               sizes="44px"
@@ -48,7 +48,7 @@ export const ImageContainer = () => {
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-1">
               <span className="text-xs font-semibold text-[#f3ebdd] truncate">
-                Shardendu Mishra
+                Shardendu Sankritya Mishra
               </span>
               <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-[#1e1a16] text-[#d9a55b] border border-[#2f2923]">
                 IIIT Dharwad
