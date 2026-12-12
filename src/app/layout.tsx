@@ -257,7 +257,8 @@ export default function RootLayout({
         </div>
         <div className="relative z-10 flex min-h-screen w-full max-w-full overflow-x-clip">
           <SidebarWrapper />
-          <div className="flex-1 min-w-0 w-full max-w-full overflow-x-clip">
+          {/* Bottom padding keeps content clear of the mobile nav bar */}
+          <div className="flex-1 min-w-0 w-full max-w-full overflow-x-clip pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
             {children}
           </div>
         </div>
