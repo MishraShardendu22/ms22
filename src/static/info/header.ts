@@ -6,27 +6,28 @@ import {
   TwitterXIcon,
   YouTubeIcon,
 } from "@/component/Icons";
+import { PROFILES } from "../profiles";
 import type { Introduction } from "./types";
 
 export const SocialLinks = {
   GitHub: {
-    url: "https://github.com/MishraShardendu22",
+    url: PROFILES.github,
     icon: GitHubIcon,
   },
   LinkedIn: {
-    url: "https://www.linkedin.com/in/mishrashardendu22/",
+    url: PROFILES.linkedin,
     icon: LinkedInIcon,
   },
   YouTube: {
-    url: "https://www.youtube.com/@mishrashardendu22",
+    url: PROFILES.youtube,
     icon: YouTubeIcon,
   },
   Instagram: {
-    url: "https://www.instagram.com/mishrashardendu22/",
+    url: PROFILES.instagram,
     icon: InstagramIcon,
   },
   Twitter: {
-    url: "https://x.com/Shardendu_M",
+    url: PROFILES.x,
     icon: TwitterXIcon,
   },
   resume: {

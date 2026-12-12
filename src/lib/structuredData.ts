@@ -1,5 +1,6 @@
 import { CDN_PROFESSIONAL_AVIF } from "@/static/cdn";
 import { BaseURL } from "@/static/data";
+import { IDENTITY_PROFILE_URLS } from "@/static/profiles";
 import { SAME_AS_URLS } from "@/static/site";
 
 export interface PersonSchema {
@@ -146,17 +147,7 @@ export function generateProfilePageSchema() {
       description:
         "Software Developer and Engineer specializing in Go, React, and cloud-native solutions",
       image: CDN_PROFESSIONAL_AVIF,
-      sameAs: [
-        "https://github.com/MishraShardendu22",
-        "https://github.com/ShardenduMishra22",
-        "https://www.linkedin.com/in/mishrashardendu22/",
-        "https://x.com/Shardendu_M",
-        "https://www.instagram.com/mishrashardendu22/",
-        "https://leetcode.com/u/MishraShardendu22/",
-        "https://www.reddit.com/user/SouLVaGeTa/",
-        "https://t.me/MishraShardendu22",
-        "https://www.youtube.com/@mishrashardendu22",
-      ],
+      sameAs: IDENTITY_PROFILE_URLS,
       knowsAbout: [
         "Go Programming",
         "React.js",

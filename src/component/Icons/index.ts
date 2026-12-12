@@ -1,9 +1,11 @@
 export {
   DiscordIcon,
   GitHubIcon,
+  GitLabIcon,
   InstagramIcon,
   LeetCodeIcon,
   LinkedInIcon,
+  MediumIcon,
   ObservatoryIcon,
   RedditIcon,
   ResumeIcon,

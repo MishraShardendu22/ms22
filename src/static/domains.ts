@@ -39,6 +39,10 @@ export const DomainName: string = (() => {
  */
 export const SUBDOMAINS = {
   blogs: process.env.NEXT_PUBLIC_BLOGS_URL || `https://blog.${PRIMARY_DOMAIN}`,
+  // Holdfast, the GitHub backup product.
+  holdfast:
+    process.env.NEXT_PUBLIC_HOLDFAST_URL ||
+    `https://holdfast.${PRIMARY_DOMAIN}`,
   // Frozen resume showcase: stays on this host.
   github:
     process.env.NEXT_PUBLIC_GITHUB_BACKUP_URL ||
