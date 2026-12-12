@@ -1,84 +1,144 @@
-import { BaseURL, SUBDOMAINS } from "../data";
+import { InternalRoutes, SUBDOMAINS } from "../data";
+import { PROFILES } from "../profiles";
 
-export const QuickLinks = {
-  Project: {
-    url: `${BaseURL}/projects`,
-    icon: "Folder",
-  },
-  Skills: {
-    url: `${BaseURL}/skills`,
-    icon: "Cpu",
-  },
-  Certification: {
-    url: `${BaseURL}/certificates`,
-    icon: "Award",
-  },
-  "RSS Feed": {
-    url: `${BaseURL}/feed.xml`,
-    icon: "Rss",
-  },
-};
+export interface FooterLink {
+  label: string;
+  url: string;
+  /** Key into the footer component's icon map. */
+  icon: string;
+  external?: boolean;
+}
 
-export const MyWebsites = {
-  "Frozen UI": {
-    url: SUBDOMAINS.frozenUi,
-    name: "Frozen UI",
-    icon: "Package",
-  },
-  "GitHub Backup": {
-    url: SUBDOMAINS.github,
-    name: "GitHub Backup",
-    icon: "Observatory",
-  },
-  Blogs: {
-    url: SUBDOMAINS.blogs,
-    name: "Blogs",
-    icon: "Code",
-  },
-  "Observatory UI": {
-    url: SUBDOMAINS.design,
-    name: "Observatory UI",
-    icon: "Cpu",
-  },
-};
+export interface FooterColumn {
+  title: string;
+  links: FooterLink[];
+}
 
-export const SocialMedia = {
-  Twitter: {
-    url: "https://x.com/Shardendu_M",
-    icon: "Twitter",
-  },
-  LinkedIn: {
-    url: "https://www.linkedin.com/in/mishrashardendu22/",
-    icon: "LinkedIn",
-  },
-  YouTube: {
-    url: "https://www.youtube.com/@mishrashardendu22",
-    icon: "YouTube",
-  },
-  Instagram: {
-    url: "https://www.instagram.com/mishrashardendu22",
-    icon: "Instagram",
-  },
-};
+const blogUrl = `${SUBDOMAINS.blogs.replace(/\/$/, "")}/read`;
 
-export const CodingProfiles = {
-  LeetCode: {
-    url: "https://leetcode.com/u/MishraShardendu22/",
-    icon: "LeetCode",
+/**
+ * Footer link columns, in display order. Every external profile URL comes from
+ * PROFILES so the footer, /links and the JSON-LD stay in sync.
+ */
+export const FOOTER_COLUMNS: FooterColumn[] = [
+  {
+    title: "Explore",
+    links: [
+      {
+        label: "Projects",
+        url: InternalRoutes.projects,
+        icon: "Folder",
+      },
+      {
+        label: "Experience",
+        url: InternalRoutes.experiences,
+        icon: "Briefcase",
+      },
+      {
+        label: "Certifications",
+        url: InternalRoutes.certificates,
+        icon: "Award",
+      },
+      { label: "Blog", url: blogUrl, icon: "BookOpen", external: true },
+      {
+        label: "All links",
+        url: InternalRoutes.links,
+        icon: "Link",
+      },
+      {
+        label: "RSS feed",
+        url: InternalRoutes.feed,
+        icon: "Rss",
+      },
+    ],
   },
-  "GitHub Main": {
-    url: "https://github.com/MishraShardendu22",
-    icon: "GitHub",
+  {
+    title: "Products",
+    links: [
+      {
+        label: "Holdfast",
+        url: SUBDOMAINS.holdfast,
+        icon: "Shield",
+        external: true,
+      },
+      {
+        label: "Holdfast Docs",
+        url: SUBDOMAINS.docs,
+        icon: "BookOpen",
+        external: true,
+      },
+      {
+        label: "Observatory UI",
+        url: SUBDOMAINS.design,
+        icon: "Cpu",
+        external: true,
+      },
+      // Frozen resume showcase: linked, never changed.
+      {
+        label: "GitHub Backup v1",
+        url: SUBDOMAINS.github,
+        icon: "Observatory",
+        external: true,
+      },
+      {
+        label: "Frozen UI",
+        url: SUBDOMAINS.frozenUi,
+        icon: "Package",
+        external: true,
+      },
+    ],
   },
-  "GitHub Learning": {
-    url: "https://github.com/ShardenduMishra22",
-    icon: "GitHub",
+  {
+    title: "Social",
+    links: [
+      {
+        label: "Instagram",
+        url: PROFILES.instagram,
+        icon: "Instagram",
+        external: true,
+      },
+      { label: "X", url: PROFILES.x, icon: "Twitter", external: true },
+      {
+        label: "LinkedIn",
+        url: PROFILES.linkedin,
+        icon: "LinkedIn",
+        external: true,
+      },
+      {
+        label: "YouTube",
+        url: PROFILES.youtube,
+        icon: "YouTube",
+        external: true,
+      },
+      {
+        label: "Instagram (personal)",
+        url: PROFILES.instagramPersonal,
+        icon: "Instagram",
+        external: true,
+      },
+    ],
   },
-  Documentation: {
-    url: SUBDOMAINS.docs,
-    icon: "BookOpen",
+  {
+    title: "Code",
+    links: [
+      { label: "GitHub", url: PROFILES.github, icon: "GitHub", external: true },
+      {
+        label: "GitHub (learning)",
+        url: PROFILES.githubLearning,
+        icon: "GitHub",
+        external: true,
+      },
+      { label: "GitLab", url: PROFILES.gitlab, icon: "GitLab", external: true },
+      {
+        label: "LeetCode",
+        url: PROFILES.leetcode,
+        icon: "LeetCode",
+        external: true,
+      },
+      { label: "Medium", url: PROFILES.medium, icon: "Medium", external: true },
+    ],
   },
-};
+];
 
 export const images = {
   go: {
