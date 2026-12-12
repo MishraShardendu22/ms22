@@ -12,6 +12,8 @@ export type LinkPlatform =
   | "youtube"
   | "leetcode"
   | "medium"
+  | "devto"
+  | "hashnode"
   | "reddit"
   | "telegram"
   | "discord"
@@ -228,5 +230,23 @@ export const SOCIAL_LINKS: SocialLink[] = [
     url: PROFILES.medium,
     category: "coding",
     description: "Articles, cross-posted from the blog.",
+  },
+  {
+    name: "DEV",
+    platform: "devto",
+    tag: "Writing",
+    username: "@mishrashardendu22",
+    url: PROFILES.devto,
+    category: "coding",
+    description: "Short posts and cross-posts for the DEV community.",
+  },
+  {
+    name: "Hashnode",
+    platform: "hashnode",
+    tag: "Writing",
+    username: "@mishrashardendu22",
+    url: PROFILES.hashnode,
+    category: "coding",
+    description: "Engineering notes and cross-posts from the blog.",
   },
 ];

@@ -119,7 +119,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Code",
+    title: "Code & writing",
     links: [
       { label: "GitHub", url: PROFILES.github, icon: "GitHub", external: true },
       {
@@ -136,6 +136,18 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         external: true,
       },
       { label: "Medium", url: PROFILES.medium, icon: "Medium", external: true },
+      {
+        label: "DEV",
+        url: PROFILES.devto,
+        icon: "DevTo",
+        external: true,
+      },
+      {
+        label: "Hashnode",
+        url: PROFILES.hashnode,
+        icon: "Hashnode",
+        external: true,
+      },
     ],
   },
 ];

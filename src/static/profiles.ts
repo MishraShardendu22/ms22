@@ -16,6 +16,8 @@ export const PROFILES = {
   youtube: "https://www.youtube.com/@mishrashardendu22",
   leetcode: "https://leetcode.com/u/MishraShardendu22/",
   medium: "https://medium.com/@shardendumishra01",
+  devto: "https://dev.to/mishrashardendu22",
+  hashnode: "https://hashnode.com/@mishrashardendu22",
   reddit: "https://www.reddit.com/user/SouLVaGeTa/",
   telegram: "https://t.me/MishraShardendu22",
   discord: "https://discord.com/users/shardendumishra_22",
@@ -33,6 +35,8 @@ export const IDENTITY_PROFILE_URLS: string[] = [
   PROFILES.youtube,
   PROFILES.leetcode,
   PROFILES.medium,
+  PROFILES.devto,
+  PROFILES.hashnode,
   PROFILES.reddit,
   PROFILES.telegram,
 ];

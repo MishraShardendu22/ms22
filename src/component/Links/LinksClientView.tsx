@@ -14,9 +14,11 @@ import {
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
+  DevToIcon,
   DiscordIcon,
   GitHubIcon,
   GitLabIcon,
+  HashnodeIcon,
   InstagramIcon,
   LeetCodeIcon,
   LinkedInIcon,
@@ -166,6 +168,26 @@ function getPlatformStyle(platform: LinkPlatform): PlatformStyle {
         glowGradient:
           "from-[#f3ebdd]/20 via-[rgba(243,235,221,0.05)] to-transparent",
         accentText: "text-[#f3ebdd]",
+      };
+    case "devto":
+      return {
+        icon: DevToIcon,
+        badgeBg: "bg-[#f3ebdd]/10 text-[#f3ebdd] border-[#f3ebdd]/30",
+        iconBg: "bg-[#f3ebdd]/10 text-[#f3ebdd] border-[#f3ebdd]/30",
+        borderHover: "hover:border-[#f3ebdd]/45",
+        glowGradient:
+          "from-[#f3ebdd]/20 via-[rgba(243,235,221,0.05)] to-transparent",
+        accentText: "text-[#f3ebdd]",
+      };
+    case "hashnode":
+      return {
+        icon: HashnodeIcon,
+        badgeBg: "bg-[#2962ff]/15 text-[#7a9bff] border-[#2962ff]/35",
+        iconBg: "bg-[#2962ff]/10 text-[#7a9bff] border-[#2962ff]/30",
+        borderHover: "hover:border-[#2962ff]/50",
+        glowGradient:
+          "from-[#2962ff]/25 via-[rgba(41,98,255,0.08)] to-transparent",
+        accentText: "text-[#7a9bff]",
       };
     case "holdfast":
       return {

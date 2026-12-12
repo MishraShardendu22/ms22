@@ -23,8 +23,10 @@ import {
 import Image from "next/image";
 import { ContactFormWrapper } from "@/component/Contact/ContactFormWrapper";
 import {
+  DevToIcon,
   GitHubIcon,
   GitLabIcon,
+  HashnodeIcon,
   InstagramIcon,
   LeetCodeIcon,
   LinkedInIcon,
@@ -57,6 +59,8 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   GitHub: GitHubIcon,
   GitLab: GitLabIcon,
   Medium: MediumIcon,
+  DevTo: DevToIcon,
+  Hashnode: HashnodeIcon,
   LinkedIn: LinkedInIcon,
   Twitter: TwitterXIcon,
   YouTube: YouTubeIcon,
