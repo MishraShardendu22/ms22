@@ -5,6 +5,7 @@ import {
   LiftChart,
   TrainingCalendar,
   WeeklyVolumeChart,
+  WeightChart,
 } from "@/component/Gym";
 import { EmptyState } from "@/component/Section";
 import {
@@ -146,6 +147,16 @@ export default async function GymPage() {
                 today={today}
               />
             </section>
+
+            {data.weights.length > 0 && (
+              <section className="bg-[#161311] border border-[#2f2923] rounded-2xl p-4">
+                <SectionTitle
+                  title="Body weight"
+                  note="Day by day, from my nutrition log. Hover a point for the exact weight."
+                />
+                <WeightChart points={data.weights} />
+              </section>
+            )}
 
             <section>
               <SectionTitle

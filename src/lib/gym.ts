@@ -64,6 +64,8 @@ export interface GymProgram {
     /** Fewest reps a set needs to count as a load PR. */
     pr_min_reps?: number;
     pr_rule?: string;
+    /** Where the day-by-day body weight lives (a CSV with date and weight_kg). */
+    weight_source?: { repo?: string; path?: string };
   };
   days?: Record<
     string,
@@ -88,6 +90,11 @@ export interface SplitDay {
   rest: boolean;
 }
 
+export interface WeightPoint {
+  date: string;
+  kg: number;
+}
+
 export interface GymData {
   sets: GymSet[];
   series: ExerciseSeries[];
@@ -97,6 +104,7 @@ export interface GymData {
   site: NonNullable<GymProgram["site"]>;
   split: SplitDay[];
   dailyBlock: string[];
+  weights: WeightPoint[];
   firstDate: string;
   lastDate: string;
   sessionCount: number;
@@ -422,7 +430,26 @@ export function buildSplit(program: GymProgram): SplitDay[] {
   });
 }
 
-export function summarize(allSets: GymSet[], program: GymProgram): GymData {
+/** body-weight.csv rows (date, weight_kg), one per date (the last row wins), oldest first. */
+export function parseWeights(text: string): WeightPoint[] {
+  const byDate = new Map<string, number>();
+  for (const r of rowsToObjects(text)) {
+    const date = (r.date ?? "").trim();
+    const kg = toNumber(r.weight_kg);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && kg !== null && kg > 0) {
+      byDate.set(date, kg);
+    }
+  }
+  return [...byDate.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, kg]) => ({ date, kg }));
+}
+
+export function summarize(
+  allSets: GymSet[],
+  program: GymProgram,
+  weights: WeightPoint[] = [],
+): GymData {
   const sets = fromStart(allSets, program);
   const dates = [...new Set(sets.map((s) => s.date))].sort();
   const setsPerDay: Record<string, number> = {};
@@ -437,6 +464,7 @@ export function summarize(allSets: GymSet[], program: GymProgram): GymData {
     site: program.site ?? {},
     split: buildSplit(program),
     dailyBlock: program.daily_block ?? [],
+    weights,
     firstDate: dates[0] ?? "",
     lastDate: dates.at(-1) ?? "",
     sessionCount: dates.length,
@@ -448,7 +476,10 @@ export function summarize(allSets: GymSet[], program: GymProgram): GymData {
   };
 }
 
-async function fetchRepoFile(path: string): Promise<string> {
+async function fetchRepoFile(
+  path: string,
+  repo: string = GYM_REPO,
+): Promise<string> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github.raw+json",
     "User-Agent": "MishraShardendu22-Portfolio",
@@ -458,7 +489,7 @@ async function fetchRepoFile(path: string): Promise<string> {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const res = await fetch(
-    `https://api.github.com/repos/${GYM_REPO}/contents/${path}?ref=main`,
+    `https://api.github.com/repos/${repo}/contents/${path}`,
     {
       headers,
       next: { revalidate: REVALIDATE_SECONDS, tags: [GYM_CACHE_TAG] },
@@ -470,6 +501,18 @@ async function fetchRepoFile(path: string): Promise<string> {
   return res.text();
 }
 
+/** The weight chart is optional: a missing or unreadable file only hides it. */
+async function getWeights(program: GymProgram): Promise<WeightPoint[]> {
+  const source = program.site?.weight_source;
+  if (!source?.repo || !source.path) return [];
+  try {
+    return parseWeights(await fetchRepoFile(source.path, source.repo));
+  } catch (error) {
+    console.warn("Body weight not loaded:", error);
+    return [];
+  }
+}
+
 export async function getGymData(): Promise<GymData | null> {
   try {
     const [log, programText] = await Promise.all([
@@ -477,7 +520,11 @@ export async function getGymData(): Promise<GymData | null> {
       fetchRepoFile("program.json"),
     ]);
     const program = parseProgram(programText);
-    return summarize(parseWorkoutLog(log, program), program);
+    return summarize(
+      parseWorkoutLog(log, program),
+      program,
+      await getWeights(program),
+    );
   } catch (error) {
     console.error("Error fetching gym data:", error);
     return null;

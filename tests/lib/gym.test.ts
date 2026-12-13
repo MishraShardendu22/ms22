@@ -9,6 +9,7 @@ import {
   type GymProgram,
   parseCsv,
   parseProgram,
+  parseWeights,
   parseWorkoutLog,
   trainingStats,
 } from "@/lib/gym";
@@ -208,6 +209,19 @@ describe("buildRecords and fromStart", () => {
         reps: "7",
         date: "2026-11-30",
       },
+    ]);
+  });
+});
+
+describe("parseWeights", () => {
+  it("keeps one weight per date, the last row winning, oldest first", () => {
+    expect(
+      parseWeights(
+        "date,day,weight_kg,notes\n2026-12-09,Wednesday,49.7,\n2026-12-07,Monday,49.6,\n2026-12-09,Wednesday,49.8,corrected\n2026-12-10,Thursday,,\n",
+      ),
+    ).toEqual([
+      { date: "2026-12-07", kg: 49.6 },
+      { date: "2026-12-09", kg: 49.8 },
     ]);
   });
 });
