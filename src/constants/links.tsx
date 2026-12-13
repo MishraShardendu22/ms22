@@ -5,7 +5,6 @@ export type LinkPlatform =
   | "site"
   | "holdfast"
   | "github"
-  | "gitlab"
   | "linkedin"
   | "x"
   | "instagram"
@@ -203,15 +202,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
     url: PROFILES.githubLearning,
     category: "coding",
     description: "Practice repos and experiments from learning new things.",
-  },
-  {
-    name: "GitLab",
-    platform: "gitlab",
-    tag: "Mirror",
-    username: "@shardendumishra01",
-    url: PROFILES.gitlab,
-    category: "coding",
-    description: "Mirrors and the odd project that lives on GitLab.",
   },
   {
     name: "LeetCode",

@@ -25,7 +25,6 @@ import { ContactFormWrapper } from "@/component/Contact/ContactFormWrapper";
 import {
   DevToIcon,
   GitHubIcon,
-  GitLabIcon,
   HashnodeIcon,
   InstagramIcon,
   LeetCodeIcon,
@@ -57,7 +56,6 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Briefcase,
   Link: LinkIcon,
   GitHub: GitHubIcon,
-  GitLab: GitLabIcon,
   Medium: MediumIcon,
   DevTo: DevToIcon,
   Hashnode: HashnodeIcon,

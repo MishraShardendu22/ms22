@@ -17,7 +17,6 @@ import {
   DevToIcon,
   DiscordIcon,
   GitHubIcon,
-  GitLabIcon,
   HashnodeIcon,
   InstagramIcon,
   LeetCodeIcon,
@@ -148,16 +147,6 @@ function getPlatformStyle(platform: LinkPlatform): PlatformStyle {
         glowGradient:
           "from-[#1e8cbe]/25 via-[rgba(30,140,190,0.08)] to-transparent",
         accentText: "text-[#54b8e6]",
-      };
-    case "gitlab":
-      return {
-        icon: GitLabIcon,
-        badgeBg: "bg-[#fc6d26]/15 text-[#ff9a5c] border-[#fc6d26]/35",
-        iconBg: "bg-[#fc6d26]/10 text-[#ff9a5c] border-[#fc6d26]/30",
-        borderHover: "hover:border-[#fc6d26]/50",
-        glowGradient:
-          "from-[#fc6d26]/25 via-[rgba(252,109,38,0.08)] to-transparent",
-        accentText: "text-[#ff9a5c]",
       };
     case "medium":
       return {

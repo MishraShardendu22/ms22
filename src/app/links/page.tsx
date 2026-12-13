@@ -6,7 +6,7 @@ import { generatePageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = generatePageMetadata({
   title: "All My Links",
   description:
-    "Every link in one place: Holdfast and my other projects, Instagram, X, LinkedIn and YouTube, and my code on GitHub, GitLab and LeetCode.",
+    "Every link in one place: Holdfast and my other projects, Instagram, X, LinkedIn and YouTube, and my code on GitHub and LeetCode.",
   path: "/links",
   keywords: [
     "social links",

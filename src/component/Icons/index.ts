@@ -2,7 +2,6 @@ export {
   DevToIcon,
   DiscordIcon,
   GitHubIcon,
-  GitLabIcon,
   HashnodeIcon,
   InstagramIcon,
   LeetCodeIcon,

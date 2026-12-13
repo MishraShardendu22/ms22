@@ -128,7 +128,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         icon: "GitHub",
         external: true,
       },
-      { label: "GitLab", url: PROFILES.gitlab, icon: "GitLab", external: true },
       {
         label: "LeetCode",
         url: PROFILES.leetcode,

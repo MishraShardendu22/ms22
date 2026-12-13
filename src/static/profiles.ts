@@ -6,7 +6,6 @@
 export const PROFILES = {
   github: "https://github.com/MishraShardendu22",
   githubLearning: "https://github.com/ShardenduMishra22",
-  gitlab: "https://gitlab.com/shardendumishra01",
   linkedin: "https://www.linkedin.com/in/mishrashardendu22/",
   x: "https://x.com/Shardendu_M",
   /** Public build log: gym, Holdfast, engineering mistakes. */
@@ -28,7 +27,6 @@ export const PROFILES = {
 export const IDENTITY_PROFILE_URLS: string[] = [
   PROFILES.github,
   PROFILES.githubLearning,
-  PROFILES.gitlab,
   PROFILES.linkedin,
   PROFILES.x,
   PROFILES.instagram,
