@@ -226,7 +226,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     name: "Medium",
     platform: "medium",
     tag: "Writing",
-    username: "@shardendumishra01",
+    username: "@mishrashardendu22",
     url: PROFILES.medium,
     category: "coding",
     description: "Articles, cross-posted from the blog.",

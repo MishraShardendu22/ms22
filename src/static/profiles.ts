@@ -15,7 +15,7 @@ export const PROFILES = {
   instagramPersonal: "https://www.instagram.com/mishrashardendu22/",
   youtube: "https://www.youtube.com/@mishrashardendu22",
   leetcode: "https://leetcode.com/u/MishraShardendu22/",
-  medium: "https://medium.com/@shardendumishra01",
+  medium: "https://medium.com/@mishrashardendu22",
   devto: "https://dev.to/mishrashardendu22",
   hashnode: "https://hashnode.com/@mishrashardendu22",
   reddit: "https://www.reddit.com/user/SouLVaGeTa/",
