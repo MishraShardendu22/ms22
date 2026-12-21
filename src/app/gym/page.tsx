@@ -31,7 +31,7 @@ function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** "6 training days a week, Wednesday rest, 2 working sets per exercise." */
+/** "6 training days a week, Wednesday rest, 1 working set per exercise." */
 function splitNote(data: GymData): string {
   const rest = data.split.filter((d) => d.rest).map((d) => capitalize(d.day));
   const parts = [
@@ -39,7 +39,7 @@ function splitNote(data: GymData): string {
     rest.length ? `${rest.join(" and ")} rest` : "no rest day",
   ];
   const sets = data.site.sets_per_exercise;
-  if (sets) parts.push(`${sets} working sets per exercise`);
+  if (sets) parts.push(`${sets} working set${sets === 1 ? "" : "s"} per exercise`);
   return `${parts.join(", ")}.`;
 }
 

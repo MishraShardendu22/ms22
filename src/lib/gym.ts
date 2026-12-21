@@ -404,17 +404,18 @@ export function fromStart(sets: GymSet[], program: GymProgram = {}): GymSet[] {
   return start ? sets.filter((s) => s.date >= start) : sets;
 }
 
+/** Display order: the training week starts on Monday. */
 const WEEKDAYS = [
-  "sunday",
   "monday",
   "tuesday",
   "wednesday",
   "thursday",
   "friday",
   "saturday",
+  "sunday",
 ];
 
-/** The week from program.json, Sunday first. A day with no exercises is a rest day. */
+/** The week from program.json, Monday first. A day with no exercises is a rest day. */
 export function buildSplit(program: GymProgram): SplitDay[] {
   const days = program.days ?? {};
   return WEEKDAYS.filter((d) => days[d]).map((d) => {
