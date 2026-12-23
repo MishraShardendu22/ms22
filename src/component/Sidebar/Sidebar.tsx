@@ -104,7 +104,7 @@ export function Sidebar() {
         onPointerLeave={hideTooltip}
         onFocus={handleFocus}
         onBlur={hideTooltip}
-        className="dock fixed left-3 top-1/2 -translate-y-1/2 z-50 w-[58px] max-h-[calc(100vh-2.5rem)] bg-[#120f0d]/94 backdrop-blur-2xl border border-[#2f2923] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.92),0_0_32px_rgba(217,165,91,0.08)] flex flex-col items-center py-2 px-1.5 select-none"
+        className="dock fixed left-3 top-1/2 -translate-y-1/2 z-50 w-[58px] max-h-[calc(100vh-2.5rem)] bg-[#120f0d]/96 border border-[#2f2923] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.92),0_0_32px_rgba(217,165,91,0.08)] flex flex-col items-center py-2 px-1.5 select-none"
       >
         <div className="flex items-center justify-center shrink-0 mb-1">
           <Link

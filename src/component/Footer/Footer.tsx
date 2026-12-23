@@ -291,7 +291,7 @@ export function FooterSection() {
                 Get in touch with me
               </p>
             </div>
-            <div className="bg-[#161311]/80 backdrop-blur-sm p-6 sm:p-7 md:p-9 rounded-2xl border border-[#2f2923] shadow-2xl">
+            <div className="bg-[#161311]/90 p-6 sm:p-7 md:p-9 rounded-2xl border border-[#2f2923] shadow-2xl">
               <ContactFormWrapper variant="default" includeSubject={false} />
             </div>
           </div>
