@@ -34,7 +34,8 @@ import {
   SOCIAL_LINKS,
   type SocialLink,
 } from "@/constants";
-import { CDN_SHARDENDU_QR_AVIF } from "@/static/cdn";
+import { LINKEDIN_QR_SVG } from "@/static/cdn";
+import { PROFILES } from "@/static/profiles";
 
 interface PlatformStyle {
   icon: React.ComponentType<{ className?: string }>;
@@ -202,7 +203,11 @@ function getPlatformStyle(platform: LinkPlatform): PlatformStyle {
 }
 
 const CATEGORY_ORDER = Object.keys(LINK_CATEGORIES) as LinkCategory[];
-const GRAVATAR_URL = "https://gravatar.com/personahonestly8a347f9823";
+/** "in/<handle>", as LinkedIn prints it under a profile. */
+const LINKEDIN_HANDLE = new URL(PROFILES.linkedin).pathname.replace(
+  /^\/|\/$/g,
+  "",
+);
 
 const CHIP_BASE =
   "px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer";
@@ -343,11 +348,11 @@ export function LinksClientView() {
         </div>
 
         <a
-          href="#qr-passport"
+          href="#linkedin-card"
           className="self-start sm:self-auto shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#161311] hover:bg-[#1e1a16] border border-[#2f2923] text-[#b9ae9d] hover:text-[#f3ebdd] hover:border-[#413930] transition-all text-xs font-medium shadow-sm"
         >
           <QrCode className="w-4 h-4 text-[#d9a55b]" />
-          <span>Digital ID Passport</span>
+          <span>LinkedIn QR code</span>
         </a>
       </header>
 
@@ -447,19 +452,18 @@ export function LinksClientView() {
         </div>
       )}
 
-      {/* Digital ID Passport: two equal halves from lg up, centred stack below */}
+      {/* LinkedIn card: two equal halves from lg up, centred stack below */}
       <section
-        id="qr-passport"
-        aria-label="Digital ID Passport"
-        className="relative p-6 sm:p-8 rounded-2xl bg-[#161311] border border-[#2f2923] hover:border-[#d9a55b]/40 shadow-2xl mb-16 overflow-hidden transition-colors"
+        id="linkedin-card"
+        aria-labelledby="linkedin-card-title"
+        className="p-6 sm:p-8 rounded-2xl bg-[#161311] border border-[#2f2923] hover:border-[#d9a55b]/40 shadow-2xl mb-16 transition-colors"
       >
-        <div className="absolute left-1/2 -translate-x-1/2 -bottom-24 w-96 h-64 rounded-full bg-[#d9a55b]/5 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 items-center gap-8 text-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 text-center">
           <div className="min-w-0 flex flex-col items-center">
             <div className="flex flex-wrap items-center justify-center gap-2.5 mb-3">
-              <span className="px-2.5 py-0.5 bg-[#1e1a16] text-[#d9a55b] text-[11px] font-mono font-semibold rounded-md border border-[#2f2923]">
-                {"SEC-ID // GRAVATAR-VERIFIED"}
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#1e1a16] text-[#d9a55b] text-[11px] font-mono font-semibold rounded-md border border-[#2f2923]">
+                <LinkedInIcon className="w-3 h-3" />
+                LinkedIn
               </span>
               <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-mono font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
@@ -467,22 +471,26 @@ export function LinksClientView() {
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-serif text-[#f3ebdd] tracking-tight mb-2">
-              Shardendu Sankritya Mishra &mdash;{" "}
-              <em className="italic text-[#d9a55b]">Digital Passport</em>
+            <h2
+              id="linkedin-card-title"
+              className="text-2xl sm:text-3xl font-serif text-[#f3ebdd] tracking-tight mb-2"
+            >
+              Shardendu Sankritya Mishra{" "}
+              <em className="italic text-[#d9a55b]">on LinkedIn</em>
             </h2>
             <p className="text-xs sm:text-sm text-[#b9ae9d] max-w-md leading-relaxed mb-6">
-              Scan the code to save my contact card, or open my Gravatar
-              profile.
+              Send me a connection request, or scan the code to open my profile
+              on your phone.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
-                onClick={() => handleCopy(GRAVATAR_URL, "passport-url")}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1e1a16] hover:bg-[#27221c] text-[#f3ebdd] border border-[#2f2923] hover:border-[#413930] text-xs font-semibold transition-all cursor-pointer shadow-sm"
+                onClick={() => handleCopy(PROFILES.linkedin, "linkedin-url")}
+                aria-live="polite"
+                className="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg bg-[#1e1a16] hover:bg-[#27221c] text-[#f3ebdd] border border-[#2f2923] hover:border-[#413930] text-xs font-semibold transition-all cursor-pointer shadow-sm"
               >
-                {copiedKey === "passport-url" ? (
+                {copiedKey === "linkedin-url" ? (
                   <>
                     <Check className="w-4 h-4 text-emerald-400" />
                     <span className="text-emerald-400">Link copied</span>
@@ -496,36 +504,36 @@ export function LinksClientView() {
               </button>
 
               <a
-                href={GRAVATAR_URL}
+                href={PROFILES.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#d9a55b] hover:bg-[#e6b56c] text-[#0e0c0a] text-xs font-bold transition-all shadow-[0_2px_12px_rgba(217,165,91,0.25)] cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg bg-[#d9a55b] hover:bg-[#e6b56c] text-[#0e0c0a] text-xs font-bold transition-all shadow-[0_2px_12px_rgba(217,165,91,0.25)] cursor-pointer"
               >
-                <span>View Gravatar Profile</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span>View LinkedIn profile</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
             </div>
           </div>
 
           <div className="flex justify-center">
             <div className="p-4 rounded-xl bg-[#0e0c0a] border border-[#2f2923] flex flex-col items-center shadow-lg">
-              <div className="relative p-2 rounded-lg bg-white shadow-md">
+              <div className="p-2 rounded-lg bg-white shadow-md">
                 <Image
-                  src={CDN_SHARDENDU_QR_AVIF}
-                  alt="QR code for Shardendu Sankritya Mishra's Gravatar contact card"
+                  src={LINKEDIN_QR_SVG}
+                  alt="QR code that opens Shardendu Sankritya Mishra's LinkedIn profile"
                   width={128}
                   height={128}
-                  className="w-32 h-32 object-contain block"
+                  className="w-32 h-32 block"
                   unoptimized
-                  priority
                 />
               </div>
               <div className="mt-3 text-center">
                 <span className="text-xs font-mono font-medium text-[#f3ebdd] block">
-                  @Shardendu_Mishra
+                  {LINKEDIN_HANDLE}
                 </span>
                 <span className="text-[10px] text-[#8e8374] font-mono">
-                  Scan to add contact
+                  Scan to open my profile
                 </span>
               </div>
             </div>

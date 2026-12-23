@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The contact card at the bottom of `/links` is now a LinkedIn card instead of the
+  Gravatar "Digital Passport": it links to the LinkedIn profile, copies its URL
+  and shows a QR code for it. The QR image is generated from `PROFILES.linkedin`
+  by `scripts/linkedin-qr.mjs`, and a test fails when the two drift apart.
 - The site background is now a scroll-driven particle canvas instead of the grid
   and glow: particles gather into a Hindu swastik, burst apart and gather again
   as an Om. Pages that barely scroll rest on the swastik. With reduced motion
