@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SOCIAL_LINKS } from "@/constants/links";
 import { FOOTER_COLUMNS } from "@/static/info/footer";
@@ -33,6 +34,12 @@ describe("public profile links", () => {
     expect(SOCIAL_LINKS.some((link) => link.platform === "holdfast")).toBe(
       true,
     );
+  });
+
+  it("keep the LinkedIn QR code in step with the profile URL", () => {
+    // scripts/linkedin-qr.mjs records the encoded URL in the image's <title>.
+    const svg = readFileSync("public/images/linkedin-qr.svg", "utf8");
+    expect(svg).toContain(`<title>${PROFILES.linkedin}</title>`);
   });
 
   it("have no duplicate /links entries", () => {
