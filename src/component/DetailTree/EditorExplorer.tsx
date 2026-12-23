@@ -245,7 +245,7 @@ export function EditorExplorer({
   const collapseAll = () => setExpandedFolders(new Set());
 
   return (
-    <aside className="w-64 sm:w-72 shrink-0 flex flex-col border-r border-[#2f2923] bg-[#120f0d]/95 backdrop-blur-md select-none h-full overflow-hidden">
+    <aside className="w-64 sm:w-72 shrink-0 flex flex-col border-r border-[#2f2923] bg-[#120f0d]/95 select-none h-full overflow-hidden">
       {/* Explorer Title Bar */}
       <div className="shrink-0 h-10 px-3 flex items-center justify-between border-b border-[#2f2923] bg-[#14110f]">
         <div className="flex items-center gap-2">

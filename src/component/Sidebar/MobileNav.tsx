@@ -117,7 +117,7 @@ export function MobileNav() {
 
       <nav
         aria-label="Main navigation"
-        className="fixed inset-x-0 bottom-0 z-[70] border-t border-[#2f2923] bg-[#120f0d]/94 backdrop-blur-2xl pb-[env(safe-area-inset-bottom)]"
+        className="fixed inset-x-0 bottom-0 z-[70] border-t border-[#2f2923] bg-[#120f0d]/96 pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="grid h-16 grid-cols-5">
           {barItems.map((item) => {

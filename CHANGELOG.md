@@ -12,7 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The site background is now a scroll-driven particle canvas instead of the grid
   and glow: particles gather into a Hindu swastik, burst apart and gather again
   as an Om. Pages that barely scroll rest on the swastik. With reduced motion
-  turned on, it moves only when the page scrolls.
+  turned on, it moves only when the page scrolls. The particles are drawn with
+  WebGL, and the surfaces that always sit over them no longer blur what is behind.
 - The blog and admin panel defaults moved to `blog.mishrashardendu22.dev` and
   `admin.mishrashardendu22.dev` (both served with TLS now); the old
   `blogs.`/`admin.mishrashardendu22.is-a.dev` hosts become permanent redirects.
