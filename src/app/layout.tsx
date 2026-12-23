@@ -7,6 +7,7 @@ import {
   IBM_Plex_Sans,
   Instrument_Serif,
 } from "next/font/google";
+import { ParticleBackground } from "@/component/ParticleBackground";
 import { SidebarWrapper } from "@/component/Sidebar/SidebarWrapper";
 import { CDN_ICON_PNG, CDN_PROFESSIONAL_AVIF } from "@/static/cdn";
 import { BaseURL } from "@/static/data";
@@ -249,12 +250,7 @@ export default function RootLayout({
         </noscript>
         <Analytics />
         <SpeedInsights />
-        {/* Unified Continuous Global Canvas (Grid & Ambient Glow) */}
-        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-          <div className="absolute inset-0 bg-grid-lines" />
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#d9a55b]/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#e6b56c]/3 rounded-full blur-3xl" />
-        </div>
+        <ParticleBackground />
         <div className="relative z-10 flex min-h-screen w-full max-w-full overflow-x-clip">
           <SidebarWrapper />
           {/* Bottom padding keeps content clear of the mobile nav bar */}
