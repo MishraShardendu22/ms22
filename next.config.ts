@@ -124,7 +124,14 @@ const nextConfig: NextConfig = {
     return [];
   },
   async redirects() {
-    return [];
+    return [
+      {
+        // Short address for the owner's private content review page (needs the admin login).
+        source: "/review",
+        destination: "https://admin.mishrashardendu22.dev/admin/content",
+        permanent: false,
+      },
+    ];
   },
 };
 

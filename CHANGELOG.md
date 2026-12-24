@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `/review` sends the owner to the content review page on the admin site.
+
 ### Changed
 
 - The contact card at the bottom of `/links` is now a LinkedIn card instead of the
