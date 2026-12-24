@@ -75,14 +75,14 @@ describe("parseProgram and buildSplit", () => {
     expect(parseProgram("not json")).toEqual({});
   });
 
-  it("lists days Sunday first and marks days without exercises as rest", () => {
+  it("lists days Monday first and marks days without exercises as rest", () => {
     const split = buildSplit(parseProgram(JSON.stringify(PROGRAM)));
     expect(split.map((d) => [d.day, d.name, d.rest])).toEqual([
-      ["sunday", "Push A", false],
       ["monday", "Pull A", false],
       ["wednesday", "Rest day", true],
+      ["sunday", "Push A", false],
     ]);
-    expect(split[1]).toMatchObject({ dailyBlock: true, neck: true });
+    expect(split[0]).toMatchObject({ dailyBlock: true, neck: true });
   });
 });
 

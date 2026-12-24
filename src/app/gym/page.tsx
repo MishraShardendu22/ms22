@@ -39,7 +39,8 @@ function splitNote(data: GymData): string {
     rest.length ? `${rest.join(" and ")} rest` : "no rest day",
   ];
   const sets = data.site.sets_per_exercise;
-  if (sets) parts.push(`${sets} working set${sets === 1 ? "" : "s"} per exercise`);
+  if (sets)
+    parts.push(`${sets} working set${sets === 1 ? "" : "s"} per exercise`);
   return `${parts.join(", ")}.`;
 }
 
