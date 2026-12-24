@@ -10,6 +10,8 @@
  * aliases and the page's text all come from the repository's program.json.
  */
 
+import { keepLastGoodPage } from "@/lib/keepLastGoodPage";
+
 export const GYM_REPO = "MishraShardendu22/gym-progression-tracker";
 export const GYM_REPO_URL = `https://github.com/${GYM_REPO}`;
 export const GYM_CACHE_TAG = "gym-data";
@@ -528,6 +530,7 @@ export async function getGymData(): Promise<GymData | null> {
     );
   } catch (error) {
     console.error("Error fetching gym data:", error);
+    keepLastGoodPage(error);
     return null;
   }
 }

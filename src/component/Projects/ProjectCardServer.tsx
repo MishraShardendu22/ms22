@@ -8,7 +8,7 @@ import {
   SectionWrapper,
 } from "@/component/Section";
 import { UnifiedCard } from "@/component/UnifiedCard";
-import { projectsAPI } from "@/static/api/api.request";
+import { getSharedProjects, pageOf } from "@/static/api/api.cached";
 import type { Project } from "@/static/api/api.types";
 import { PROJECTS_PER_PAGE } from "@/static/pagination";
 import { stripMarkdown } from "@/utils/text";
@@ -90,8 +90,7 @@ export async function ProjectsDisplayMobile() {
   let projects: Project[] = [];
 
   try {
-    const response = await projectsAPI.getAllProjects(1, 4);
-    projects = sortByOrder(response.data?.projects || []);
+    projects = sortByOrder((await getSharedProjects()).slice(0, 4));
   } catch (error) {
     console.error("Error loading mobile projects:", error);
     // Fallback to empty state when backend is rate-limited or unavailable.
@@ -219,11 +218,9 @@ export async function ProjectsDisplayServer({
   let hasPrevious = false;
 
   try {
-    const response = await projectsAPI.getAllProjects(page, PROJECTS_PER_PAGE);
-    projects = sortByOrder(response.data?.projects || []);
-    totalPages = response.data?.total_pages || 1;
-    hasNext = response.data?.has_next || false;
-    hasPrevious = response.data?.has_previous || false;
+    const shown = pageOf(await getSharedProjects(), page, PROJECTS_PER_PAGE);
+    projects = sortByOrder(shown.items);
+    ({ totalPages, hasNext, hasPrevious } = shown);
   } catch (error) {
     console.error("Error loading projects:", error);
     // Fallback to empty state when backend is rate-limited or unavailable.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EmptyState, ListCard, ServerPageHeader } from "@/component/Section";
 import { generatePageMetadata } from "@/lib/metadata";
-import { volunteerAPI } from "@/static/api/api.request";
+import { getSharedVolunteers, pageOf } from "@/static/api/api.cached";
 import type { Volunteer } from "@/static/api/api.types";
 import { PAGE_ITEMS_PER_PAGE } from "@/static/pagination";
 
@@ -53,22 +53,13 @@ async function VolunteerContent({ searchParams }: PageProps) {
   let total = 0;
 
   try {
-    // Fetch all volunteers for pagination
-    const allResponse = await volunteerAPI.getAllVolunteers(1, 500);
-    if (allResponse.status === 200 && allResponse.data) {
-      const allVolunteers = allResponse.data?.volunteer_experiences || [];
-
-      // Calculate pagination
-      total = allVolunteers.length;
-      totalPages = Math.max(1, Math.ceil(total / PAGE_ITEMS_PER_PAGE));
-
-      // Get current page slice
-      const startIndex = (currentPage - 1) * PAGE_ITEMS_PER_PAGE;
-      volunteers = allVolunteers.slice(
-        startIndex,
-        startIndex + PAGE_ITEMS_PER_PAGE,
-      );
-    }
+    const all = await getSharedVolunteers();
+    total = all.length;
+    ({ items: volunteers, totalPages } = pageOf(
+      all,
+      currentPage,
+      PAGE_ITEMS_PER_PAGE,
+    ));
   } catch (error) {
     console.error("Error fetching volunteers:", error);
   }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EmptyState, ListCard, ServerPageHeader } from "@/component/Section";
 import { generatePageMetadata } from "@/lib/metadata";
-import { experiencesAPI } from "@/static/api/api.request";
+import { getSharedExperiences, pageOf } from "@/static/api/api.cached";
 import type { Experience } from "@/static/api/api.types";
 import { PAGE_ITEMS_PER_PAGE } from "@/static/pagination";
 
@@ -53,22 +53,13 @@ async function ExperiencesContent({ searchParams }: PageProps) {
   let total = 0;
 
   try {
-    // Fetch all experiences for pagination
-    const allResponse = await experiencesAPI.getAllExperiences(1, 500);
-    if (allResponse.status === 200 && allResponse.data) {
-      const allExperiences = allResponse.data?.experiences || [];
-
-      // Calculate pagination
-      total = allExperiences.length;
-      totalPages = Math.max(1, Math.ceil(total / PAGE_ITEMS_PER_PAGE));
-
-      // Get current page slice
-      const startIndex = (currentPage - 1) * PAGE_ITEMS_PER_PAGE;
-      experiences = allExperiences.slice(
-        startIndex,
-        startIndex + PAGE_ITEMS_PER_PAGE,
-      );
-    }
+    const all = await getSharedExperiences();
+    total = all.length;
+    ({ items: experiences, totalPages } = pageOf(
+      all,
+      currentPage,
+      PAGE_ITEMS_PER_PAGE,
+    ));
   } catch (error) {
     console.error("Error fetching experiences:", error);
   }

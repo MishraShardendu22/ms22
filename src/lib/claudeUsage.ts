@@ -3,6 +3,8 @@
  * A nightly job on my machine exports Claude Code's local stats there.
  */
 
+import { keepLastGoodPage } from "@/lib/keepLastGoodPage";
+
 export const USAGE_REPO = "MishraShardendu22/claude-code-usage-stats";
 export const USAGE_REPO_URL = `https://github.com/${USAGE_REPO}`;
 const REVALIDATE_SECONDS = 3600;
@@ -125,6 +127,7 @@ export async function getUsageSummary(): Promise<UsageSummary | null> {
     return summarizeUsage((await res.json()) as UsageStats);
   } catch (error) {
     console.error("Error fetching Claude usage stats:", error);
+    keepLastGoodPage(error);
     return null;
   }
 }

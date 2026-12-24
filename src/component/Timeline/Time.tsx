@@ -1,6 +1,5 @@
-import { cache } from "react";
 import { ErrorState } from "@/component/Error";
-import { TimelineAPI } from "@/static/api/api.request";
+import { getSharedTimeline } from "@/static/api/api.cached";
 import { TimelineDisplay } from "./TimelineDisplay";
 import type { ExperienceInput, VolunteerInput } from "./types";
 
@@ -21,15 +20,9 @@ interface TimelineApiResponse {
   volunteer_experience_timeline?: TimelineApiItem[];
 }
 
-// Cache timeline data with 5-minute revalidation
-const getTimelineData = cache(async () => {
-  const res = await TimelineAPI.getAllEndpoints();
-  return res.data as TimelineApiResponse | null;
-});
-
 export const Time = async () => {
   try {
-    const data = await getTimelineData();
+    const data = (await getSharedTimeline()) as TimelineApiResponse;
     const experienceTimeline = data?.experience_timeline || [];
     const volunteerTimeline = data?.volunteer_experience_timeline || [];
 

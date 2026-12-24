@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Backend data is now fetched once per 5 minutes and shared by every visitor. The
+  homepage and the `/projects`, `/experiences`, `/certificates` and `/volunteer`
+  lists asked the backend on every visit. `/skills` no longer calls the GitHub API
+  from each visitor's browser and refreshes every 5 minutes instead of every hour.
+  When GitHub refuses a request, `/gym` and `/claude` keep their last good page.
 - The contact card at the bottom of `/links` is now a LinkedIn card instead of the
   Gravatar "Digital Passport": it links to the LinkedIn profile, copies its URL
   and shows a QR code for it. The QR image is generated from `PROFILES.linkedin`

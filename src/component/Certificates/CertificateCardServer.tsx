@@ -7,7 +7,7 @@ import {
   SectionWrapper,
 } from "@/component/Section";
 import { UnifiedCard } from "@/component/UnifiedCard";
-import { certificatesAPI } from "@/static/api/api.request";
+import { getSharedCertificates, pageOf } from "@/static/api/api.cached";
 import type { Certificate } from "@/static/api/api.types";
 import { CERTIFICATES_PER_PAGE } from "@/static/pagination";
 import { formatDate } from "@/utils/formatDate";
@@ -81,8 +81,7 @@ export async function CertificatesDisplayMobile() {
   let certificates: Certificate[] = [];
 
   try {
-    const response = await certificatesAPI.getAllCertificates(1, 4);
-    certificates = sortByOrder(response.data?.certifications || []);
+    certificates = sortByOrder((await getSharedCertificates()).slice(0, 4));
   } catch (error) {
     console.error("Error loading mobile certificates:", error);
     // Fallback to empty state when backend is rate-limited or unavailable.
@@ -194,14 +193,13 @@ export async function CertificatesDisplayServer({
   let hasPrevious = false;
 
   try {
-    const response = await certificatesAPI.getAllCertificates(
+    const shown = pageOf(
+      await getSharedCertificates(),
       page,
       CERTIFICATES_PER_PAGE,
     );
-    certificates = sortByOrder(response.data?.certifications || []);
-    totalPages = response.data?.total_pages || 1;
-    hasNext = response.data?.has_next || false;
-    hasPrevious = response.data?.has_previous || false;
+    certificates = sortByOrder(shown.items);
+    ({ totalPages, hasNext, hasPrevious } = shown);
   } catch (error) {
     console.error("Error loading certificates:", error);
     // Fallback to empty state when backend is rate-limited or unavailable.

@@ -188,7 +188,7 @@ async function fetchLatestCommit(): Promise<AgentRepoCommit | null> {
     const res = await fetch(
       "https://api.github.com/repos/MishraShardendu22/agent-skills/commits/main",
       {
-        next: { revalidate: 3600, tags: ["agent-skills-commit"] },
+        next: { revalidate: 300, tags: ["agent-skills-commit"] },
         headers,
       },
     );
@@ -239,7 +239,7 @@ export async function getAgentSkillsData(): Promise<AgentSkillsData> {
     const res = await fetch(
       "https://raw.githubusercontent.com/MishraShardendu22/agent-skills/main/README.md",
       {
-        next: { revalidate: 3600, tags: ["agent-skills"] },
+        next: { revalidate: 300, tags: ["agent-skills"] },
       },
     );
 
