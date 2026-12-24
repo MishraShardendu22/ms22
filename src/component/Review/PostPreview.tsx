@@ -10,11 +10,9 @@ import {
   Share,
   ThumbsUp,
 } from "lucide-react";
-import { type ComponentProps, useState } from "react";
-import ReactMarkdown from "react-markdown";
-import { mediaURL } from "@/lib/reviewClient";
-import { parseArticle } from "@/lib/reviewPosts";
+import { useState } from "react";
 import type { ReviewPost } from "@/types/review";
+import ArticlePreview from "./ArticlePreview";
 import { Avatar, Carousel, MediaItem, OWNER, RichText } from "./PostParts";
 
 interface PreviewProps {
@@ -220,121 +218,12 @@ function LinkedInPreview({ post, expanded }: PreviewProps) {
   );
 }
 
-const markdown: ComponentProps<typeof ReactMarkdown>["components"] = {
-  h1: (props) => (
-    <h3 className="font-sans! mb-2 mt-7 text-xl! font-bold">
-      {props.children}
-    </h3>
-  ),
-  h2: (props) => (
-    <h3 className="font-sans! mb-2 mt-7 text-xl! font-bold">
-      {props.children}
-    </h3>
-  ),
-  h3: (props) => (
-    <h4 className="font-sans! mb-2 mt-5 text-base! font-bold">
-      {props.children}
-    </h4>
-  ),
-  p: (props) => <p className="my-3">{props.children}</p>,
-  ul: (props) => (
-    <ul className="my-3 list-disc space-y-1.5 pl-5">{props.children}</ul>
-  ),
-  ol: (props) => (
-    <ol className="my-3 list-decimal space-y-1.5 pl-5">{props.children}</ol>
-  ),
-  pre: (props) => (
-    <pre className="my-4 overflow-x-auto rounded-md border border-border bg-bg-000 p-3 text-xs leading-relaxed [&_code]:bg-transparent [&_code]:p-0">
-      {props.children}
-    </pre>
-  ),
-  code: (props) => (
-    <code className="rounded bg-bg-000 px-1 py-0.5 font-mono text-[0.85em]">
-      {props.children}
-    </code>
-  ),
-  a: (props) => (
-    <a
-      href={props.href}
-      target="_blank"
-      rel="noreferrer"
-      className="text-accent underline underline-offset-2"
-    >
-      {props.children}
-    </a>
-  ),
-  // The article points at /media/<hash>; the file itself lives on the API.
-  img: (props) => (
-    // biome-ignore lint/performance/noImgElement: a draft has a private address that the image optimizer must not cache
-    <img
-      src={
-        typeof props.src === "string" && props.src.startsWith("/media/")
-          ? mediaURL(props.src.slice(7))
-          : props.src
-      }
-      alt={props.alt ?? ""}
-      loading="lazy"
-      className="my-5 w-full rounded-md"
-    />
-  ),
-};
-
-function BlogPreview({ post, expanded }: PreviewProps) {
-  const [open, setOpen] = useState(!!expanded);
-  const article = parseArticle(post.article ?? post.parts.join("\n\n"));
-  const [cover, ...rest] = post.media;
-  const loose = rest.filter((media) => !article.body.includes(media.hash));
-  return (
-    <article className="overflow-hidden rounded-lg border border-border bg-bg-100 text-[15px] leading-relaxed">
-      {cover && <MediaItem media={cover} className="h-auto w-full" />}
-      <div className="px-5 pb-5 pt-4">
-        <h2 className="font-sans! text-2xl! font-bold leading-tight">
-          {article.title || post.title}
-        </h2>
-        {article.subtitle && (
-          <p className="mt-2 text-ink-muted">{article.subtitle}</p>
-        )}
-        {article.tags.length > 0 && (
-          <p className="mt-3 flex flex-wrap gap-2 text-xs text-accent">
-            {article.tags.map((tag) => (
-              <span key={tag}>#{tag}</span>
-            ))}
-          </p>
-        )}
-        <div
-          className={`relative mt-3 ${open ? "" : "max-h-80 overflow-hidden"}`}
-        >
-          <ReactMarkdown components={markdown}>{article.body}</ReactMarkdown>
-          {loose.map((media) => (
-            <MediaItem
-              key={media.hash}
-              media={media}
-              className="my-5 h-auto w-full rounded-md"
-            />
-          ))}
-          {!open && (
-            <div className="absolute inset-x-0 bottom-0 flex h-32 items-end justify-center bg-gradient-to-t from-bg-100 to-transparent">
-              <button
-                type="button"
-                onClick={() => setOpen(true)}
-                className="rounded-full border border-border bg-bg-000 px-4 py-2 text-sm font-semibold text-accent"
-              >
-                Read the whole article
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
-
 const PREVIEWS = {
   Instagram: InstagramPreview,
   YouTube: YouTubePreview,
   X: XPreview,
   LinkedIn: LinkedInPreview,
-  Blog: BlogPreview,
+  Blog: ArticlePreview,
 };
 
 export default function PostPreview(props: PreviewProps) {

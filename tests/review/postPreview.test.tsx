@@ -72,3 +72,41 @@ describe("YouTube preview", () => {
     expect(root.textContent).not.toContain("parts");
   });
 });
+
+describe("article preview", () => {
+  const press = (name: string) =>
+    act(() =>
+      [...root.querySelectorAll("button")]
+        .find((button) => button.textContent === name)
+        ?.click(),
+    );
+
+  it("shows the same article as each site shows it", () => {
+    show(
+      video({
+        platform: "Blog",
+        format: "Article",
+        media: [],
+        article:
+          "TITLE: My log\nSUBTITLE: Three mistakes\nTAGS: ai, Science, c, d, e\n\nThe text.",
+      }),
+    );
+    expect(root.textContent).toContain("Three mistakes");
+    expect(root.textContent).toContain("#e");
+
+    press("dev.to");
+    expect(root.querySelector("h2")?.textContent).toBe("My log");
+    expect(root.textContent).toContain("#science");
+    expect(root.textContent).not.toContain("#e");
+    expect(root.textContent).not.toContain("Three mistakes");
+
+    for (const site of ["Hashnode", "Medium"]) {
+      press(site);
+      expect(root.textContent).toContain("Three mistakes");
+      expect(root.textContent).toContain("The text.");
+      expect(root.querySelector('[aria-pressed="true"]')?.textContent).toBe(
+        site,
+      );
+    }
+  });
+});
