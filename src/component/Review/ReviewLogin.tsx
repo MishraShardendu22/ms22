@@ -39,14 +39,16 @@ export default function ReviewLogin({
   };
 
   return (
-    <div className="flex min-h-[75vh] items-center justify-center">
+    <div className="flex min-h-[calc(100svh-8rem)] md:min-h-[calc(100svh-4rem)] items-center justify-center">
       <form
         onSubmit={submit}
         className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-bg-100 p-6"
       >
         <div>
           <Lock className="h-6 w-6 text-accent" aria-hidden="true" />
-          <h1 className="font-sans! mt-3 text-2xl font-bold">Review</h1>
+          <h1 className="font-sans! mt-3 text-2xl font-semibold! tracking-normal!">
+            Review
+          </h1>
           <p className="mt-1 text-sm text-ink-secondary">
             {again
               ? "You are signed out. Your answers are kept."

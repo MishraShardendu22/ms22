@@ -73,13 +73,6 @@ export function firstOpenWeek(weeks: ReviewWeek[], today: string): string {
   );
 }
 
-export function groupDays(posts: ReviewPost[]): [string, ReviewPost[]][] {
-  const days = new Map<string, ReviewPost[]>();
-  for (const post of posts)
-    days.set(post.date, [...(days.get(post.date) ?? []), post]);
-  return [...days.entries()];
-}
-
 export function countStatus(posts: ReviewPost[]): Record<ReviewStatus, number> {
   const count = { pending: 0, approved: 0, changes: 0, denied: 0 };
   for (const post of posts) count[post.status]++;

@@ -1,7 +1,7 @@
 import {
   BarChart2,
   Bookmark,
-  Globe2,
+  Globe,
   Heart,
   MessageCircle,
   MoreHorizontal,
@@ -171,7 +171,7 @@ function LinkedInPreview({ post, expanded }: PreviewProps) {
         <div className="leading-tight">
           <p className="font-semibold">{OWNER.name}</p>
           <p className="mt-1 flex items-center gap-1 text-xs text-neutral-500">
-            Now · <Globe2 className="h-3 w-3" aria-hidden="true" />
+            Now · <Globe className="h-3 w-3" aria-hidden="true" />
           </p>
         </div>
         <MoreHorizontal

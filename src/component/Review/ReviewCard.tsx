@@ -108,11 +108,12 @@ function Extras({ post }: { post: ReviewPost }) {
   );
 }
 
-const DOT: Record<ReviewStatus, string> = {
-  pending: "bg-neutral-500",
-  approved: "bg-emerald-400",
-  changes: "bg-amber-400",
-  denied: "bg-red-400",
+/** An answered post is easy to find again: its frame has the colour of the answer. */
+const FRAME: Record<ReviewStatus, string> = {
+  pending: "border-border",
+  approved: "border-emerald-500/60",
+  changes: "border-amber-400/60",
+  denied: "border-red-500/60",
 };
 
 interface ReviewCardProps {
@@ -123,17 +124,17 @@ interface ReviewCardProps {
 export function PostHeading({ post }: { post: ReviewPost }) {
   return (
     <div className="min-w-0">
-      <p className="flex flex-wrap items-center gap-x-2 text-xs text-ink-muted">
-        <span
-          className={`h-2 w-2 rounded-full ${DOT[post.status]}`}
-          aria-hidden="true"
-        />
+      <p className="flex items-center gap-x-2 text-xs text-ink-muted">
+        <span className="font-semibold text-ink">
+          {post.date ? shortDay(post.date) : "No day yet"}
+        </span>
         <span className="font-semibold text-accent">{post.platform}</span>
         <span>{post.format}</span>
-        <span>{post.date ? shortDay(post.date) : "no day yet"}</span>
-        <span>{post.id}</span>
+        <span className="ml-auto truncate font-mono text-[11px]">
+          {post.id}
+        </span>
       </p>
-      <h3 className="font-sans! mt-0.5 text-base! font-semibold leading-snug">
+      <h3 className="font-sans! mt-1 text-base! font-semibold! leading-snug tracking-normal!">
         {post.title}
       </h3>
     </div>
@@ -144,24 +145,32 @@ export function PostHeading({ post }: { post: ReviewPost }) {
 export function ReviewCard({ post, onDecide }: ReviewCardProps) {
   const [asking, setAsking] = useState<AskFor | null>(null);
   return (
-    <section
-      className="flex min-w-0 flex-col gap-3"
+    <li
+      className={`row-span-3 grid min-w-0 grid-rows-subgrid gap-0 overflow-hidden rounded-xl border bg-bg-100 ${FRAME[post.status]}`}
       aria-label={`${post.platform}: ${post.title}`}
     >
-      <PostHeading post={post} />
-      <Notes post={post} />
-      <PostPreview key={post.revision} post={post} />
-      <Extras post={post} />
-      <DecisionBar
-        post={post}
-        asking={asking}
-        onAsk={setAsking}
-        onDecide={(status, comment) => {
-          setAsking(null);
-          onDecide(post, status, comment);
-        }}
-      />
-    </section>
+      <div className="border-b border-border px-4 py-3">
+        <PostHeading post={post} />
+      </div>
+      <div className="min-w-0 bg-bg-000 p-4">
+        <div className="mx-auto w-full max-w-[440px] space-y-3">
+          <Notes post={post} />
+          <PostPreview key={post.revision} post={post} />
+          <Extras post={post} />
+        </div>
+      </div>
+      <div className="border-t border-border p-3">
+        <DecisionBar
+          post={post}
+          asking={asking}
+          onAsk={setAsking}
+          onDecide={(status, comment) => {
+            setAsking(null);
+            onDecide(post, status, comment);
+          }}
+        />
+      </div>
+    </li>
   );
 }
 
@@ -182,8 +191,8 @@ export function FocusCard({ post, onDecide, asking, onAsk }: FocusCardProps) {
         </div>
         <Extras post={post} />
       </div>
-      <div className="sticky bottom-0 border-t border-border bg-bg-000/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
-        <div className="mx-auto max-w-md">
+      <div className="sticky bottom-0 border-t border-border bg-bg-000/95 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
+        <div className="mx-auto max-w-md px-4">
           <DecisionBar
             post={post}
             big

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   firstOpenWeek,
-  groupDays,
   groupWeeks,
   isNewVersion,
   mondayOf,
@@ -64,7 +63,6 @@ describe("weeks", () => {
     ]);
     expect(weeks.map((week) => week.waiting)).toEqual([0, 3, 1]);
     expect(weeks[1].posts.map((p) => p.id)).toEqual(["yt", "ig", "b"]);
-    expect(groupDays(weeks[1].posts)).toHaveLength(1);
   });
 
   it("opens the first week that still needs the owner", () => {
