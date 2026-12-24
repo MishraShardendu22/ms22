@@ -1,21 +1,18 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 /**
  * Site-wide background. As the page scrolls, loose particles gather into a
  * Hindu swastik, burst apart and gather again as an Om. The engine loads after
- * the first paint so it does not delay page content. The review page stays
- * plain: the posts there are what the eye should be on.
+ * the first paint so it does not delay page content.
  */
 export function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const plain = usePathname() === "/review";
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || plain) return;
+    if (!canvas) return;
     let stop: (() => void) | undefined;
     let cancelled = false;
     import("./engine").then(({ startParticles }) => {
@@ -25,9 +22,7 @@ export function ParticleBackground() {
       cancelled = true;
       stop?.();
     };
-  }, [plain]);
-
-  if (plain) return null;
+  }, []);
 
   return (
     <div

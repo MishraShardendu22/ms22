@@ -146,7 +146,7 @@ export function ReviewCard({ post, onDecide }: ReviewCardProps) {
   const [asking, setAsking] = useState<AskFor | null>(null);
   return (
     <li
-      className={`row-span-3 grid min-w-0 grid-rows-subgrid gap-0 overflow-hidden rounded-xl border bg-bg-100 ${FRAME[post.status]}`}
+      className={`row-span-3 grid min-w-0 grid-rows-subgrid gap-0 overflow-hidden rounded-2xl border bg-bg-100 shadow-2xl ${FRAME[post.status]}`}
       aria-label={`${post.platform}: ${post.title}`}
     >
       <div className="border-b border-border px-4 py-3">
@@ -183,16 +183,18 @@ interface FocusCardProps extends ReviewCardProps {
 export function FocusCard({ post, onDecide, asking, onAsk }: FocusCardProps) {
   return (
     <>
-      <div className="mx-auto w-full max-w-md flex-1 space-y-3 px-4 pb-6 pt-4 has-[[data-wide]]:max-w-2xl">
-        <PostHeading post={post} />
-        <Notes post={post} />
-        <div data-wide={post.platform === "Blog" ? "" : undefined}>
-          <PostPreview post={post} expanded={post.platform !== "Blog"} />
+      <div className="mx-auto w-full max-w-lg flex-1 px-4 py-6 has-[[data-wide]]:max-w-2xl">
+        <div className="space-y-3 rounded-2xl border border-border bg-bg-100 p-4 shadow-2xl">
+          <PostHeading post={post} />
+          <Notes post={post} />
+          <div data-wide={post.platform === "Blog" ? "" : undefined}>
+            <PostPreview post={post} expanded={post.platform !== "Blog"} />
+          </div>
+          <Extras post={post} />
         </div>
-        <Extras post={post} />
       </div>
       <div className="sticky bottom-0 border-t border-border bg-bg-000/95 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
-        <div className="mx-auto max-w-md px-4">
+        <div className="mx-auto max-w-lg px-4">
           <DecisionBar
             post={post}
             big

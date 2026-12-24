@@ -251,7 +251,8 @@ export default function RootLayout({
         <Analytics />
         <SpeedInsights />
         <ParticleBackground />
-        <div className="relative z-10 flex min-h-screen w-full max-w-full overflow-x-clip">
+        {/* A dialog that covers the page hides it, so only the background shows behind. */}
+        <div className="relative z-10 flex min-h-screen w-full max-w-full overflow-x-clip has-[dialog[data-covers-page]:modal]:invisible">
           <SidebarWrapper />
           {/* Bottom padding keeps content clear of the mobile nav bar */}
           <div className="flex-1 min-w-0 w-full max-w-full overflow-x-clip pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">

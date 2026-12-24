@@ -101,7 +101,7 @@ export default function DecisionBar({
   if (post.status !== "pending") {
     const state = STATE[post.status];
     return (
-      <div className="flex items-center gap-3 rounded-lg border border-border bg-bg-100 px-3 py-2.5">
+      <div className="flex items-center gap-3 rounded-xl border border-border bg-bg-100 px-3 py-2.5">
         <state.icon
           className={`h-5 w-5 shrink-0 ${state.tone}`}
           aria-hidden="true"
@@ -117,7 +117,7 @@ export default function DecisionBar({
         <button
           type="button"
           onClick={() => decide("pending", "")}
-          className="flex h-11 shrink-0 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-ink hover:bg-bg-200"
+          className="flex h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-ink hover:bg-bg-200"
         >
           <Undo2 className="h-4 w-4" aria-hidden="true" /> Undo
         </button>
@@ -131,7 +131,7 @@ export default function DecisionBar({
       if (!change || note.trim()) decide(asking, note.trim());
     };
     return (
-      <div className="space-y-2.5 rounded-lg border border-border bg-bg-100 p-3">
+      <div className="space-y-2.5 rounded-xl border border-border bg-bg-100 p-3">
         <label
           htmlFor={`note-${post.id}`}
           className="block text-sm font-semibold"
@@ -147,7 +147,7 @@ export default function DecisionBar({
                 write(note.trim() ? `${note.trim()}. ${text}` : text);
                 box.current?.focus();
               }}
-              className="h-9 rounded-full border border-border-strong px-3 text-xs hover:border-accent hover:text-accent"
+              className="h-9 cursor-pointer rounded-lg border border-border bg-bg-200 px-3 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink"
             >
               {text}
             </button>
@@ -169,21 +169,21 @@ export default function DecisionBar({
             }
             event.stopPropagation();
           }}
-          className="w-full rounded-md border border-border-strong bg-bg-000 px-3 py-2 text-base outline-none focus:border-accent"
+          className="w-full resize-none rounded-xl border border-border bg-bg-100 px-4 py-3 text-base outline-none transition-all focus:border-accent focus:ring-2 focus:ring-accent/20"
         />
         <div className="flex gap-2">
           <button
             type="button"
             onClick={send}
             disabled={change && !note.trim()}
-            className={`h-11 flex-1 rounded-md text-sm font-bold disabled:opacity-40 ${ASK[asking].tone}`}
+            className={`h-11 flex-1 rounded-xl text-sm font-bold disabled:opacity-40 ${ASK[asking].tone}`}
           >
             {ASK[asking].send}
           </button>
           <button
             type="button"
             onClick={() => onAsk(null)}
-            className="h-11 rounded-md px-4 text-sm font-medium hover:bg-bg-200"
+            className="h-11 rounded-xl px-4 text-sm font-medium hover:bg-bg-200"
           >
             Cancel
           </button>
@@ -197,14 +197,14 @@ export default function DecisionBar({
       <button
         type="button"
         onClick={() => onAsk("denied")}
-        className={`${size} flex items-center justify-center gap-1.5 rounded-lg border border-red-500/50 font-semibold text-red-400 hover:bg-red-500/10`}
+        className={`${size} flex items-center cursor-pointer justify-center gap-1.5 rounded-xl transition-colors border border-red-500/50 font-semibold text-red-400 hover:bg-red-500/10`}
       >
         <X className="h-5 w-5" aria-hidden="true" /> Deny
       </button>
       <button
         type="button"
         onClick={() => onAsk("changes")}
-        className={`${size} flex items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 font-semibold text-amber-400 hover:bg-amber-400/10`}
+        className={`${size} flex items-center cursor-pointer justify-center gap-1.5 rounded-xl transition-colors border border-amber-400/50 font-semibold text-amber-400 hover:bg-amber-400/10`}
       >
         <PencilLine className="h-5 w-5" aria-hidden="true" /> Change
       </button>
@@ -213,7 +213,7 @@ export default function DecisionBar({
         onClick={() =>
           hasQuestion(post) ? onAsk("approved") : decide("approved", "")
         }
-        className={`${size} flex items-center justify-center gap-1.5 rounded-lg bg-emerald-500 font-bold text-black hover:bg-emerald-400`}
+        className={`${size} flex items-center cursor-pointer justify-center gap-1.5 rounded-xl transition-colors bg-emerald-500 font-bold text-black hover:bg-emerald-400`}
       >
         <Check className="h-5 w-5" aria-hidden="true" /> Approve
       </button>

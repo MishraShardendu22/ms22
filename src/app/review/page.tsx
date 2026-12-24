@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export default async function ReviewPage() {
   const signedIn = (await cookies()).has(REVIEW_COOKIE);
   return (
-    <main className="min-h-screen">
-      <div className="mx-auto w-full max-w-7xl px-4 py-8">
+    <main className="flex-1 min-h-screen bg-transparent relative">
+      <div className="container mx-auto px-4 py-6 relative z-10 max-w-7xl">
         <Review signedIn={signedIn} />
       </div>
     </main>

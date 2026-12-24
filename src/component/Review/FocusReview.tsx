@@ -125,12 +125,13 @@ export default function FocusReview({
     <dialog
       ref={dialog}
       aria-label="Check posts one by one"
+      data-covers-page=""
       onCancel={(event) => {
         event.preventDefault();
         if (asking) setAsking(null);
         else leave();
       }}
-      className="m-0 h-dvh max-h-none w-screen max-w-none flex-col overflow-y-auto bg-bg-000 text-ink open:flex"
+      className="m-0 h-dvh max-h-none w-screen max-w-none flex-col overflow-y-auto bg-transparent text-ink backdrop:bg-transparent open:visible open:flex"
     >
       <div className="sticky top-0 z-10 border-b border-border bg-bg-000/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-2xl items-center gap-1 px-2">
@@ -138,7 +139,7 @@ export default function FocusReview({
             type="button"
             aria-label="Close"
             onClick={leave}
-            className="flex h-11 w-11 items-center justify-center rounded-md hover:bg-bg-200"
+            className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-bg-200"
           >
             <X className="h-5 w-5" />
           </button>
@@ -155,7 +156,7 @@ export default function FocusReview({
             aria-label="Previous post"
             disabled={index === 0}
             onClick={() => move(index - 1)}
-            className="flex h-11 w-11 items-center justify-center rounded-md hover:bg-bg-200 disabled:opacity-30"
+            className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-bg-200 disabled:opacity-30"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -164,7 +165,7 @@ export default function FocusReview({
             aria-label="Next post"
             disabled={!post}
             onClick={() => move(index + 1)}
-            className="flex h-11 w-11 items-center justify-center rounded-md hover:bg-bg-200 disabled:opacity-30"
+            className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-bg-200 disabled:opacity-30"
           >
             <ArrowRight className="h-5 w-5" />
           </button>
@@ -188,22 +189,24 @@ export default function FocusReview({
           onAsk={setAsking}
         />
       ) : (
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-          <PartyPopper className="h-12 w-12 text-accent" aria-hidden="true" />
-          <p className="text-2xl font-bold">
-            {waiting > 0
-              ? "Saving. Keep this page open"
-              : answered === posts.length
-                ? "All checked"
-                : `${answered} checked, ${posts.length - answered} skipped`}
-          </p>
-          <button
-            type="button"
-            onClick={leave}
-            className="h-12 rounded-lg bg-accent px-6 font-bold text-ink-inverse"
-          >
-            Back to the plan
-          </button>
+        <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 p-4 text-center">
+          <div className="flex w-full flex-col items-center gap-4 rounded-2xl border border-border bg-bg-100 p-8 shadow-2xl">
+            <PartyPopper className="h-12 w-12 text-accent" aria-hidden="true" />
+            <p className="font-heading text-3xl">
+              {waiting > 0
+                ? "Saving. Keep this page open"
+                : answered === posts.length
+                  ? "All checked"
+                  : `${answered} checked, ${posts.length - answered} skipped`}
+            </p>
+            <button
+              type="button"
+              onClick={leave}
+              className="h-12 cursor-pointer rounded-xl bg-accent px-6 text-sm font-bold text-ink-inverse transition-colors hover:bg-accent-hover"
+            >
+              Back to the plan
+            </button>
+          </div>
         </div>
       )}
     </dialog>

@@ -1,5 +1,7 @@
 import { ChevronDown, Grid3x3, LayoutList, LogOut, Play } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { LoadingStateLight } from "@/component/Loading";
+import { EmptyState, Kicker } from "@/component/Section";
 import { signOut } from "@/lib/reviewClient";
 import {
   countStatus,
@@ -25,6 +27,9 @@ const SHOW: { value: ReviewStatus | "all"; label: string }[] = [
   { value: "denied", label: "Refused" },
 ];
 
+/** Text needs a surface under it, or the particles run through the letters. */
+const PANEL = "rounded-2xl border border-border bg-bg-100 shadow-2xl";
+
 /** The profile grid on Instagram: newest first, three in a row, cover slides only. */
 function InstagramGrid({ posts }: { posts: ReviewPost[] }) {
   const feed = posts
@@ -34,9 +39,9 @@ function InstagramGrid({ posts }: { posts: ReviewPost[] }) {
     )
     .sort((a, b) => b.date.localeCompare(a.date));
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className={`mx-auto max-w-2xl p-4 ${PANEL}`}>
       {feed.length > 0 && (
-        <p className="pb-3 text-center text-sm text-ink-muted">
+        <p className="pb-3 text-center text-sm text-ink-secondary">
           Your Instagram profile on {dayLabel(feed[0].date)}, newest post first.
         </p>
       )}
@@ -108,15 +113,17 @@ export default function ReviewDesk({
 
   if (failed) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
-        <p className="text-xl font-bold">The posts did not load</p>
+      <div
+        className={`mx-auto my-[20vh] flex max-w-md flex-col items-center gap-4 p-8 text-center ${PANEL}`}
+      >
+        <h1 className="text-3xl">The posts did not load</h1>
         <p className="text-ink-secondary">
           The server did not answer. Try again in a minute.
         </p>
         <button
           type="button"
           onClick={load}
-          className="h-12 rounded-lg bg-accent px-6 font-bold text-ink-inverse"
+          className="h-12 cursor-pointer rounded-xl bg-accent px-6 text-sm font-bold text-ink-inverse transition-colors hover:bg-accent-hover"
         >
           Try again
         </button>
@@ -125,19 +132,21 @@ export default function ReviewDesk({
   }
   if (!posts) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-2 border-accent border-t-transparent" />
-        <p className="text-ink-muted">
-          Loading your posts. The first time can take a minute.
-        </p>
-      </div>
+      <LoadingStateLight
+        message="Loading your posts. The first time can take a minute."
+        className={`mx-auto my-[20vh] max-w-md p-8 text-center ${PANEL}`}
+      />
     );
   }
   if (posts.length === 0) {
     return (
-      <p className="py-20 text-center text-ink-muted">
-        Nothing to check right now.
-      </p>
+      <div className={`mx-auto my-[20vh] max-w-md px-6 ${PANEL}`}>
+        <EmptyState
+          title="Nothing to check right now"
+          description="New posts show up here when they are ready for your answer."
+          theme="violet"
+        />
+      </div>
     );
   }
 
@@ -162,17 +171,19 @@ export default function ReviewDesk({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <header className="mb-8 flex flex-col gap-4 border-b border-border pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="kicker">Content plan</div>
-          <h1 className="page-title">Review</h1>
-          <p className="mt-1.5 text-ink-secondary">
+          <Kicker className="mb-1">Content plan</Kicker>
+          <h1 className="page-title m-0 text-3xl sm:text-4xl lg:text-5xl">
+            Review
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-ink-secondary">
             Every post as it will look. Nothing goes out without your approval.
           </p>
         </div>
-        <div className="flex h-12 gap-2">
+        <div className="flex h-[46px] gap-2 self-start md:h-[44px] lg:self-auto">
           <fieldset
-            className="flex rounded-lg border border-border bg-bg-100 p-1"
+            className="flex rounded-xl border border-border bg-bg-100 shadow-sm md:p-1"
             aria-label="View"
           >
             {(
@@ -186,9 +197,13 @@ export default function ReviewDesk({
                 type="button"
                 aria-pressed={view === value}
                 onClick={() => setView(value)}
-                className={`flex min-h-0! items-center gap-2 rounded-md px-3 text-sm font-medium ${view === value ? "bg-bg-300 text-ink" : "text-ink-muted hover:text-ink"}`}
+                className={`flex cursor-pointer items-center gap-2 rounded-[11px] px-3 text-xs md:min-h-0! md:rounded-lg font-medium transition-colors ${view === value ? "bg-bg-300 text-ink" : "text-ink-secondary hover:text-ink"}`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" /> {label}
+                <Icon
+                  className={`h-4 w-4 ${view === value ? "text-accent" : ""}`}
+                  aria-hidden="true"
+                />{" "}
+                {label}
               </button>
             ))}
           </fieldset>
@@ -199,13 +214,13 @@ export default function ReviewDesk({
                 saving.setNotice("Signing out did not work. Try again."),
               )
             }
-            className="flex items-center justify-center gap-2 rounded-lg border border-border bg-bg-100 px-3.5 text-sm font-medium text-ink-muted hover:text-ink"
+            className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-bg-100 px-3.5 text-xs font-medium text-ink-secondary shadow-sm transition-all hover:border-border-strong hover:bg-bg-200 hover:text-ink"
           >
-            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <LogOut className="h-4 w-4 text-accent" aria-hidden="true" />
             <span className="sr-only lg:not-sr-only">Sign out</span>
           </button>
         </div>
-      </div>
+      </header>
 
       {view === "grid" ? (
         <InstagramGrid posts={posts} />
@@ -220,10 +235,10 @@ export default function ReviewDesk({
             }}
           />
 
-          <div className="rounded-xl border border-border bg-bg-100 p-4 sm:p-5">
+          <div className={`p-4 sm:p-5 ${PANEL}`}>
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-xl font-bold">
+                <p className="font-heading text-2xl">
                   {answered} of {current.posts.length} checked
                 </p>
                 <p className="mt-0.5 text-sm text-ink-muted">
@@ -235,9 +250,9 @@ export default function ReviewDesk({
                 <button
                   type="button"
                   onClick={() => setQueue(toCheck.map((post) => post.id))}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 font-bold text-ink-inverse hover:bg-accent-hover sm:w-auto"
+                  className="flex h-12 w-full items-center justify-center cursor-pointer gap-2 rounded-xl bg-accent px-6 text-sm font-bold text-ink-inverse transition-all hover:bg-accent-hover hover:shadow-[0_4px_20px_rgba(217,165,91,0.25)] sm:w-auto"
                 >
-                  <Play className="h-5 w-5 fill-current" aria-hidden="true" />
+                  <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                   Check {toCheck.length} one by one
                 </button>
               )}
@@ -279,7 +294,7 @@ export default function ReviewDesk({
                 </span>
               </button>
             ))}
-            <label className="ml-auto flex items-center gap-2 text-sm text-ink-muted">
+            <label className="ml-auto flex items-center gap-2 text-xs text-ink-secondary">
               Show
               <span className="relative">
                 <select
@@ -288,7 +303,7 @@ export default function ReviewDesk({
                     setShow(event.currentTarget.value as ReviewStatus | "all");
                     setFresh([]);
                   }}
-                  className="h-10 appearance-none rounded-full border border-border bg-bg-100 pl-4 pr-10 text-ink"
+                  className="h-9 max-md:h-[44px] cursor-pointer appearance-none rounded-lg border border-border bg-bg-100 pl-3.5 pr-9 text-ink outline-none transition-all focus:border-accent focus:ring-1 focus:ring-accent/40"
                 >
                   {SHOW.map((item) => (
                     <option key={item.value} value={item.value}>
@@ -297,7 +312,7 @@ export default function ReviewDesk({
                   ))}
                 </select>
                 <ChevronDown
-                  className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
+                  className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2"
                   aria-hidden="true"
                 />
               </span>
@@ -305,9 +320,18 @@ export default function ReviewDesk({
           </div>
 
           {shown.length === 0 && (
-            <p className="py-16 text-center text-ink-muted">
-              No posts here with this filter.
-            </p>
+            <div className={`px-6 ${PANEL}`}>
+              <EmptyState
+                title="No posts with this filter"
+                description="Clear it to see the whole week again."
+                theme="violet"
+                hasFilters
+                onClearFilters={() => {
+                  setPlatform("");
+                  setShow("all");
+                }}
+              />
+            </div>
           )}
           <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {shown.map((post) => (

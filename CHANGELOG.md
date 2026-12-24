@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and approves, refuses or asks for changes. It replaces the redirect to the admin
   site and has its own item in the sidebar and the mobile menu. The login is the
   admin login; the token lives in a cookie that scripts cannot read, the page and
-  its API routes are never cached, and draft pictures need a signed address.
+  its API routes are never cached, and draft pictures need a signed address. It has
+  the same particle background, headings, cards and form fields as the other pages.
 
 ### Changed
 

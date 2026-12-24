@@ -226,7 +226,13 @@ export function startParticles(canvas: HTMLCanvasElement): () => void {
     draw();
   };
 
-  const target = () => scrollTarget(window.scrollY, scrollable, height);
+  // A dialog over the whole page locks its scroll, so the shape rests as on a
+  // short page. The collection is live, so reading it every frame costs nothing.
+  const dialogs = document.getElementsByTagName("dialog");
+  const covered = () =>
+    Array.from(dialogs).some((d) => d.open && "coversPage" in d.dataset);
+  const target = () =>
+    scrollTarget(window.scrollY, covered() ? 0 : scrollable, height);
 
   const frame = (now: number) => {
     request = requestAnimationFrame(frame);
