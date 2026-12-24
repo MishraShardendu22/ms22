@@ -3,6 +3,7 @@ import {
   Bot,
   BrainCircuit,
   Briefcase,
+  ClipboardCheck,
   Clock,
   Dumbbell,
   FileText,
@@ -42,4 +43,6 @@ export const NAV_ITEMS: NavItem[] = [
     icon: FileText,
     secondary: true,
   },
+  // The owner's private page. It asks for the admin login.
+  { name: "Review", href: "/review", icon: ClipboardCheck, secondary: true },
 ];

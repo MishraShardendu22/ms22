@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `/review` sends the owner to the content review page on the admin site.
+- `/review`, a private page where the owner sees every planned post as it will look
+  and approves, refuses or asks for changes. It replaces the redirect to the admin
+  site and has its own item in the sidebar and the mobile menu. The login is the
+  admin login; the token lives in a cookie that scripts cannot read, the page and
+  its API routes are never cached, and draft pictures need a signed address.
 
 ### Changed
 

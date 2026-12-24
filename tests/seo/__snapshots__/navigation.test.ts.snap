@@ -109,5 +109,14 @@ exports[`navigation integrity > keeps navigation links stable 1`] = `
     "name": "Blog",
     "secondary": true,
   },
+  {
+    "href": "/review",
+    "icon": {
+      "$$typeof": Symbol(react.forward_ref),
+      "render": [Function],
+    },
+    "name": "Review",
+    "secondary": true,
+  },
 ]
 `;

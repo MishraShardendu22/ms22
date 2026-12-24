@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
   async headers() {
     const headerEntries = [
       {
-        source: "/((?!_next).*)",
+        source: "/((?!_next|review$|review/|api/review/).*)",
         headers: [
           {
             key: "Cache-Control",
@@ -42,6 +42,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // The owner's private page: no browser or CDN may keep a copy.
+      ...["/review", "/api/review/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      })),
       {
         source: "/:path*",
         headers: [
@@ -122,16 +127,6 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [];
-  },
-  async redirects() {
-    return [
-      {
-        // Short address for the owner's private content review page (needs the admin login).
-        source: "/review",
-        destination: "https://admin.mishrashardendu22.dev/admin/content",
-        permanent: false,
-      },
-    ];
   },
 };
 
