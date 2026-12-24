@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ErrorState } from "@/component/Error";
 import { EmptyState, ListCard, ServerPageHeader } from "@/component/Section";
 import { generatePageMetadata } from "@/lib/metadata";
-import { projectsAPI } from "@/static/api/api.request";
+import { getSharedProjects, pageOf } from "@/static/api/api.cached";
 import type { Project } from "@/static/api/api.types";
 import { PAGE_ITEMS_PER_PAGE } from "@/static/pagination";
 
@@ -58,17 +58,13 @@ async function ProjectsContent({ searchParams }: PageProps) {
   let error: string | null = null;
 
   try {
-    // Fetch all projects using proper pagination
-    const { projects: allProjects, total: totalCount } =
-      await projectsAPI.getAllProjectsPaginated();
-
-    // Calculate pagination
-    total = totalCount;
-    totalPages = Math.max(1, Math.ceil(total / PAGE_ITEMS_PER_PAGE));
-
-    // Get current page slice
-    const startIndex = (currentPage - 1) * PAGE_ITEMS_PER_PAGE;
-    projects = allProjects.slice(startIndex, startIndex + PAGE_ITEMS_PER_PAGE);
+    const all = await getSharedProjects();
+    total = all.length;
+    ({ items: projects, totalPages } = pageOf(
+      all,
+      currentPage,
+      PAGE_ITEMS_PER_PAGE,
+    ));
   } catch (err) {
     error = err instanceof Error ? err.message : "An error occurred";
   }

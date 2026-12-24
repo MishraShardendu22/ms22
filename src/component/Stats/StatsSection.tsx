@@ -1,97 +1,31 @@
 import { Suspense } from "react";
-import { API_BASE_URL } from "@/constants/url";
 import {
   FALLBACK_GITHUB_CALENDAR,
   FALLBACK_GITHUB_PROFILE,
-  type GitHubCalendarResponse,
 } from "@/static/githubData";
-import type { GitHubData } from "@/types/stats";
 import { GitHubContributionGraph } from "./GitHubContributionGraph";
 import { GitHubProfileCard } from "./GitHubProfileCard";
+import {
+  getSharedGitHubCalendar,
+  getSharedGitHubProfile,
+  getSharedGitHubStars,
+} from "./githubStats";
 
-async function fetchWithTimeout(url: string, ms = 8000) {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), ms);
-
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      next: { revalidate: 3600 },
-      headers: {
-        Accept: "application/json",
-        "User-Agent": "Mozilla/5.0 (Portfolio)",
-      },
-    });
-    clearTimeout(timeoutId);
-    if (!res.ok) return null;
-    return res.json();
-  } catch {
-    clearTimeout(timeoutId);
-    return null;
-  }
-}
+const FALLBACK_STARS = 684;
 
 async function GitHubProfileSection() {
-  let profileData: GitHubData | null = null;
-  let starsCount = 684;
-
-  try {
-    const [gh, starsData] = await Promise.all([
-      fetchWithTimeout(`${API_BASE_URL}/api/github`),
-      fetchWithTimeout(`${API_BASE_URL}/api/github/stars`),
-    ]);
-
-    if (gh && typeof gh === "object" && gh.login && !gh.message) {
-      profileData = gh as GitHubData;
-    }
-
-    if (
-      starsData?.stars &&
-      typeof starsData.stars === "number" &&
-      starsData.stars > 0
-    ) {
-      starsCount = starsData.stars;
-    }
-  } catch {
-    // Proceed to fallback
-  }
-
-  // If backend returned an error / 401, try direct GitHub API or fallback
-  if (!profileData) {
-    try {
-      const publicGh = await fetchWithTimeout(
-        "https://api.github.com/users/MishraShardendu22",
-      );
-      if (publicGh?.login && !publicGh.message) {
-        profileData = publicGh as GitHubData;
-      }
-    } catch {
-      // Proceed to fallback
-    }
-  }
-
-  const finalProfile = profileData || FALLBACK_GITHUB_PROFILE;
-  return <GitHubProfileCard github={finalProfile} stars={starsCount} />;
+  const [profile, stars] = await Promise.all([
+    getSharedGitHubProfile().catch(() => FALLBACK_GITHUB_PROFILE),
+    getSharedGitHubStars().catch(() => FALLBACK_STARS),
+  ]);
+  return <GitHubProfileCard github={profile} stars={stars} />;
 }
 
 async function ContributionGraphSection() {
-  let calData: GitHubCalendarResponse | null = null;
-
-  try {
-    const cal = await fetchWithTimeout(`${API_BASE_URL}/api/github/calendar`);
-    if (
-      cal?.contributions &&
-      Array.isArray(cal.contributions) &&
-      cal.contributions.length > 0
-    ) {
-      calData = cal as GitHubCalendarResponse;
-    }
-  } catch {
-    // Proceed to fallback
-  }
-
-  const finalCalendar = calData || FALLBACK_GITHUB_CALENDAR;
-  return <GitHubContributionGraph calendar={finalCalendar} />;
+  const calendar = await getSharedGitHubCalendar().catch(
+    () => FALLBACK_GITHUB_CALENDAR,
+  );
+  return <GitHubContributionGraph calendar={calendar} />;
 }
 
 function CardSkeleton() {

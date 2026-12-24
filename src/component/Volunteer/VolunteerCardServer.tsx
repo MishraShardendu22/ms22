@@ -8,7 +8,7 @@ import {
   SectionWrapper,
 } from "@/component/Section";
 import { UnifiedCard } from "@/component/UnifiedCard";
-import { volunteerAPI } from "@/static/api/api.request";
+import { getSharedVolunteers, pageOf } from "@/static/api/api.cached";
 import type { Volunteer } from "@/static/api/api.types";
 import { VOLUNTEERS_PER_PAGE } from "@/static/pagination";
 import { formatDate } from "@/utils/formatDate";
@@ -79,8 +79,7 @@ export async function VolunteerDisplayMobile() {
   let volunteers: Volunteer[] = [];
 
   try {
-    const response = await volunteerAPI.getAllVolunteers(1, 4);
-    volunteers = sortByOrder(response.data?.volunteer_experiences || []);
+    volunteers = sortByOrder((await getSharedVolunteers()).slice(0, 4));
   } catch (error) {
     console.error("Error loading mobile volunteers:", error);
     // Fallback to empty state when backend is rate-limited or unavailable.
@@ -213,14 +212,13 @@ export async function VolunteerDisplayServer({
   let hasPrevious = false;
 
   try {
-    const response = await volunteerAPI.getAllVolunteers(
+    const shown = pageOf(
+      await getSharedVolunteers(),
       page,
       VOLUNTEERS_PER_PAGE,
     );
-    volunteers = sortByOrder(response.data?.volunteer_experiences || []);
-    totalPages = response.data?.total_pages || 1;
-    hasNext = response.data?.has_next || false;
-    hasPrevious = response.data?.has_previous || false;
+    volunteers = sortByOrder(shown.items);
+    ({ totalPages, hasNext, hasPrevious } = shown);
   } catch (error) {
     console.error("Error loading volunteers:", error);
     // Fallback to empty state when backend is rate-limited or unavailable.

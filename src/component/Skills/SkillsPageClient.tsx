@@ -14,7 +14,6 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { GitHubIcon } from "@/component/Icons";
 import { AgentSkillCard } from "@/component/Skills/AgentSkillCard";
@@ -56,7 +55,6 @@ function getCategoryIcon(category: string) {
 }
 
 export function SkillsPageClient({ initialData }: SkillsPageClientProps) {
-  const router = useRouter();
   const [skills, setSkills] = useState<AgentSkill[]>(initialData.skills);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -65,28 +63,6 @@ export function SkillsPageClient({ initialData }: SkillsPageClientProps) {
   useEffect(() => {
     setSkills(initialData.skills);
   }, [initialData]);
-
-  // Automated silent background sync: checks for latest upstream commit and refreshes ISR cache
-  useEffect(() => {
-    let isMounted = true;
-
-    fetch(
-      "https://api.github.com/repos/MishraShardendu22/agent-skills/commits/main",
-      { cache: "no-store" },
-    )
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!isMounted || !data?.sha) return;
-        if (initialData.commit?.sha && initialData.commit.sha !== data.sha) {
-          router.refresh();
-        }
-      })
-      .catch(() => {});
-
-    return () => {
-      isMounted = false;
-    };
-  }, [router, initialData.commit?.sha]);
 
   // Unique categories ordered logically
   const categories = useMemo(() => {

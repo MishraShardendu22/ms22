@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EmptyState, ListCard, ServerPageHeader } from "@/component/Section";
 import { generatePageMetadata } from "@/lib/metadata";
-import { certificatesAPI } from "@/static/api/api.request";
+import { getSharedCertificates, pageOf } from "@/static/api/api.cached";
 import type { Certificate } from "@/static/api/api.types";
 import { PAGE_ITEMS_PER_PAGE } from "@/static/pagination";
 
@@ -54,22 +54,13 @@ async function CertificatesContent({ searchParams }: PageProps) {
   let total = 0;
 
   try {
-    // Fetch all certificates for pagination
-    const allResponse = await certificatesAPI.getAllCertificates(1, 500);
-    if (allResponse.status === 200 && allResponse.data) {
-      const allCertificates = allResponse.data?.certifications || [];
-
-      // Calculate pagination
-      total = allCertificates.length;
-      totalPages = Math.max(1, Math.ceil(total / PAGE_ITEMS_PER_PAGE));
-
-      // Get current page slice
-      const startIndex = (currentPage - 1) * PAGE_ITEMS_PER_PAGE;
-      certificates = allCertificates.slice(
-        startIndex,
-        startIndex + PAGE_ITEMS_PER_PAGE,
-      );
-    }
+    const all = await getSharedCertificates();
+    total = all.length;
+    ({ items: certificates, totalPages } = pageOf(
+      all,
+      currentPage,
+      PAGE_ITEMS_PER_PAGE,
+    ));
   } catch (error) {
     console.error("Error fetching certificates:", error);
   }

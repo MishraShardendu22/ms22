@@ -8,7 +8,7 @@ import {
   SectionWrapper,
 } from "@/component/Section";
 import { UnifiedCard } from "@/component/UnifiedCard";
-import { experiencesAPI } from "@/static/api/api.request";
+import { getSharedExperiences, pageOf } from "@/static/api/api.cached";
 import type { Experience } from "@/static/api/api.types";
 import { EXPERIENCES_PER_PAGE } from "@/static/pagination";
 import { formatDate } from "@/utils/formatDate";
@@ -51,8 +51,7 @@ export async function ExperiencesDisplayMobile() {
   let experiences: Experience[] = [];
 
   try {
-    const response = await experiencesAPI.getAllExperiences(1, 2);
-    experiences = response.data?.experiences || [];
+    experiences = (await getSharedExperiences()).slice(0, 2);
   } catch (error) {
     console.error("Error loading mobile experiences:", error);
     // Fallback to empty state when backend is rate-limited or unavailable.
@@ -177,14 +176,13 @@ export async function ExperiencesDisplayServer({
   let hasPrevious = false;
 
   try {
-    const response = await experiencesAPI.getAllExperiences(
+    const shown = pageOf(
+      await getSharedExperiences(),
       page,
       EXPERIENCES_PER_PAGE,
     );
-    experiences = response.data?.experiences || [];
-    totalPages = response.data?.total_pages || 1;
-    hasNext = response.data?.has_next || false;
-    hasPrevious = response.data?.has_previous || false;
+    experiences = shown.items;
+    ({ totalPages, hasNext, hasPrevious } = shown);
   } catch (error) {
     console.error("Error loading experiences:", error);
     // Fallback to empty state when backend is rate-limited or unavailable.
