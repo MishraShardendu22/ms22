@@ -8,6 +8,8 @@ import {
   fromStart,
   type GymProgram,
   parseCsv,
+  parseNutritionDays,
+  parseNutritionTarget,
   parseProgram,
   parseWeights,
   parseWorkoutLog,
@@ -223,6 +225,34 @@ describe("parseWeights", () => {
       { date: "2026-12-07", kg: 49.6 },
       { date: "2026-12-09", kg: 49.8 },
     ]);
+  });
+});
+
+describe("nutrition", () => {
+  it("keeps one total per date, oldest first, and marks partial days", () => {
+    expect(
+      parseNutritionDays(
+        "date,day,kcal,protein_g,carbs_g,fat_g,notes\n2026-12-09,Wednesday,3000,120,1,1,estimates\n\n2026-12-07,Monday,2600.5,130,1,1,partial: snacks not counted\n2026-12-09,Wednesday,3100,125,1,1,corrected\n2026-12-10,Thursday,,,,,\n",
+      ),
+    ).toEqual([
+      { date: "2026-12-07", kcal: 2600.5, protein: 130, partial: true },
+      { date: "2026-12-09", kcal: 3100, protein: 125, partial: false },
+    ]);
+  });
+
+  it("reads a protein range or a single number", () => {
+    const parse = (protein_g: unknown) =>
+      parseNutritionTarget(
+        JSON.stringify({ targets: { kcal: 3000, protein_g } }),
+      );
+    expect(parse([110, 120])).toEqual({
+      kcal: 3000,
+      proteinMin: 110,
+      proteinMax: 120,
+    });
+    expect(parse(115)).toMatchObject({ proteinMin: 115, proteinMax: 115 });
+    expect(parse(undefined)).toBeNull();
+    expect(parseNutritionTarget("{}")).toBeNull();
   });
 });
 

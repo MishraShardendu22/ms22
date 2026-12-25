@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `/gym` shows calories and protein per day as a percentage of their targets, on one
+  chart with a dotted target line. Source: `site.nutrition_source` in `program.json`.
 - `/review`, a private page where the owner sees every planned post as it will look
   and approves, refuses or asks for changes. It replaces the redirect to the admin
   site and has its own item in the sidebar and the mobile menu. The login is the

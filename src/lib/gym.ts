@@ -68,6 +68,8 @@ export interface GymProgram {
     pr_rule?: string;
     /** Where the day-by-day body weight lives (a CSV with date and weight_kg). */
     weight_source?: { repo?: string; path?: string };
+    /** Daily totals (a CSV with date, kcal and protein_g) and the JSON file with their targets. */
+    nutrition_source?: { repo?: string; path?: string; targets_path?: string };
   };
   days?: Record<
     string,
@@ -92,6 +94,25 @@ export interface SplitDay {
   rest: boolean;
 }
 
+export interface NutritionDay {
+  date: string;
+  kcal: number;
+  protein: number;
+  /** Some food of that day was not counted. */
+  partial: boolean;
+}
+
+export interface NutritionTarget {
+  kcal: number;
+  proteinMin: number;
+  proteinMax: number;
+}
+
+export interface Nutrition {
+  days: NutritionDay[];
+  target: NutritionTarget;
+}
+
 export interface WeightPoint {
   date: string;
   kg: number;
@@ -107,6 +128,7 @@ export interface GymData {
   split: SplitDay[];
   dailyBlock: string[];
   weights: WeightPoint[];
+  nutrition: Nutrition | null;
   firstDate: string;
   lastDate: string;
   sessionCount: number;
@@ -448,10 +470,41 @@ export function parseWeights(text: string): WeightPoint[] {
     .map(([date, kg]) => ({ date, kg }));
 }
 
+/** daily-totals.csv rows, one per date (the last row wins), oldest first. */
+export function parseNutritionDays(text: string): NutritionDay[] {
+  const byDate = new Map<string, NutritionDay>();
+  for (const r of rowsToObjects(text)) {
+    const date = (r.date ?? "").trim();
+    const kcal = toNumber(r.kcal);
+    const protein = toNumber(r.protein_g);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !kcal || protein === null) {
+      continue;
+    }
+    const partial = /^partial\b/i.test((r.notes ?? "").trim());
+    byDate.set(date, { date, kcal, protein, partial });
+  }
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** `targets` of the nutrition repository: kcal, and protein_g as a number or a [min, max] range. */
+export function parseNutritionTarget(text: string): NutritionTarget | null {
+  const targets = JSON.parse(text)?.targets;
+  const protein = [targets?.protein_g].flat().map(Number);
+  const target = {
+    kcal: Number(targets?.kcal),
+    proteinMin: Math.min(...protein),
+    proteinMax: Math.max(...protein),
+  };
+  return Object.values(target).every((v) => Number.isFinite(v) && v > 0)
+    ? target
+    : null;
+}
+
 export function summarize(
   allSets: GymSet[],
   program: GymProgram,
   weights: WeightPoint[] = [],
+  nutrition: Nutrition | null = null,
 ): GymData {
   const sets = fromStart(allSets, program);
   const dates = [...new Set(sets.map((s) => s.date))].sort();
@@ -468,6 +521,7 @@ export function summarize(
     split: buildSplit(program),
     dailyBlock: program.daily_block ?? [],
     weights,
+    nutrition,
     firstDate: dates[0] ?? "",
     lastDate: dates.at(-1) ?? "",
     sessionCount: dates.length,
@@ -516,6 +570,24 @@ async function getWeights(program: GymProgram): Promise<WeightPoint[]> {
   }
 }
 
+/** Optional like the weight chart: without days or targets it is not shown. */
+async function getNutrition(program: GymProgram): Promise<Nutrition | null> {
+  const source = program.site?.nutrition_source;
+  if (!source?.repo || !source.path || !source.targets_path) return null;
+  try {
+    const [totals, targets] = await Promise.all([
+      fetchRepoFile(source.path, source.repo),
+      fetchRepoFile(source.targets_path, source.repo),
+    ]);
+    const days = parseNutritionDays(totals);
+    const target = parseNutritionTarget(targets);
+    return target && days.length > 0 ? { days, target } : null;
+  } catch (error) {
+    console.warn("Nutrition not loaded:", error);
+    return null;
+  }
+}
+
 export async function getGymData(): Promise<GymData | null> {
   try {
     const [log, programText] = await Promise.all([
@@ -523,10 +595,15 @@ export async function getGymData(): Promise<GymData | null> {
       fetchRepoFile("program.json"),
     ]);
     const program = parseProgram(programText);
+    const [weights, nutrition] = await Promise.all([
+      getWeights(program),
+      getNutrition(program),
+    ]);
     return summarize(
       parseWorkoutLog(log, program),
       program,
-      await getWeights(program),
+      weights,
+      nutrition,
     );
   } catch (error) {
     console.error("Error fetching gym data:", error);

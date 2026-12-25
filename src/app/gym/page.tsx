@@ -3,6 +3,7 @@ import {
   formatShortDate,
   formatTonnes,
   LiftChart,
+  NutritionChart,
   TrainingCalendar,
   WeeklyVolumeChart,
   WeightChart,
@@ -156,6 +157,16 @@ export default async function GymPage() {
                   note="Day by day, from my nutrition log. Hover a point for the exact weight."
                 />
                 <WeightChart points={data.weights} />
+              </section>
+            )}
+
+            {data.nutrition && (
+              <section className="bg-[#161311] border border-[#2f2923] rounded-2xl p-4">
+                <SectionTitle
+                  title="Calories and protein"
+                  note="Each day as a percentage of my target. Hover a day for the exact numbers."
+                />
+                <NutritionChart nutrition={data.nutrition} />
               </section>
             )}
 
