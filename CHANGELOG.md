@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A `/lab` page: what I work on, the public projects, how measurements will be published, and
+  how to work together. It is in the sidebar, the mobile menu and the sitemap.
 - PostHog product analytics, sent to the same PostHog Cloud US project as the owner's other
   sites with `site: "personal"` on every event. Off until `NEXT_PUBLIC_POSTHOG_KEY` is set at
   build time. `posthog-js` loads when the browser is idle and talks only to `/ingest` on this

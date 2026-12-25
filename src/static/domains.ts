@@ -71,6 +71,7 @@ export const InternalRoutes = {
   volunteer: "/volunteer",
   contact: "/contact",
   links: "/links",
+  lab: "/lab",
   gym: "/gym",
   claude: "/claude",
   feed: "/feed.xml",

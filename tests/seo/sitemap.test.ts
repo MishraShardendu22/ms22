@@ -92,6 +92,7 @@ describe("sitemap generation", () => {
     expect(urls).toContain(`${BaseURL}/certificates`);
     expect(urls).toContain(`${BaseURL}/volunteer`);
     expect(urls).toContain(`${BaseURL}/contact`);
+    expect(urls).toContain(`${BaseURL}/lab`);
 
     expect(urls.some((url) => url.endsWith("/projects/proj-1"))).toBe(true);
     expect(urls.some((url) => url.endsWith("/experiences/exp-1"))).toBe(true);
