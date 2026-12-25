@@ -1,12 +1,7 @@
-import { ExternalLink } from "lucide-react";
 import { UsageHeatmap } from "@/component/ClaudeUsage/UsageHeatmap";
 import { formatShortDate } from "@/component/Gym";
 import { EmptyState } from "@/component/Section";
-import {
-  formatCount,
-  getUsageSummary,
-  USAGE_REPO_URL,
-} from "@/lib/claudeUsage";
+import { formatCount, getUsageSummary } from "@/lib/claudeUsage";
 
 export const revalidate = 3600;
 
@@ -56,15 +51,6 @@ export default async function ClaudeUsagePage() {
                 ` Last updated ${formatShortDate(data.stats.updatedAt.slice(0, 10))}.`}
             </p>
           </div>
-          <a
-            href={USAGE_REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-[#2f2923] px-3 py-1.5 font-mono text-xs text-[#8e8374] hover:text-[#f3ebdd] hover:border-[#d9a55b]/50 transition-colors"
-          >
-            Source data{" "}
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
         </header>
 
         {!data ? (

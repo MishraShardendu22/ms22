@@ -14,7 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   site and has its own item in the sidebar and the mobile menu. The login is the
   admin login; the token lives in a cookie that scripts cannot read, the page and
   its API routes are never cached, and draft pictures need a signed address. It has
-  the same particle background, headings, cards and form fields as the other pages.
+  the same particle background, headings, cards and form fields as the other pages. Closing
+  the one-by-one view gives the keyboard focus back to the button that opened it.
+
+### Removed
+
+- The "Source data" link on `/claude`. Its repository is private, so visitors got a 404.
 
 ### Changed
 

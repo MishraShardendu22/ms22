@@ -1,12 +1,11 @@
 /**
- * Claude Code usage, read from the public claude-code-usage-stats repository.
+ * Claude Code usage, read from the private claude-code-usage-stats repository.
  * A nightly job on my machine exports Claude Code's local stats there.
  */
 
 import { keepLastGoodPage } from "@/lib/keepLastGoodPage";
 
-export const USAGE_REPO = "MishraShardendu22/claude-code-usage-stats";
-export const USAGE_REPO_URL = `https://github.com/${USAGE_REPO}`;
+const USAGE_REPO = "MishraShardendu22/claude-code-usage-stats";
 const REVALIDATE_SECONDS = 3600;
 
 export interface ModelTokens {

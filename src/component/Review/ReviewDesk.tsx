@@ -214,7 +214,7 @@ export default function ReviewDesk({
                 saving.setNotice("Signing out did not work. Try again."),
               )
             }
-            className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-bg-100 px-3.5 text-xs font-medium text-ink-secondary shadow-sm transition-all hover:border-border-strong hover:bg-bg-200 hover:text-ink"
+            className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-bg-100 px-3.5 text-xs font-medium text-ink-secondary shadow-sm transition hover:border-border-strong hover:bg-bg-200 hover:text-ink"
           >
             <LogOut className="h-4 w-4 text-accent" aria-hidden="true" />
             <span className="sr-only lg:not-sr-only">Sign out</span>
@@ -246,11 +246,12 @@ export default function ReviewDesk({
                   {count.denied} refused
                 </p>
               </div>
+              {/* Not transition-all: it would keep this hidden when the focus returns. */}
               {toCheck.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setQueue(toCheck.map((post) => post.id))}
-                  className="flex h-12 w-full items-center justify-center cursor-pointer gap-2 rounded-xl bg-accent px-6 text-sm font-bold text-ink-inverse transition-all hover:bg-accent-hover hover:shadow-[0_4px_20px_rgba(217,165,91,0.25)] sm:w-auto"
+                  className="flex h-12 w-full items-center justify-center cursor-pointer gap-2 rounded-xl bg-accent px-6 text-sm font-bold text-ink-inverse transition hover:bg-accent-hover hover:shadow-[0_4px_20px_rgba(217,165,91,0.25)] sm:w-auto"
                 >
                   <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                   Check {toCheck.length} one by one
@@ -303,7 +304,7 @@ export default function ReviewDesk({
                     setShow(event.currentTarget.value as ReviewStatus | "all");
                     setFresh([]);
                   }}
-                  className="h-9 max-md:h-[44px] cursor-pointer appearance-none rounded-lg border border-border bg-bg-100 pl-3.5 pr-9 text-ink outline-none transition-all focus:border-accent focus:ring-1 focus:ring-accent/40"
+                  className="h-9 max-md:h-[44px] cursor-pointer appearance-none rounded-lg border border-border bg-bg-100 pl-3.5 pr-9 text-ink outline-none transition focus:border-accent focus:ring-1 focus:ring-accent/40"
                 >
                   {SHOW.map((item) => (
                     <option key={item.value} value={item.value}>

@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import type { ReviewWeek } from "@/lib/reviewPosts";
 
 export const chip = (on: boolean) =>
-  `h-9 shrink-0 cursor-pointer rounded-lg border px-3.5 text-xs transition-all ${
+  `h-9 shrink-0 cursor-pointer rounded-lg border px-3.5 text-xs transition ${
     on
       ? "border-accent bg-accent font-semibold text-ink-inverse shadow-[0_2px_12px_rgba(217,165,91,0.25)]"
       : "border-border bg-bg-100 font-medium text-ink-secondary hover:bg-bg-200 hover:text-ink"
@@ -37,7 +37,7 @@ export default function WeekBar({ weeks, current, onPick }: WeekBarProps) {
       aria-label={label}
       disabled={!weeks[to]}
       onClick={() => onPick(weeks[to].key)}
-      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-bg-100 text-ink-secondary transition-all hover:bg-bg-200 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-bg-100 text-ink-secondary transition hover:bg-bg-200 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
     >
       <Icon className="h-5 w-5" aria-hidden="true" />
     </button>

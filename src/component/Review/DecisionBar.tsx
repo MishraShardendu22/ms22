@@ -169,7 +169,7 @@ export default function DecisionBar({
             }
             event.stopPropagation();
           }}
-          className="w-full resize-none rounded-xl border border-border bg-bg-100 px-4 py-3 text-base outline-none transition-all focus:border-accent focus:ring-2 focus:ring-accent/20"
+          className="w-full resize-none rounded-xl border border-border bg-bg-100 px-4 py-3 text-base outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
         />
         <div className="flex gap-2">
           <button

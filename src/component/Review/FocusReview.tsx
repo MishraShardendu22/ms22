@@ -3,6 +3,7 @@ import {
   type ReactNode,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -54,10 +55,14 @@ export default function FocusReview({
   };
 
   // showModal keeps the focus in here and makes the page behind it unreachable.
-  useEffect(() => {
-    dialog.current?.showModal();
+  // Closing before React removes the dialog gives the focus back to the button
+  // that opened it, which needs a layout effect.
+  useLayoutEffect(() => {
+    const view = dialog.current;
+    view?.showModal();
     document.body.style.overflow = "hidden";
     return () => {
+      view?.close();
       document.body.style.overflow = "";
     };
   }, []);

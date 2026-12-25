@@ -66,7 +66,7 @@ export default function ReviewLogin({
               type={type}
               autoComplete={autoComplete}
               required
-              className="mt-2.5 h-12 max-md:h-[48px] w-full rounded-xl border border-border bg-bg-100 px-4 text-base font-normal outline-none transition-all focus:border-accent focus:ring-2 focus:ring-accent/20"
+              className="mt-2.5 h-12 max-md:h-[48px] w-full rounded-xl border border-border bg-bg-100 px-4 text-base font-normal outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
             />
           </label>
         ))}
@@ -81,7 +81,7 @@ export default function ReviewLogin({
         <button
           type="submit"
           disabled={busy}
-          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent font-bold text-ink-inverse transition-all duration-300 hover:bg-accent-hover hover:shadow-[0_4px_20px_rgba(217,165,91,0.25)] disabled:cursor-not-allowed disabled:bg-border disabled:text-ink-muted disabled:shadow-none"
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent font-bold text-ink-inverse transition duration-300 hover:bg-accent-hover hover:shadow-[0_4px_20px_rgba(217,165,91,0.25)] disabled:cursor-not-allowed disabled:bg-border disabled:text-ink-muted disabled:shadow-none"
         >
           {busy && (
             <span
