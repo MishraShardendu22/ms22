@@ -520,6 +520,12 @@ p {
     min-width: 44px;
   }
 
+  nav[aria-label="Breadcrumbs"] a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
   /* Reduce heavy visual effects on mobile for perf */
   .blur-3xl,
   .blur-2xl {

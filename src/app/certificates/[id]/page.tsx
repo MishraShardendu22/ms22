@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { TrackDetailView } from "@/component/Analytics/TrackDetailView";
 import { DetailTreeView } from "@/component/DetailTree";
 import {
   certificatesAPI,
@@ -63,6 +64,7 @@ export default async function CertificateDetailPage({ params }: PageProps) {
   return (
     <main className="flex-1 min-h-screen bg-transparent">
       <DetailTreeView data={treeData} />
+      <TrackDetailView kind="certificate" id={id} title={treeData.title} />
     </main>
   );
 }

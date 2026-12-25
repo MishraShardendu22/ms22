@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { TrackDetailView } from "@/component/Analytics/TrackDetailView";
 import { DetailTreeView } from "@/component/DetailTree";
 import { getCachedProjectById, projectsAPI } from "@/static/api/api.request";
 import { normalizeProject } from "@/utils/detailNormalizers";
@@ -43,6 +44,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   return (
     <main className="flex-1 min-h-screen bg-transparent">
       <DetailTreeView data={treeData} />
+      <TrackDetailView kind="project" id={id} title={treeData.title} />
     </main>
   );
 }

@@ -18,6 +18,7 @@
 - [Certificates](https://mishrashardendu22.dev/certificates) — Technical certifications and verified cloud/systems credentials.
 - [Community & Volunteering](https://mishrashardendu22.dev/volunteer) — Open-source mentorship, community events, and tech community contributions.
 - [Contact Channels](https://mishrashardendu22.dev/contact) — Direct communication channels, verification proofs, and developer contact form.
+- [Privacy](https://mishrashardendu22.dev/privacy) — What the site records about visits and how to turn analytics off.
 - [Quick Links](https://mishrashardendu22.dev/links) — Consolidated social, repository, and platform links.
 
 ## Core Technical Skills

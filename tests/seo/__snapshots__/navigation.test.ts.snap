@@ -110,6 +110,15 @@ exports[`navigation integrity > keeps navigation links stable 1`] = `
     "secondary": true,
   },
   {
+    "href": "/privacy",
+    "icon": {
+      "$$typeof": Symbol(react.forward_ref),
+      "render": [Function],
+    },
+    "name": "Privacy",
+    "secondary": true,
+  },
+  {
     "href": "/review",
     "icon": {
       "$$typeof": Symbol(react.forward_ref),

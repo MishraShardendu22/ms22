@@ -13,6 +13,7 @@ import {
   Home,
   Link as LinkIcon,
   Mail,
+  Shield,
 } from "lucide-react";
 import { SUBDOMAINS } from "./domains";
 
@@ -43,6 +44,7 @@ export const NAV_ITEMS: NavItem[] = [
     icon: FileText,
     secondary: true,
   },
+  { name: "Privacy", href: "/privacy", icon: Shield, secondary: true },
   // The owner's private page. It asks for the admin login.
   { name: "Review", href: "/review", icon: ClipboardCheck, secondary: true },
 ];

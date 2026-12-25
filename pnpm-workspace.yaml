@@ -1,3 +1,5 @@
 allowBuilds:
+  # From posthog-js; its install script only prints a message.
+  core-js: false
   sharp: true
 minimumReleaseAge: 10080

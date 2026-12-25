@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- PostHog product analytics, sent to the same PostHog Cloud US project as the owner's other
+  sites with `site: "personal"` on every event. Off until `NEXT_PUBLIC_POSTHOG_KEY` is set at
+  build time. `posthog-js` loads when the browser is idle and talks only to `/ingest` on this
+  site, which passes its requests on without cookies. No session replay, no heatmaps, no
+  feature flags, and nothing that the owner's `/review` page shows.
+- Named events: outbound link clicks (GitHub, LinkedIn, project code, live and demo links),
+  resume clicks, email clicks, contact form submissions and detail page views.
+- A `/privacy` page, linked from the sidebar, the mobile menu and the footer, and "Analytics
+  settings" in the footer. Analytics is on by default and off with Global Privacy Control. The
+  choice is stored in the `holdfast_analytics_consent` cookie on `mishrashardendu22.dev`, which
+  the Holdfast sites read too.
 - `/gym` shows calories and protein per day as a percentage of their targets, on one
   chart with a dotted target line. Source: `site.nutrition_source` in `program.json`.
 - `/review`, a private page where the owner sees every planned post as it will look
@@ -30,6 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The mobile menu scrolls when it is taller than the screen.
+- Ahrefs Web Analytics loads only while analytics is on, after the page is idle, instead of from
+  the document head on every visit, and never on a visit that starts on `/review`.
 - The filter buttons on `/skills` keep their full width on phones instead of being cut off.
 - Skill pages with a wide table no longer show blank areas on phones.
 - Backend data is now fetched once per 5 minutes and shared by every visitor. The

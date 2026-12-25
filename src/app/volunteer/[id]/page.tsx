@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { TrackDetailView } from "@/component/Analytics/TrackDetailView";
 import { DetailTreeView } from "@/component/DetailTree";
 import { getCachedVolunteerById, volunteerAPI } from "@/static/api/api.request";
 import { normalizeVolunteer } from "@/utils/detailNormalizers";
@@ -43,6 +44,7 @@ export default async function VolunteerDetailPage({ params }: PageProps) {
   return (
     <main className="flex-1 min-h-screen bg-transparent">
       <DetailTreeView data={treeData} />
+      <TrackDetailView kind="volunteer" id={id} title={treeData.title} />
     </main>
   );
 }

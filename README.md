@@ -75,7 +75,7 @@ A modern, high-performance portfolio website built with Next.js 16 and React 19.
 - **Real-time Stats** - GitHub commits, repositories, stars, LeetCode rankings
 - **Dark Mode** - Elegant dark theme with smooth transitions
 - **PWA Support** - Installable web app with offline capabilities
-- **Analytics** - Vercel Analytics and Speed Insights integration
+- **Analytics** - Vercel Analytics and Speed Insights; PostHog product analytics and Ahrefs, both on by default, off with Global Privacy Control or from "Analytics settings" in the footer ([docs/ANALYTICS.md](docs/ANALYTICS.md))
 
 ### Developer Experience
 
@@ -124,6 +124,8 @@ A modern, high-performance portfolio website built with Next.js 16 and React 19.
 - **GitHub API** - Repository stats, commits, profile data
 - **LeetCode API** - Coding problem statistics
 - **Vercel Analytics** - Web analytics
+- **PostHog** - Product analytics, through the same-origin `/ingest` proxy (optional, needs `NEXT_PUBLIC_POSTHOG_KEY`)
+- **Ahrefs Web Analytics** - Page view counts
 - **Vercel Speed Insights** - Performance monitoring
 
 ---
@@ -307,7 +309,16 @@ NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 
 # Analytics (Optional)
 NEXT_PUBLIC_VERCEL_ANALYTICS_ID=auto
+
+# PostHog product analytics (Optional). Read at build time. Unset: posthog-js
+# is never loaded, /ingest answers 404 and nothing is sent to PostHog.
+# The owner sets it on Vercel for Production only.
+NEXT_PUBLIC_POSTHOG_KEY=
+# Optional override of the PostHog API host; leave unset to use /ingest.
+NEXT_PUBLIC_POSTHOG_HOST=
 ```
+
+See [docs/ANALYTICS.md](docs/ANALYTICS.md) for what PostHog receives, the consent rules and the owner's setup steps.
 
 See `.env.example` for a template with all available options.
 

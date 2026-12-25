@@ -13,7 +13,9 @@ export const metadata: Metadata = {
 export default async function ReviewPage() {
   const signedIn = (await cookies()).has(REVIEW_COOKIE);
   return (
-    <main className="flex-1 min-h-screen bg-transparent relative">
+    // ph-no-capture: posthog-js reports a click up to 3 s later, when the page
+    // may already be another one, so the rule for /review alone is not enough.
+    <main className="ph-no-capture flex-1 min-h-screen bg-transparent relative">
       <div className="container mx-auto px-4 py-6 relative z-10 max-w-7xl">
         <Review signedIn={signedIn} />
       </div>

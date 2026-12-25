@@ -350,6 +350,19 @@ NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
 NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
+### Optional Variables
+
+```env
+NEXT_PUBLIC_POSTHOG_KEY=phc_your_project_api_key
+NEXT_PUBLIC_POSTHOG_HOST=
+```
+
+- `NEXT_PUBLIC_POSTHOG_KEY` turns on PostHog product analytics. It is read at build time, so redeploy after setting or changing it. Unset (the default): `posthog-js` is never loaded, the `/ingest` proxy answers 404 and no request goes to PostHog. Ahrefs and Vercel Web Analytics work either way.
+- On Vercel the owner sets it for the **Production** environment only (project `ms22`), so preview and local builds stay out of the data.
+- `NEXT_PUBLIC_POSTHOG_HOST` overrides the API host. Leave it unset: the default is the same-origin proxy `/ingest` (`src/app/ingest`), which passes requests on to PostHog Cloud US without cookies.
+
+Details and the PostHog project settings: [docs/ANALYTICS.md](docs/ANALYTICS.md).
+
 ### Platform-Specific Setup
 
 **Vercel**: Use the Environment Variables section in project settings
@@ -373,7 +386,7 @@ NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 - [ ] Check SSL certificate
 - [ ] Verify custom domain configuration
 - [ ] Test PWA installation
-- [ ] Check analytics integration
+- [ ] Check analytics integration (with `NEXT_PUBLIC_POSTHOG_KEY` set: a request to `/ingest/` a few seconds after load, none with Global Privacy Control)
 - [ ] Verify sitemap accessibility (`/sitemap.xml`)
 - [ ] Test robots.txt (`/robots.txt`)
 - [ ] Check Open Graph meta tags

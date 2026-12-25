@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { submitContactForm } from "@/app/actions/contact";
+import { track } from "@/lib/analytics/client";
 import { ContactForm } from "./ContactForm";
 
 interface ContactFormWrapperProps {
@@ -14,6 +15,10 @@ export function ContactFormWrapper({
   includeSubject = true,
 }: ContactFormWrapperProps) {
   const [state, formAction] = useActionState(submitContactForm, null);
+
+  useEffect(() => {
+    if (state?.success) track("contact_form_submitted", { form: variant });
+  }, [state, variant]);
 
   return (
     <form action={formAction} className="space-y-4">

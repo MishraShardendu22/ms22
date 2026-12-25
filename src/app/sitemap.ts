@@ -95,6 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   addRoute("/gym", "daily", 0.6);
   addRoute("/claude", "daily", 0.6);
   addRoute("/contact", "yearly", 0.6);
+  addRoute("/privacy", "yearly", 0.3);
 
   try {
     const [projectsRes, experiencesRes, certificatesRes, volunteersRes] =

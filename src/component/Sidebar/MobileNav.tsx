@@ -86,7 +86,7 @@ export function MobileNav() {
           <nav
             id={sheetId}
             aria-label="All pages"
-            className="absolute inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] rounded-2xl border border-[#2f2923] bg-[#120f0d]/97 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.9)]"
+            className="absolute inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] max-h-[calc(100dvh-5.5rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-2xl border border-[#2f2923] bg-[#120f0d]/97 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.9)]"
           >
             <ul className="grid grid-cols-2 gap-2">
               {NAV_ITEMS.map((item, index) => {

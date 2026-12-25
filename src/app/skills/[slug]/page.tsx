@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { TrackDetailView } from "@/component/Analytics/TrackDetailView";
 import { SkillDetailView } from "@/component/Skills";
 import {
   FALLBACK_SKILLS,
@@ -121,10 +122,13 @@ export default async function SkillDetailPage({ params }: PageProps) {
     .slice(0, 3);
 
   return (
-    <SkillDetailView
-      skill={skill}
-      markdown={markdown}
-      relatedSkills={relatedSkills}
-    />
+    <>
+      <SkillDetailView
+        skill={skill}
+        markdown={markdown}
+        relatedSkills={relatedSkills}
+      />
+      <TrackDetailView kind="skill" id={skill.name} title={skill.name} />
+    </>
   );
 }
