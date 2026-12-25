@@ -46,7 +46,8 @@ export default async function ClaudeUsagePage() {
               Claude Code Usage
             </h1>
             <p className="mt-1 text-sm text-[#8e8374]">
-              Exported every night from Claude Code on my machine.
+              All-time total, updated every night from Claude Code on my
+              machine.
               {data?.stats.updatedAt &&
                 ` Last updated ${formatShortDate(data.stats.updatedAt.slice(0, 10))}.`}
             </p>
