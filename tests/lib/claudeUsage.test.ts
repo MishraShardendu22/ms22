@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { tokenThresholds } from "@/component/ClaudeUsage/UsageHeatmap";
 import {
   formatCount,
+  getUsageSummary,
   modelName,
   summarizeUsage,
   type UsageStats,
@@ -17,8 +18,7 @@ const tokens = (n: number) => ({
 const STATS: UsageStats = {
   updatedAt: "2026-12-09T18:00:00+00:00",
   firstSessionDate: "2026-08-27T07:07:15.827Z",
-  totals: { sessions: 3, messages: 30 },
-  longestSession: { startedAt: "", durationMs: 0, messages: 0 },
+  totals: { tokens: 44, sessions: 3, messages: 30 },
   models: {
     "claude-haiku-4-5-20251001": tokens(1),
     "claude-opus-5-5": tokens(10),
@@ -61,6 +61,31 @@ describe("summarizeUsage", () => {
     expect(s.totalTokens).toBe(44);
     expect(s.outputTokens).toBe(11);
     expect(s.days.map((d) => d.tokens)).toEqual([0, 44]);
+  });
+});
+
+describe("getUsageSummary", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("reads the stored total from the backend", async () => {
+    const fetchMock = vi.fn(async (_url: string) =>
+      Response.json({ status: 200, data: STATS }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    expect((await getUsageSummary())?.totalTokens).toBe(44);
+    expect(fetchMock.mock.calls[0][0]).toMatch(/\/api\/claude\/usage$/);
+  });
+
+  it("throws on the live site so the last good page stays", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status: 503 })),
+    );
+    await expect(getUsageSummary()).rejects.toThrow("503");
   });
 });
 

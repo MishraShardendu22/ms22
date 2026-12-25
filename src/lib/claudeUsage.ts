@@ -1,12 +1,14 @@
 /**
- * Claude Code usage, read from the private claude-code-usage-stats repository.
- * A nightly job on my machine exports Claude Code's local stats there.
+ * Claude Code usage: one running total in the portfolio database, read through
+ * the backend. A nightly job on my machine adds the new usage to it.
  */
 
 import { keepLastGoodPage } from "@/lib/keepLastGoodPage";
+import { BackendURL } from "@/static/domains";
 
-const USAGE_REPO = "MishraShardendu22/claude-code-usage-stats";
 const REVALIDATE_SECONDS = 3600;
+/** The free server may need most of a minute to wake; Next.js gives a page 60 seconds. */
+const TIMEOUT_MS = 50_000;
 
 export interface ModelTokens {
   inputTokens: number;
@@ -26,8 +28,7 @@ export interface UsageDay {
 export interface UsageStats {
   updatedAt: string;
   firstSessionDate: string;
-  totals: { sessions: number; messages: number };
-  longestSession: { startedAt: string; durationMs: number; messages: number };
+  totals: { tokens: number; sessions: number; messages: number };
   models: Record<string, ModelTokens>;
   daily: UsageDay[];
 }
@@ -90,7 +91,7 @@ export function summarizeUsage(stats: UsageStats): UsageSummary {
     stats,
     models,
     days,
-    totalTokens: models.reduce((s, m) => s + m.total, 0),
+    totalTokens: stats.totals.tokens,
     outputTokens: models.reduce((s, m) => s + m.outputTokens, 0),
   };
 }
@@ -111,19 +112,13 @@ export function formatCount(n: number): string {
 
 export async function getUsageSummary(): Promise<UsageSummary | null> {
   try {
-    const headers: Record<string, string> = {
-      Accept: "application/vnd.github.raw+json",
-      "User-Agent": "MishraShardendu22-Portfolio",
-      "X-GitHub-Api-Version": "2022-11-28",
-    };
-    const token = process.env.GITHUB_TOKEN;
-    if (token) headers.Authorization = `Bearer ${token}`;
-    const res = await fetch(
-      `https://api.github.com/repos/${USAGE_REPO}/contents/stats.json?ref=main`,
-      { headers, next: { revalidate: REVALIDATE_SECONDS } },
-    );
-    if (!res.ok) throw new Error(`GitHub returned ${res.status}`);
-    return summarizeUsage((await res.json()) as UsageStats);
+    const res = await fetch(`${BackendURL}/api/claude/usage`, {
+      next: { revalidate: REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) throw new Error(`The backend returned ${res.status}`);
+    const { data } = (await res.json()) as { data: UsageStats };
+    return summarizeUsage(data);
   } catch (error) {
     console.error("Error fetching Claude usage stats:", error);
     keepLastGoodPage(error);
