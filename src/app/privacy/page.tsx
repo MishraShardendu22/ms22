@@ -137,6 +137,24 @@ export default function PrivacyPage() {
             <AnalyticsSettings defaultOpen />
           </Section>
 
+          <Section id="instagram" title="My Instagram posting tool">
+            <p>
+              I publish to my own Instagram account with a small program that I
+              wrote. It uses Meta&apos;s official Instagram API. Nobody else can
+              connect an account to it.
+            </p>
+            <p>
+              The program uses my access token, my posts, their statistics and
+              the comments under them, which carry the username of the person
+              who wrote them. It does not store comments or usernames, does not
+              share them and does not use them for advertising.
+            </p>
+            <p>
+              You can delete your comment on Instagram at any time. To ask what
+              I hold about you, or to have it deleted, use the contact page.
+            </p>
+          </Section>
+
           <Section title="Questions">
             <p>
               Use the{" "}
