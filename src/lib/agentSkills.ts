@@ -1,6 +1,7 @@
 /**
  * Agent Skills fetching, parsing, and caching utilities.
- * Connects directly to https://github.com/MishraShardendu22/agent-skills
+ * The skills repository is private: nothing from it may reach a page except the
+ * catalog and the runbooks bundled in src/data.
  */
 
 import { MASTER_SKILLS_CATALOG } from "@/data/skillsCatalog";
@@ -12,8 +13,6 @@ export interface AgentSkill {
   scope?: string;
   description: string;
   link: string;
-  rawUrl: string;
-  githubUrl: string;
 }
 
 export interface AgentSkillsCategory {
@@ -21,31 +20,16 @@ export interface AgentSkillsCategory {
   skills: AgentSkill[];
 }
 
-export interface AgentRepoCommit {
-  sha: string;
-  shortSha: string;
-  message: string;
-  author: string;
-  date: string;
-  relativeTime: string;
-  verified: boolean;
-  htmlUrl: string;
-}
-
 export interface AgentSkillsData {
   skills: AgentSkill[];
   categories: AgentSkillsCategory[];
   totalSkills: number;
-  commit: AgentRepoCommit | null;
   lastSyncedAt: string;
   isLive: boolean;
 }
 
-export const AGENT_SKILLS_REPO = "MishraShardendu22/agent-skills";
 const AGENT_SKILLS_RAW_BASE =
   "https://raw.githubusercontent.com/MishraShardendu22/agent-skills/main";
-const AGENT_SKILLS_GITHUB_BASE =
-  "https://github.com/MishraShardendu22/agent-skills/tree/main";
 
 // Complete 30-skill catalog ensures 100% uptime and instantaneous pre-rendering
 export const FALLBACK_SKILLS: AgentSkill[] = MASTER_SKILLS_CATALOG;
@@ -64,26 +48,6 @@ export function groupSkillsByCategory(
     name,
     skills: categorySkills,
   }));
-}
-
-function getRelativeTime(dateString: string): string {
-  try {
-    const then = new Date(dateString).getTime();
-    const now = Date.now();
-    const diffSeconds = Math.max(0, Math.floor((now - then) / 1000));
-
-    if (diffSeconds < 60) return "just now";
-    const diffMinutes = Math.floor(diffSeconds / 60);
-    if (diffMinutes < 60) return `${diffMinutes}m ago`;
-    const diffHours = Math.floor(diffMinutes / 60);
-    if (diffHours < 24) return `${diffHours}h ago`;
-    const diffDays = Math.floor(diffHours / 24);
-    if (diffDays < 30) return `${diffDays}d ago`;
-    const diffMonths = Math.floor(diffDays / 30);
-    return `${diffMonths}mo ago`;
-  } catch {
-    return "recently";
-  }
 }
 
 /**
@@ -155,8 +119,6 @@ export function parseSkillsFromReadme(markdown: string): AgentSkill[] {
             category: currentCategory,
             description,
             link: linkPath,
-            rawUrl: `${AGENT_SKILLS_RAW_BASE}/${linkPath.replace(/^\.?\//, "")}`,
-            githubUrl: `${AGENT_SKILLS_GITHUB_BASE}/.agents/skills/${cleanName}`,
           });
         }
       }
@@ -164,68 +126,6 @@ export function parseSkillsFromReadme(markdown: string): AgentSkill[] {
   }
 
   return skills.length > 0 ? skills : FALLBACK_SKILLS;
-}
-
-/**
- * Fetches the latest commit on the main branch of MishraShardendu22/agent-skills
- */
-async function fetchLatestCommit(): Promise<AgentRepoCommit | null> {
-  try {
-    const headers: Record<string, string> = {
-      Accept: "application/vnd.github.v3+json",
-      "User-Agent": "MishraShardendu22-Portfolio-Agent",
-    };
-
-    const token =
-      process.env.SKILLS_SYNC_TOKEN ||
-      process.env.GITHUB_TOKEN ||
-      process.env.NEXT_PUBLIC_GITHUB_TOKEN;
-
-    if (token) {
-      headers.Authorization = `Bearer ${token}`;
-    }
-
-    const res = await fetch(
-      "https://api.github.com/repos/MishraShardendu22/agent-skills/commits/main",
-      {
-        next: { revalidate: 300, tags: ["agent-skills-commit"] },
-        headers,
-      },
-    );
-
-    if (!res.ok) {
-      return null;
-    }
-
-    const data = await res.json();
-    const sha = data.sha || "";
-    const shortSha = sha.slice(0, 7);
-    const message =
-      data.commit?.message?.split("\n")[0] || "Update agent skills";
-    const author =
-      data.commit?.author?.name ||
-      data.author?.login ||
-      "Shardendu Sankritya Mishra";
-    const date = data.commit?.author?.date || new Date().toISOString();
-    const verified = Boolean(data.commit?.verification?.verified);
-    const htmlUrl =
-      data.html_url ||
-      `https://github.com/MishraShardendu22/agent-skills/commit/${sha}`;
-
-    return {
-      sha,
-      shortSha,
-      message,
-      author,
-      date,
-      relativeTime: getRelativeTime(date),
-      verified,
-      htmlUrl,
-    };
-  } catch (err) {
-    console.warn("Failed to fetch latest agent skills commit:", err);
-    return null;
-  }
 }
 
 /**
@@ -264,14 +164,12 @@ export async function getAgentSkillsData(): Promise<AgentSkillsData> {
     console.warn("Failed to fetch raw README.md, using fallback dataset:", err);
   }
 
-  const commit = await fetchLatestCommit();
   const categories = groupSkillsByCategory(skills);
 
   return {
     skills,
     categories,
     totalSkills: skills.length,
-    commit,
     lastSyncedAt: new Date().toISOString(),
     isLive,
   };
@@ -283,7 +181,6 @@ export async function getAgentSkillsData(): Promise<AgentSkillsData> {
 export async function fetchSkillRunbook(slug: string): Promise<{
   name: string;
   markdown: string;
-  githubUrl: string;
 } | null> {
   const cleanSlug = slug.trim().toLowerCase();
 
@@ -293,7 +190,6 @@ export async function fetchSkillRunbook(slug: string): Promise<{
     return {
       name: cleanSlug,
       markdown: bundled,
-      githubUrl: `${AGENT_SKILLS_GITHUB_BASE}/.agents/skills/${cleanSlug}`,
     };
   }
 
@@ -310,7 +206,6 @@ export async function fetchSkillRunbook(slug: string): Promise<{
       return {
         name: cleanSlug,
         markdown,
-        githubUrl: `${AGENT_SKILLS_GITHUB_BASE}/.agents/skills/${cleanSlug}`,
       };
     }
   } catch (err) {

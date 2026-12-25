@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowUpRight,
   Code2,
   Cpu,
   GitBranch,
@@ -13,9 +12,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { GitHubIcon } from "@/component/Icons";
 import { AgentSkillCard } from "@/component/Skills/AgentSkillCard";
 import type { AgentSkill, AgentSkillsData } from "@/lib/agentSkills";
 
@@ -113,26 +110,6 @@ export function SkillsPageClient({ initialData }: SkillsPageClientProps) {
             synchronization workflows for Antigravity, Claude Code, and Cursor.
           </p>
         </div>
-
-        <div className="flex items-center gap-2.5 flex-wrap shrink-0">
-          <Link
-            href="/skills/cli"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#161311] hover:bg-[#1e1a16] border border-[#2f2923] text-[#b9ae9d] hover:text-[#f3ebdd] hover:border-[#413930] transition-all text-xs font-medium shadow-sm"
-          >
-            <Terminal className="w-3.5 h-3.5 text-[#d9a55b]" />
-            <span>skills-sync CLI</span>
-          </Link>
-          <a
-            href="https://github.com/MishraShardendu22/agent-skills"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#d9a55b]/10 hover:bg-[#d9a55b]/20 border border-[#d9a55b]/30 text-[#d9a55b] hover:text-[#f3ebdd] transition-all text-xs font-medium shadow-sm"
-          >
-            <GitHubIcon className="w-3.5 h-3.5" />
-            <span>GitHub Hub</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#d9a55b]" />
-          </a>
-        </div>
       </div>
 
       {/* Filter Tabs & Search Controls */}
@@ -141,7 +118,7 @@ export function SkillsPageClient({ initialData }: SkillsPageClientProps) {
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-all cursor-pointer ${
               selectedCategory === "all"
                 ? "bg-[#d9a55b] text-[#0e0c0a] font-semibold shadow-[0_2px_12px_rgba(217,165,91,0.25)]"
                 : "bg-[#161311] text-[#b9ae9d] hover:text-[#f3ebdd] border border-[#2f2923] hover:bg-[#1e1a16]"
@@ -158,7 +135,7 @@ export function SkillsPageClient({ initialData }: SkillsPageClientProps) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                   isSelected
                     ? "bg-[#d9a55b] text-[#0e0c0a] font-semibold shadow-[0_2px_12px_rgba(217,165,91,0.25)]"
                     : "bg-[#161311] text-[#b9ae9d] hover:text-[#f3ebdd] border border-[#2f2923] hover:bg-[#1e1a16]"

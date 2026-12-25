@@ -22,9 +22,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - The "Source data" link on `/claude`. Its repository is private, so visitors got a 404.
+- The GitHub and "Raw" links and the `skills-sync` commands on `/skills` and the skill
+  pages, and the `/skills/cli` guide, which now redirects to `/skills`. They need the
+  private skills repository. Links between runbook files are now plain text.
+- The private repository's latest commit (message, author, link) from the data that
+  `/skills` sent to every visitor's browser.
 
 ### Changed
 
+- The filter buttons on `/skills` keep their full width on phones instead of being cut off.
+- Skill pages with a wide table no longer show blank areas on phones.
 - Backend data is now fetched once per 5 minutes and shared by every visitor. The
   homepage and the `/projects`, `/experiences`, `/certificates` and `/volunteer`
   lists asked the backend on every visit. `/skills` no longer calls the GitHub API

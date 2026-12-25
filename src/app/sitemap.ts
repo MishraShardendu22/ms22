@@ -86,7 +86,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   addRoute("/certificates", "monthly", 0.7);
   addRoute("/volunteer", "monthly", 0.7);
   addRoute("/skills", "weekly", 0.9);
-  addRoute("/skills/cli", "monthly", 0.8);
   FALLBACK_SKILLS.forEach((skill) => {
     if (skill.name) {
       addRoute(`/skills/${encodeURIComponent(skill.name)}`, "monthly", 0.8);

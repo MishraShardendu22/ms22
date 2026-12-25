@@ -15,7 +15,6 @@
 - [Projects Index](https://mishrashardendu22.dev/projects) — Enterprise automation systems, full-stack Next.js applications, and open-source tooling.
 - [Work Experiences](https://mishrashardendu22.dev/experiences) — Professional software engineering roles, architecture achievements, and engineering impact.
 - [Agent Skills & Runbooks](https://mishrashardendu22.dev/skills) — Standardized agent skill runbooks (`SKILL.md`) for Antigravity, Claude Code, and Cursor.
-- [CLI Quick-Install Hub](https://mishrashardendu22.dev/skills/cli) — One-line shell and PowerShell commands to pull agent skills directly into autonomous workspaces.
 - [Certificates](https://mishrashardendu22.dev/certificates) — Technical certifications and verified cloud/systems credentials.
 - [Community & Volunteering](https://mishrashardendu22.dev/volunteer) — Open-source mentorship, community events, and tech community contributions.
 - [Contact Channels](https://mishrashardendu22.dev/contact) — Direct communication channels, verification proofs, and developer contact form.

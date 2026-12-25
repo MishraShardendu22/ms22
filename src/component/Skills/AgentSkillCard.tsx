@@ -3,9 +3,7 @@
 import {
   ArrowUpRight,
   Bot,
-  Check,
   Code2,
-  Copy,
   Cpu,
   FileCode2,
   GitBranch,
@@ -15,7 +13,6 @@ import {
   Terminal,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 import type { AgentSkill } from "@/lib/agentSkills";
 
 interface AgentSkillCardProps {
@@ -63,20 +60,8 @@ function getScopeBadge(scope?: string) {
 }
 
 export function AgentSkillCard({ skill }: AgentSkillCardProps) {
-  const [copied, setCopied] = useState(false);
   const CategoryIcon = getCategoryIcon(skill.category);
   const scopeBadge = getScopeBadge(skill.scope);
-  const cliPullCommand = `skills-sync pull ${skill.name}`;
-
-  const handleCopyCli = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(cliPullCommand);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   return (
     <div className="group relative block w-full p-4 sm:p-5 hover:bg-[#1e1a16]/70 transition-all duration-200">
@@ -125,30 +110,8 @@ export function AgentSkillCard({ skill }: AgentSkillCardProps) {
           </div>
         </div>
 
-        {/* Right Stack: 1-Click CLI Pull & Runbook Inspect Action */}
+        {/* Right Stack: Runbook link */}
         <div className="flex items-center gap-3 shrink-0 pt-2 lg:pt-0 self-end lg:self-center">
-          {/* CLI Pull Command Pill */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1e1a16] border border-[#2f2923] group-hover:border-[#413930] transition-colors">
-            <span className="text-xs font-mono text-[#d9a55b] select-all truncate max-w-[200px] sm:max-w-none">
-              {cliPullCommand}
-            </span>
-            <button
-              type="button"
-              onClick={handleCopyCli}
-              className="text-[#8e8374] hover:text-[#f3ebdd] p-0.5 cursor-pointer shrink-0 transition-colors"
-              title="Copy CLI command"
-            >
-              {copied ? (
-                <div className="flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
-                  <Check className="w-3 h-3" />
-                  <span>Copied</span>
-                </div>
-              ) : (
-                <Copy className="w-3 h-3" />
-              )}
-            </button>
-          </div>
-
           <Link
             href={`/skills/${skill.name}`}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1e1a16] hover:bg-[#d9a55b] text-[#d9a55b] hover:text-[#0e0c0a] border border-[#2f2923] hover:border-[#d9a55b] text-xs font-semibold transition-all duration-200 cursor-pointer shadow-sm"

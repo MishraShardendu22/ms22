@@ -1,17 +1,8 @@
 "use client";
 
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Bot,
-  Check,
-  Copy,
-  ExternalLink,
-  Terminal,
-} from "lucide-react";
+import { ArrowLeft, Bot, Check, Copy } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
-import { GitHubIcon } from "@/component/Icons";
+import { Fragment, useState } from "react";
 import { AgentSkillCard } from "@/component/Skills/AgentSkillCard";
 import type { AgentSkill } from "@/lib/agentSkills";
 
@@ -21,10 +12,7 @@ interface SkillDetailViewProps {
   relatedSkills?: AgentSkill[];
 }
 
-function parseInlineMarkdown(
-  text: string,
-  currentSkillName?: string,
-): React.ReactNode[] {
+function parseInlineMarkdown(text: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
   const regex = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
   let lastIndex = 0;
@@ -56,14 +44,17 @@ function parseInlineMarkdown(
     } else if (token.startsWith("[") && token.includes("](")) {
       const linkMatch = token.match(/\[([^\]]+)\]\(([^)]+)\)/);
       if (linkMatch) {
-        let href = linkMatch[2];
-        if (
-          href.endsWith(".md") &&
-          !href.startsWith("http") &&
-          !href.startsWith("/")
-        ) {
-          const cleanName = currentSkillName ? `${currentSkillName}/` : "";
-          href = `https://github.com/MishraShardendu22/agent-skills-hub-sync-engine/blob/main/.agents/skills/${cleanName}${href}`;
+        const href = linkMatch[2];
+        // Runbooks also point to files next to them, which the site does not serve.
+        if (!/^(https?:\/\/|\/)/.test(href)) {
+          parts.push(
+            <Fragment key={`f-${match.index}`}>
+              {parseInlineMarkdown(linkMatch[1])}
+            </Fragment>,
+          );
+          lastIndex = regex.lastIndex;
+          match = regex.exec(text);
+          continue;
         }
         parts.push(
           <a
@@ -104,14 +95,11 @@ export function SkillDetailView({
     }
   };
 
-  const cliPullCommand = `skills-sync pull ${skill.name}`;
-
   // Advanced runbook markdown parser
   const renderMarkdown = (rawMd: string) => {
     // Strip YAML frontmatter
     const cleanMd = rawMd.replace(/^---[\s\S]*?---\n*/, "");
     const lines = cleanMd.split("\n");
-    const parseInline = (t: string) => parseInlineMarkdown(t, skill.name);
 
     const elements: React.ReactNode[] = [];
     let inCodeBlock = false;
@@ -206,9 +194,11 @@ export function SkillDetailView({
           const bodyRows = tableLines.slice(2).map(splitRow);
 
           elements.push(
+            // No background here: with one, Chromium leaves holes in the page above
+            // a table that scrolls sideways. The panel already has this colour.
             <div
               key={`table-${keyIndex++}`}
-              className="my-6 overflow-x-auto rounded-xl border border-[#2f2923] bg-[#161311] shadow-lg"
+              className="my-6 overflow-x-auto rounded-xl border border-[#2f2923] shadow-lg"
             >
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -218,7 +208,7 @@ export function SkillDetailView({
                         key={`th-${col}`}
                         className="px-4 py-2.5 text-xs font-mono font-semibold text-[#d9a55b] uppercase tracking-wider"
                       >
-                        {parseInline(col)}
+                        {parseInlineMarkdown(col)}
                       </th>
                     ))}
                   </tr>
@@ -236,7 +226,7 @@ export function SkillDetailView({
                             key={`${rowKey}-td-${cell}`}
                             className="px-4 py-2 text-xs text-[#b9ae9d] leading-relaxed"
                           >
-                            {parseInline(cell)}
+                            {parseInlineMarkdown(cell)}
                           </td>
                         ))}
                       </tr>
@@ -278,7 +268,7 @@ export function SkillDetailView({
               {alertType}
             </span>
             <div className="text-xs sm:text-sm text-[#f3ebdd] leading-relaxed">
-              {parseInline(alertContent.join(" "))}
+              {parseInlineMarkdown(alertContent.join(" "))}
             </div>
           </div>,
         );
@@ -292,7 +282,7 @@ export function SkillDetailView({
             key={`h1-${keyIndex++}`}
             className="text-2xl sm:text-3xl font-normal font-heading text-[#f3ebdd] mt-8 mb-4 tracking-tight"
           >
-            {parseInline(line.replace("# ", ""))}
+            {parseInlineMarkdown(line.replace("# ", ""))}
           </h2>,
         );
         continue;
@@ -305,7 +295,7 @@ export function SkillDetailView({
             className="text-xl sm:text-2xl font-normal font-heading text-[#f3ebdd] mt-9 mb-3.5 border-b border-[#2f2923] pb-2.5 flex items-center gap-2"
           >
             <span className="w-1.5 h-5 rounded-full bg-[#d9a55b] inline-block shrink-0" />
-            <span>{parseInline(line.replace("## ", ""))}</span>
+            <span>{parseInlineMarkdown(line.replace("## ", ""))}</span>
           </h2>,
         );
         continue;
@@ -317,7 +307,7 @@ export function SkillDetailView({
             key={`h3-${keyIndex++}`}
             className="text-base sm:text-lg font-bold text-[#d9a55b] mt-7 mb-2 tracking-tight"
           >
-            {parseInline(line.replace("### ", ""))}
+            {parseInlineMarkdown(line.replace("### ", ""))}
           </h3>,
         );
         continue;
@@ -329,7 +319,7 @@ export function SkillDetailView({
             key={`h4-${keyIndex++}`}
             className="text-sm sm:text-base font-bold text-[#f3ebdd] mt-5 mb-1.5"
           >
-            {parseInline(line.replace("#### ", ""))}
+            {parseInlineMarkdown(line.replace("#### ", ""))}
           </h4>,
         );
         continue;
@@ -350,7 +340,7 @@ export function SkillDetailView({
             key={`li-${keyIndex++}`}
             className="ml-5 list-disc text-xs sm:text-sm text-[#b9ae9d] my-1.5 leading-relaxed"
           >
-            {parseInline(line.replace(/^[-*]\s+/, ""))}
+            {parseInlineMarkdown(line.replace(/^[-*]\s+/, ""))}
           </li>,
         );
         continue;
@@ -363,7 +353,7 @@ export function SkillDetailView({
             key={`oli-${keyIndex++}`}
             className="ml-5 list-decimal text-xs sm:text-sm text-[#b9ae9d] my-1.5 leading-relaxed"
           >
-            {parseInline(line.replace(/^\d+\.\s+/, ""))}
+            {parseInlineMarkdown(line.replace(/^\d+\.\s+/, ""))}
           </li>,
         );
         continue;
@@ -376,7 +366,7 @@ export function SkillDetailView({
             key={`p-${keyIndex++}`}
             className="text-xs sm:text-sm text-[#b9ae9d] my-3.5 leading-relaxed"
           >
-            {parseInline(line)}
+            {parseInlineMarkdown(line)}
           </p>,
         );
       }
@@ -431,65 +421,6 @@ export function SkillDetailView({
               {skill.description}
             </p>
           </div>
-
-          {/* Action Links */}
-          <div className="flex items-center gap-2.5 flex-wrap shrink-0">
-            <Link
-              href="/skills/cli"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1e1a16] hover:bg-[#27221c] border border-[#2f2923] text-[#b9ae9d] hover:text-[#f3ebdd] transition-all text-xs font-medium shadow-sm"
-            >
-              <Terminal className="w-3.5 h-3.5 text-[#d9a55b]" />
-              <span>CLI Guide</span>
-            </Link>
-            <a
-              href={skill.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1e1a16] hover:bg-[#27221c] border border-[#2f2923] text-[#b9ae9d] hover:text-[#f3ebdd] transition-all text-xs font-medium shadow-sm"
-            >
-              <GitHubIcon className="w-3.5 h-3.5" />
-              <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#8e8374]" />
-            </a>
-            <a
-              href={skill.rawUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#d9a55b]/10 hover:bg-[#d9a55b]/20 border border-[#d9a55b]/30 text-[#d9a55b] hover:text-[#f3ebdd] transition-all text-xs font-semibold shadow-sm"
-            >
-              <span>Raw</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        {/* CLI Quick Action Bar */}
-        <div className="mt-6 pt-5 border-t border-[#2f2923] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-[#8e8374] shrink-0 font-medium">
-              Pull into workspace:
-            </span>
-            <code className="font-mono bg-[#0e0c0a] px-3 py-1.5 rounded-lg text-[#d9a55b] border border-[#2f2923] text-xs truncate select-all">
-              {cliPullCommand}
-            </code>
-          </div>
-          <button
-            type="button"
-            onClick={() => handleCopy(cliPullCommand, "cli-command")}
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#d9a55b] hover:bg-[#e6b56c] text-[#0e0c0a] font-bold text-xs transition-colors cursor-pointer shrink-0 shadow-sm"
-          >
-            {copiedKey === "cli-command" ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-[#0e0c0a]" />
-                <span>Command Copied!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3.5 h-3.5 text-[#0e0c0a]" />
-                <span>Copy Command</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
 

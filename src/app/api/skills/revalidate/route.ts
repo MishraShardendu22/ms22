@@ -25,7 +25,6 @@ export async function POST(req: NextRequest) {
     // Revalidate paths and tags
     revalidatePath("/skills");
     revalidateTag("agent-skills", "max");
-    revalidateTag("agent-skills-commit", "max");
 
     return NextResponse.json({
       revalidated: true,
@@ -63,7 +62,6 @@ export async function GET(req: NextRequest) {
 
   revalidatePath("/skills");
   revalidateTag("agent-skills", "max");
-  revalidateTag("agent-skills-commit", "max");
 
   return NextResponse.json({
     revalidated: true,
