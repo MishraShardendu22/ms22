@@ -2,6 +2,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { VideoNote } from "@/component/Review/PostParts";
 import PostPreview from "@/component/Review/PostPreview";
 import type { ReviewMedia, ReviewPost } from "@/types/review";
 
@@ -58,7 +59,7 @@ describe("YouTube preview", () => {
     expect(root.textContent).not.toContain("Card title");
   });
 
-  it("says that a long video comes in parts", () => {
+  it("still shows an old copy that is cut in clips", () => {
     show(video({}));
     expect(root.querySelectorAll("video")).toHaveLength(2);
     expect(root.textContent).toContain("cut into 2 parts");
@@ -70,6 +71,39 @@ describe("YouTube preview", () => {
       "9 / 16",
     );
     expect(root.textContent).not.toContain("parts");
+  });
+});
+
+describe("video note", () => {
+  const note = (media: ReviewMedia[]) => {
+    root = document.createElement("div");
+    document.body.append(root);
+    view = createRoot(root);
+    act(() => view.render(<VideoNote post={video({ media })} />));
+    return root.textContent;
+  };
+
+  it("gives the full length and says that the copy is smaller", () => {
+    expect(
+      note([
+        {
+          ...clip("a", 1920, 1080),
+          seconds: 291.8,
+          original: "3840 × 2160, 60 pictures per second, 1.5 GB",
+        },
+      ]),
+    ).toBe(
+      "Length 4:52. This is a smaller copy to look at, 1920 × 1080. The real file is 3840 × 2160, 60 pictures per second, 1.5 GB. Use full screen to read small text.",
+    );
+  });
+
+  it("says nothing about an old copy or a picture", () => {
+    expect(
+      note([
+        clip("a", 480, 270),
+        { ...clip("b", 1, 1), kind: "image", seconds: 5 },
+      ]),
+    ).toBe("");
   });
 });
 

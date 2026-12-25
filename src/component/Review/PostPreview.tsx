@@ -62,7 +62,7 @@ function InstagramPreview({ post, expanded }: PreviewProps) {
   );
 }
 
-/** The first line of a YouTube post is the title, the rest is the description. A long video comes in short pieces. */
+/** The first line of a YouTube post is the title, the rest is the description. */
 function YouTubePreview({ post, expanded }: PreviewProps) {
   const [open, setOpen] = useState(!!expanded);
   const [title, ...rest] = post.parts.join("\n\n").split("\n");
@@ -72,6 +72,7 @@ function YouTubePreview({ post, expanded }: PreviewProps) {
     <article className="overflow-hidden rounded-lg border border-neutral-800 bg-[#0f0f0f] text-sm text-[#f1f1f1]">
       <Carousel post={post} />
       <div className="px-4 pb-4 pt-3">
+        {/* Copies made before 25 Dec 2026 are cut in clips. */}
         {post.format !== "Short" && post.media.length > 1 && (
           <p className="pb-2 text-xs text-neutral-400">
             The video is cut into {post.media.length} parts here. On YouTube it

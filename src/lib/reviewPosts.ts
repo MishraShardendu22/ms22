@@ -90,6 +90,19 @@ export const isNewVersion = (post: ReviewPost) =>
 export const hasQuestion = (post: ReviewPost) =>
   !!post.needs || post.questions.length > 0;
 
+/** A length as players write it: 4:52, or 1:02:05. */
+export function clock(seconds: number): string {
+  const all = Math.round(seconds);
+  const parts = [Math.floor(all / 3600), Math.floor(all / 60) % 60, all % 60];
+  if (!parts[0]) parts.shift();
+  return parts
+    .map((part, index) => (index ? `${part}`.padStart(2, "0") : part))
+    .join(":");
+}
+
+export const isWideVideo = ({ media: [first] }: ReviewPost) =>
+  first?.kind === "video" && first.width > first.height;
+
 export interface TextPiece {
   text: string;
   link: boolean;

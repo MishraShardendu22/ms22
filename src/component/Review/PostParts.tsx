@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { mediaURL } from "@/lib/reviewClient";
-import { splitLinks } from "@/lib/reviewPosts";
+import { clock, splitLinks } from "@/lib/reviewPosts";
 import type { ReviewMedia, ReviewPost } from "@/types/review";
 
 export const OWNER = {
@@ -73,9 +73,12 @@ export function MediaItem({
       <video
         src={mediaURL(media.hash)}
         poster={media.poster ? mediaURL(media.poster) : undefined}
+        width={media.width}
+        height={media.height}
         controls
         playsInline
-        preload="none"
+        // A long video shows its length on the player before it is started.
+        preload={(media.seconds ?? 0) > 60 ? "metadata" : "none"}
         aria-label={media.alt}
         className={className}
       />
@@ -92,6 +95,22 @@ export function MediaItem({
       decoding="async"
       className={className}
     />
+  );
+}
+
+/** Says how long a video is, and that the page has a smaller copy of it. */
+export function VideoNote({ post }: { post: ReviewPost }) {
+  return post.media.map(
+    (media) =>
+      media.kind === "video" &&
+      !!media.seconds && (
+        <p key={media.hash} className="text-xs text-ink-muted">
+          <strong className="text-ink">Length {clock(media.seconds)}.</strong>{" "}
+          This is a smaller copy to look at, {media.width} × {media.height}.
+          {media.original && ` The real file is ${media.original}.`} Use full
+          screen to read small text.
+        </p>
+      ),
   );
 }
 

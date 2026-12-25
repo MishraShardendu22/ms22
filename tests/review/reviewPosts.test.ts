@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  clock,
   firstOpenWeek,
   groupWeeks,
   isNewVersion,
@@ -140,5 +141,16 @@ describe("parseArticle", () => {
       body: "Hello\n\n## Next",
     });
     expect(parseArticle("Just text").body).toBe("Just text");
+  });
+});
+
+describe("clock", () => {
+  it("writes a length like a player does", () => {
+    expect([5, 59.6, 291.8, 3725].map(clock)).toEqual([
+      "0:05",
+      "1:00",
+      "4:52",
+      "1:02:05",
+    ]);
   });
 });

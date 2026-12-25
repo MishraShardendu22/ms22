@@ -5,9 +5,10 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { useState } from "react";
-import { isNewVersion, shortDay } from "@/lib/reviewPosts";
+import { isNewVersion, isWideVideo, shortDay } from "@/lib/reviewPosts";
 import type { ReviewPost, ReviewStatus } from "@/types/review";
 import DecisionBar, { type AskFor } from "./DecisionBar";
+import { VideoNote } from "./PostParts";
 import PostPreview from "./PostPreview";
 
 /** What the owner should know before answering. Short, and only when it matters. */
@@ -156,6 +157,7 @@ export function ReviewCard({ post, onDecide }: ReviewCardProps) {
         <div className="mx-auto w-full max-w-[440px] space-y-3">
           <Notes post={post} />
           <PostPreview key={post.revision} post={post} />
+          <VideoNote post={post} />
           <Extras post={post} />
         </div>
       </div>
@@ -181,15 +183,19 @@ interface FocusCardProps extends ReviewCardProps {
 
 /** The same post alone on the screen, with the whole text open. */
 export function FocusCard({ post, onDecide, asking, onAsk }: FocusCardProps) {
+  const width = isWideVideo(post)
+    ? "max-w-5xl"
+    : post.platform === "Blog"
+      ? "max-w-2xl"
+      : "max-w-lg";
   return (
     <>
-      <div className="mx-auto w-full max-w-lg flex-1 px-4 py-6 has-[[data-wide]]:max-w-2xl">
+      <div className={`mx-auto w-full flex-1 px-4 py-6 ${width}`}>
         <div className="space-y-3 rounded-2xl border border-border bg-bg-100 p-4 shadow-2xl">
           <PostHeading post={post} />
           <Notes post={post} />
-          <div data-wide={post.platform === "Blog" ? "" : undefined}>
-            <PostPreview post={post} expanded={post.platform !== "Blog"} />
-          </div>
+          <PostPreview post={post} expanded={post.platform !== "Blog"} />
+          <VideoNote post={post} />
           <Extras post={post} />
         </div>
       </div>

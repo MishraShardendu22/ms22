@@ -110,6 +110,12 @@ export default function FocusReview({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      // In a video that has the focus, the arrows go back and forward in time.
+      if (
+        event.target instanceof HTMLVideoElement &&
+        event.key.startsWith("Arrow")
+      )
+        return;
       const action = keys[event.key.toLowerCase()];
       if (
         !action ||

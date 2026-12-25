@@ -119,6 +119,15 @@ describe("checking posts one by one", () => {
     see("2 checked, 1 skipped");
   });
 
+  it("leaves the arrow keys to a video that has the focus", () => {
+    const player = document.createElement("video");
+    document.querySelector("dialog")?.append(player);
+    press("ArrowRight", player);
+    see("Text of one");
+    press("ArrowRight");
+    see("Text of two");
+  });
+
   it("answers with the keyboard, but not while a note is being typed", async () => {
     press("a");
     expect(saved).toHaveBeenLastCalledWith("one", "approved", "");

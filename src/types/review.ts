@@ -9,6 +9,10 @@ export interface ReviewMedia {
   height: number;
   /** Which post of a thread shows it, counted from 0. */
   part?: number;
+  /** Full length of a video. Copies made before 25 Dec 2026 do not have it. */
+  seconds?: number;
+  /** The real file in words, such as "3840 × 2160, 1.5 GB". The page shows a smaller copy. */
+  original?: string;
 }
 
 export interface ReviewDecision {
