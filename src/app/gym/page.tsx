@@ -182,6 +182,20 @@ export default async function GymPage() {
               </div>
             </section>
 
+            {data.retiredSeries.length > 0 && (
+              <section>
+                <SectionTitle
+                  title="Don't do these any more"
+                  note="Exercises I dropped from my plan. The graphs stay as they were on the last day I did them."
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                  {data.retiredSeries.map((s) => (
+                    <LiftChart key={s.name} series={s} retired />
+                  ))}
+                </div>
+              </section>
+            )}
+
             <section className="bg-[#161311] border border-[#2f2923] rounded-2xl p-4">
               <SectionTitle
                 title="Weekly volume"

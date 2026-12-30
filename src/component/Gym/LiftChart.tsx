@@ -5,8 +5,18 @@ const W = 320;
 const H = 150;
 const PAD = { top: 14, right: 14, bottom: 24, left: 36 };
 
-/** One lift: heaviest working load per session over time (single series, server-rendered SVG). */
-export function LiftChart({ series }: { series: ExerciseSeries }) {
+/**
+ * One lift: heaviest working load per session over time (single series,
+ * server-rendered SVG). A retired lift is drawn in grey with its last day.
+ */
+export function LiftChart({
+  series,
+  retired = false,
+}: {
+  series: ExerciseSeries;
+  retired?: boolean;
+}) {
+  const color = retired ? "#8e8374" : "#d9a55b";
   const pts = series.points;
   const first = pts[0];
   const last = pts[pts.length - 1];
@@ -49,10 +59,11 @@ export function LiftChart({ series }: { series: ExerciseSeries }) {
           {series.name}
         </span>
         <span
-          className={`font-mono text-xs ${change > 0 ? "text-[#d9a55b]" : "text-[#8e8374]"}`}
+          className={`font-mono text-xs ${change > 0 && !retired ? "text-[#d9a55b]" : "text-[#8e8374]"}`}
         >
-          {change > 0 ? "+" : ""}
-          {change.toFixed(0)}%
+          {retired
+            ? `last done ${formatShortDate(last.date)}`
+            : `${change > 0 ? "+" : ""}${change.toFixed(0)}%`}
         </span>
       </figcaption>
       <p className="font-mono text-[11px] text-[#8e8374]">
@@ -107,7 +118,7 @@ export function LiftChart({ series }: { series: ExerciseSeries }) {
         <path
           d={path}
           fill="none"
-          stroke="#d9a55b"
+          stroke={color}
           strokeWidth={2}
           strokeLinejoin="round"
         />
@@ -117,7 +128,7 @@ export function LiftChart({ series }: { series: ExerciseSeries }) {
               cx={x(p.date)}
               cy={y(p.topLoad)}
               r={4}
-              fill="#d9a55b"
+              fill={color}
               stroke="#161311"
               strokeWidth={2}
             />

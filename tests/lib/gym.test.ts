@@ -13,6 +13,7 @@ import {
   parseProgram,
   parseWeights,
   parseWorkoutLog,
+  splitSeries,
   trainingStats,
 } from "@/lib/gym";
 
@@ -163,6 +164,38 @@ describe("parseWorkoutLog", () => {
       "2026-11-29",
     ]);
     expect(weeks[1]).toEqual({ weekStart: "2026-11-08", volume: 0, sets: 0 });
+  });
+});
+
+describe("splitSeries", () => {
+  const program: GymProgram = {
+    days: {
+      monday: {
+        exercises: ["Lat pulldown"],
+        forearm: "Wrist curl",
+        plyometric: "Push-up",
+        isometric: ["Plank"],
+      },
+    },
+  };
+  const make = (name: string) => ({ name, loadBasis: "", points: [] });
+  const all = ["Lat pulldown", "Wrist curl", "Push-up", "Plank", "Triceps"].map(
+    make,
+  );
+
+  it("moves exercises the program dropped to retired", () => {
+    const { current, retired } = splitSeries(all, program);
+    expect(current.map((s) => s.name)).toEqual([
+      "Lat pulldown",
+      "Wrist curl",
+      "Push-up",
+      "Plank",
+    ]);
+    expect(retired.map((s) => s.name)).toEqual(["Triceps"]);
+  });
+
+  it("keeps everything current when the program can't be read", () => {
+    expect(splitSeries(all, {})).toEqual({ current: all, retired: [] });
   });
 });
 
