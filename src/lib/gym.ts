@@ -127,6 +127,8 @@ export interface GymData {
   /** Exercises no longer in the program; their old charts are kept. */
   retiredSeries: ExerciseSeries[];
   records: PersonalRecord[];
+  /** Records of exercises no longer in the program. */
+  retiredRecords: PersonalRecord[];
   weekly: WeeklyVolume[];
   setsPerDay: Record<string, number>;
   site: NonNullable<GymProgram["site"]>;
@@ -163,18 +165,19 @@ export function programExercises(program: GymProgram): string[] {
 }
 
 /**
- * Split the charts into exercises the program still has and ones it dropped.
- * Without a readable program, everything counts as current.
+ * Split named items (charts, records) into exercises the program still has and
+ * ones it dropped. Without a readable program, everything counts as current.
  */
-export function splitSeries(
-  series: ExerciseSeries[],
+export function splitByProgram<T>(
+  items: T[],
   program: GymProgram,
-): { current: ExerciseSeries[]; retired: ExerciseSeries[] } {
+  nameOf: (item: T) => string,
+): { current: T[]; retired: T[] } {
   const names = new Set(programExercises(program));
-  if (names.size === 0) return { current: series, retired: [] };
+  if (names.size === 0) return { current: items, retired: [] };
   return {
-    current: series.filter((s) => names.has(s.name)),
-    retired: series.filter((s) => !names.has(s.name)),
+    current: items.filter((i) => names.has(nameOf(i))),
+    retired: items.filter((i) => !names.has(nameOf(i))),
   };
 }
 
@@ -532,16 +535,26 @@ export function summarize(
   nutrition: Nutrition | null = null,
 ): GymData {
   const sets = fromStart(allSets, program);
-  const { current, retired } = splitSeries(buildSeries(sets, program), program);
+  const charts = splitByProgram(
+    buildSeries(sets, program),
+    program,
+    (s) => s.name,
+  );
+  const records = splitByProgram(
+    buildRecords(sets, program),
+    program,
+    (r) => r.exercise,
+  );
   const dates = [...new Set(sets.map((s) => s.date))].sort();
   const setsPerDay: Record<string, number> = {};
   for (const s of sets) setsPerDay[s.date] = (setsPerDay[s.date] ?? 0) + 1;
 
   return {
     sets,
-    series: current,
-    retiredSeries: retired,
-    records: buildRecords(sets, program),
+    series: charts.current,
+    retiredSeries: charts.retired,
+    records: records.current,
+    retiredRecords: records.retired,
     weekly: buildWeekly(sets),
     setsPerDay,
     site: program.site ?? {},

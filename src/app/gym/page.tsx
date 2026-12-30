@@ -13,6 +13,7 @@ import {
   GYM_REPO_URL,
   type GymData,
   getGymData,
+  type PersonalRecord,
   type SplitDay,
 } from "@/lib/gym";
 
@@ -68,6 +69,32 @@ function StatTile({ label, value }: { label: string; value: string }) {
       </p>
       <p className="mt-1 text-2xl font-semibold text-[#f3ebdd]">{value}</p>
     </div>
+  );
+}
+
+function RecordRow({
+  record: r,
+  retired = false,
+}: {
+  record: PersonalRecord;
+  retired?: boolean;
+}) {
+  return (
+    <tr className="border-t border-[#2f2923]">
+      <td className={`py-1.5 ${retired ? "text-[#8e8374]" : "text-[#f3ebdd]"}`}>
+        {r.exercise}
+      </td>
+      <td
+        className={`py-1.5 text-right font-mono text-xs ${retired ? "text-[#8e8374]" : "text-[#d9a55b]"}`}
+      >
+        {r.unit === "bodyweight"
+          ? `${r.reps} reps`
+          : `${r.load} ${r.unit === "kg" ? "kg" : r.unit} × ${r.reps}`}
+      </td>
+      <td className="py-1.5 text-right font-mono text-xs text-[#8e8374]">
+        {r.date ? formatShortDate(r.date) : "–"}
+      </td>
+    </tr>
   );
 }
 
@@ -248,22 +275,25 @@ export default async function GymPage() {
                   </thead>
                   <tbody>
                     {data.records.map((r) => (
-                      <tr
-                        key={r.exercise}
-                        className="border-t border-[#2f2923]"
-                      >
-                        <td className="py-1.5 text-[#f3ebdd]">{r.exercise}</td>
-                        <td className="py-1.5 text-right font-mono text-xs text-[#d9a55b]">
-                          {r.unit === "bodyweight"
-                            ? `${r.reps} reps`
-                            : `${r.load} ${r.unit === "kg" ? "kg" : r.unit} × ${r.reps}`}
-                        </td>
-                        <td className="py-1.5 text-right font-mono text-xs text-[#8e8374]">
-                          {r.date ? formatShortDate(r.date) : "–"}
-                        </td>
-                      </tr>
+                      <RecordRow key={r.exercise} record={r} />
                     ))}
                   </tbody>
+                  {data.retiredRecords.length > 0 && (
+                    <tbody>
+                      <tr className="border-t border-[#2f2923]">
+                        <th
+                          colSpan={3}
+                          scope="colgroup"
+                          className="pt-5 pb-1.5 font-mono text-[11px] font-normal uppercase text-[#8e8374]"
+                        >
+                          Don&apos;t do these any more
+                        </th>
+                      </tr>
+                      {data.retiredRecords.map((r) => (
+                        <RecordRow key={r.exercise} record={r} retired />
+                      ))}
+                    </tbody>
+                  )}
                 </table>
               </div>
 

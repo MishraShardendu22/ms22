@@ -13,7 +13,7 @@ import {
   parseProgram,
   parseWeights,
   parseWorkoutLog,
-  splitSeries,
+  splitByProgram,
   trainingStats,
 } from "@/lib/gym";
 
@@ -167,7 +167,7 @@ describe("parseWorkoutLog", () => {
   });
 });
 
-describe("splitSeries", () => {
+describe("splitByProgram", () => {
   const program: GymProgram = {
     days: {
       monday: {
@@ -184,7 +184,7 @@ describe("splitSeries", () => {
   );
 
   it("moves exercises the program dropped to retired", () => {
-    const { current, retired } = splitSeries(all, program);
+    const { current, retired } = splitByProgram(all, program, (s) => s.name);
     expect(current.map((s) => s.name)).toEqual([
       "Lat pulldown",
       "Wrist curl",
@@ -195,7 +195,10 @@ describe("splitSeries", () => {
   });
 
   it("keeps everything current when the program can't be read", () => {
-    expect(splitSeries(all, {})).toEqual({ current: all, retired: [] });
+    expect(splitByProgram(all, {}, (s) => s.name)).toEqual({
+      current: all,
+      retired: [],
+    });
   });
 });
 
