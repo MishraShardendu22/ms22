@@ -55,7 +55,7 @@ import {
 const HOME_METADATA = {
   title: "Shardendu Sankritya Mishra | Software Developer and Engineer",
   description:
-    "Software Developer specializing in Go, React, Next.js & TypeScript. Explore projects, experience, certifications, volunteer work, and contact details.",
+    "IIIT 27 CS Engineer, building Holdfast with Go, React, Next.js & TypeScript. Explore projects, experience, certifications, volunteer work, and contact details.",
   path: "/",
   keywords: [
     "Shardendu Sankritya Mishra",

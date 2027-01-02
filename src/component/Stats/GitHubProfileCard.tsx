@@ -62,7 +62,7 @@ export const GitHubProfileCard = ({
   const login = github.login || "MishraShardendu22";
   const bio =
     github.bio ||
-    "Software Engineer and Life Long Science Student - Knowledge is Power but Powerless if got it but do not acknowledge it";
+    "IIIT 27 CS Engineer. Building Holdfast, breaking things in prod, writing down what I learn.";
   const location = github.location || "Bangalore, India";
   const followers = github.followers || 41;
   const following = github.following || 8;

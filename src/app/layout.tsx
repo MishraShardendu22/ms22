@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     default: "Shardendu Sankritya Mishra | Software Developer and Engineer",
   },
   description:
-    "Software Developer specializing in Go, React, Next.js & TypeScript. Building scalable web applications with Docker, Kubernetes & cloud-native tech.",
+    "IIIT 27 CS Engineer, building Holdfast with Go, React, Next.js & TypeScript. Building scalable web applications with Docker, Kubernetes & cloud-native tech.",
   applicationName: "Shardendu Sankritya Mishra Portfolio",
   keywords: SEO_KEYWORDS,
   authors: [{ name: "Shardendu Sankritya Mishra", url: BaseURL }],
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     url: BaseURL,
     title: "Shardendu Sankritya Mishra - Software Developer and Engineer",
     description:
-      "Software Developer specializing in Go, React, Next.js & TypeScript. Building scalable web applications with Docker, Kubernetes & cloud-native tech.",
+      "IIIT 27 CS Engineer, building Holdfast with Go, React, Next.js & TypeScript. Building scalable web applications with Docker, Kubernetes & cloud-native tech.",
     siteName: "Shardendu Sankritya Mishra Portfolio",
     images: [
       {
@@ -120,7 +120,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Shardendu Sankritya Mishra - Software Developer and Engineer",
     description:
-      "Software Developer specializing in Go, React, Next.js & TypeScript. Building scalable web applications with Docker, Kubernetes & cloud-native tech.",
+      "IIIT 27 CS Engineer, building Holdfast with Go, React, Next.js & TypeScript. Building scalable web applications with Docker, Kubernetes & cloud-native tech.",
     site: "@Shardendu_M",
     creator: "@Shardendu_M",
     images: [

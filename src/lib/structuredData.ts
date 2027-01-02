@@ -145,7 +145,7 @@ export function generateProfilePageSchema() {
       alternateName: ["MishraShardendu22", "ShardenduMishra22"],
       identifier: "mishrashardendu22",
       description:
-        "Software Developer and Engineer specializing in Go, React, and cloud-native solutions",
+        "IIIT 27 CS Engineer, building Holdfast. Works in Go, React, and cloud-native tools",
       image: CDN_PROFESSIONAL_AVIF,
       sameAs: IDENTITY_PROFILE_URLS,
       knowsAbout: [

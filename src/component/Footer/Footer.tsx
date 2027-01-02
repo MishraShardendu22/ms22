@@ -154,8 +154,8 @@ export function FooterSectionMobile() {
             </div>
           </div>
           <p className="mt-4 text-base sm:text-lg text-[#b9ae9d] leading-relaxed">
-            Curious engineer. I build things, break them, and write down what I
-            learn.
+            IIIT 27 CS Engineer. Building Holdfast, breaking things in prod,
+            writing down what I learn.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs uppercase tracking-[0.2em]">
             <span className="rounded-md border border-[#2f2923] bg-[#1e1a16] px-3 py-1 text-[#b9ae9d]">
@@ -233,8 +233,8 @@ export function FooterSection() {
                 </span>
               </div>
               <p className="text-[#b9ae9d] text-lg sm:text-xl lg:text-2xl font-sans leading-relaxed max-w-xl">
-                Curious engineer. I build things, break them, and write down
-                what I learn.
+                IIIT 27 CS Engineer. Building Holdfast, breaking things in prod,
+                writing down what I learn.
               </p>
             </div>
 

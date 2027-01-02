@@ -8,7 +8,7 @@ import { BUTTON_LABELS } from "@/static/ui";
 export const TextContent = () => {
   return (
     <div className="lg:col-span-7 text-left space-y-4 md:space-y-5 relative z-10 order-2 lg:order-1">
-      <Kicker>Software Developer &amp; Systems Researcher</Kicker>
+      <Kicker>IIIT 27 CS Engineer, Building Holdfast</Kicker>
 
       <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-[#f3ebdd] font-serif leading-[1.12]">
         Engineering high-reliability systems, CLI engines &amp;{" "}
