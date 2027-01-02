@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { canRetryRequest, getRetryAfterMs } from "@/static/api/api.response";
+import {
+  api,
+  canRetryRequest,
+  getRetryAfterMs,
+  stripCitationMarkers,
+} from "@/static/api/api.response";
 
 describe("API retry policy", () => {
   it("retries idempotent requests within the deadline", () => {
@@ -37,5 +42,29 @@ describe("API retry policy", () => {
 
   it("parses Retry-After seconds", () => {
     expect(getRetryAfterMs("3")).toBe(3_000);
+  });
+});
+
+describe("citation markers in API text", () => {
+  const body =
+    '{"description":"Mentored juniors. :contentReference[oaicite:2]{index=2}"}';
+
+  it("are removed and the JSON still parses", () => {
+    expect(JSON.parse(stripCitationMarkers(body) as string)).toEqual({
+      description: "Mentored juniors.",
+    });
+  });
+
+  it("are removed from what the client returns", async () => {
+    const response = await api.get("/experiences", {
+      adapter: async (config) => ({
+        data: body,
+        status: 200,
+        statusText: "OK",
+        headers: {},
+        config,
+      }),
+    });
+    expect(response.data).toEqual({ description: "Mentored juniors." });
   });
 });

@@ -44,9 +44,20 @@ export function canRetryRequest({
   return status === undefined || status === 429 || status >= 500;
 }
 
+/** Drops citation markers that came along with text pasted from ChatGPT. */
+export function stripCitationMarkers(body: unknown): unknown {
+  return typeof body === "string"
+    ? body.replace(/\s*:contentReference\[oaicite:\d+\]\{index=\d+\}/g, "")
+    : body;
+}
+
 export const api = axios.create({
   baseURL: `${BackendURL}/api`,
   timeout: MAX_ATTEMPT_TIMEOUT_MS,
+  transformResponse: [
+    stripCitationMarkers,
+    ...[axios.defaults.transformResponse ?? []].flat(),
+  ],
   headers: {
     "Content-Type": "application/json",
   },
