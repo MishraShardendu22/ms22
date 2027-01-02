@@ -37,10 +37,10 @@ describe("clickEventFor", () => {
   it("names profile sites by host", () => {
     const cases: Array<[string, string]> = [
       ["https://github.com/MishraShardendu22", "github"],
-      ["https://www.linkedin.com/in/shardendumishra22", "linkedin"],
+      ["https://www.linkedin.com/in/mishrashardendu22", "linkedin"],
       ["https://x.com/Shardendu_M", "x"],
       ["https://www.instagram.com/mishrashardendu22/", "instagram"],
-      ["https://www.youtube.com/@Shardendu_Mishra", "youtube"],
+      ["https://www.youtube.com/@mishrashardendu22", "youtube"],
       ["https://leetcode.com/u/someone", "leetcode"],
       [`https://docs.${HOST}/`, "own_site"],
       ["https://github.mishrashardendu22.dev/", "own_site"],

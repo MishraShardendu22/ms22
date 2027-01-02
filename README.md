@@ -416,7 +416,7 @@ This project is licensed under the MIT License - see the [LICENSE](./LICENSE) fi
 - **LinkedIn**: [linkedin.com/in/mishrashardendu22](https://www.linkedin.com/in/mishrashardendu22/)
 - **YouTube**: [@mishrashardendu22](https://www.youtube.com/@mishrashardendu22)
 - **GitHub**: [@MishraShardendu22](https://github.com/MishraShardendu22)
-- **Twitter**: [@Shardendu_M](https://twitter.com/Shardendu_M)
+- **X**: [@Shardendu_M](https://x.com/Shardendu_M)
 
 ---
 
