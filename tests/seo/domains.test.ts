@@ -11,7 +11,6 @@ const SITE_ENV = [
   "NEXT_PUBLIC_DOCS_URL",
   "NEXT_PUBLIC_DESIGN_URL",
   "NEXT_PUBLIC_OBSERVATORY_CDN_URL",
-  "NEXT_PUBLIC_FROZEN_UI_URL",
 ];
 
 // domains.ts reads process.env at import time, so each case re-imports it.
@@ -50,12 +49,11 @@ describe("domain defaults", () => {
     expect(SUBDOMAINS).toEqual({
       blogs: "https://blog.mishrashardendu22.dev",
       holdfast: "https://holdfast.mishrashardendu22.dev",
-      github: "https://github.mishrashardendu22.is-a.dev",
+      github: "https://github.mishrashardendu22.dev",
       admin: "https://admin.mishrashardendu22.dev",
       docs: "https://holdfast-docs.mishrashardendu22.dev",
       design: "https://holdfast-design.mishrashardendu22.dev",
       observatoryCdn: "https://observatory-cdn.mishrashardendu22.dev",
-      frozenUi: "https://shardendu.is-a.dev",
     });
   });
 
@@ -69,7 +67,6 @@ describe("domain defaults", () => {
       NEXT_PUBLIC_DOCS_URL: "https://docs.example.test",
       NEXT_PUBLIC_DESIGN_URL: "https://design.example.test",
       NEXT_PUBLIC_OBSERVATORY_CDN_URL: "https://cdn.example.test",
-      NEXT_PUBLIC_FROZEN_UI_URL: "https://frozen.example.test",
     });
     expect(BaseURL).toBe("https://example.test");
     expect(SUBDOMAINS).toEqual({
@@ -80,7 +77,6 @@ describe("domain defaults", () => {
       docs: "https://docs.example.test",
       design: "https://design.example.test",
       observatoryCdn: "https://cdn.example.test",
-      frozenUi: "https://frozen.example.test",
     });
   });
 });

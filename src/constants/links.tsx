@@ -93,15 +93,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
     description:
       "The first version of the backup tool, kept frozen as it shipped.",
   },
-  {
-    name: "Frozen UI",
-    platform: "site",
-    tag: "Archive",
-    username: host(SUBDOMAINS.frozenUi),
-    url: SUBDOMAINS.frozenUi,
-    category: "projects",
-    description: "My old portfolio, frozen so you can see where I started.",
-  },
   // Social
   {
     name: "Instagram",

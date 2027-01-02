@@ -43,8 +43,7 @@ describe("clickEventFor", () => {
       ["https://www.youtube.com/@Shardendu_Mishra", "youtube"],
       ["https://leetcode.com/u/someone", "leetcode"],
       [`https://docs.${HOST}/`, "own_site"],
-      ["https://github.mishrashardendu22.is-a.dev/", "own_site"],
-      ["https://shardendu.is-a.dev/", "own_site"],
+      ["https://github.mishrashardendu22.dev/", "own_site"],
       ["https://example.com/", "other"],
     ];
     for (const [href, destination] of cases) {

@@ -4,7 +4,7 @@
 ## Overview
 - Website: https://mishrashardendu22.dev
 - Blog: https://blog.mishrashardendu22.dev
-- Systems Lab: https://github.mishrashardendu22.is-a.dev
+- Systems Lab: https://github.mishrashardendu22.dev
 - Documentation: https://holdfast-docs.mishrashardendu22.dev
 - GitHub: https://github.com/MishraShardendu22
 - LinkedIn: https://www.linkedin.com/in/mishrashardendu22/

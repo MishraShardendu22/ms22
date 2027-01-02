@@ -65,8 +65,7 @@ vercel --prod
 
 ### Moving to a new domain
 
-The site moved from `mishrashardendu22.is-a.dev` to `mishrashardendu22.dev`.
-For a move like this:
+To move the site to another domain:
 
 1. Update `PRIMARY_DOMAIN` in `src/static/domains.ts` and the static files in
    `public/` that name the site (`llms.txt`, `humans.txt`). `sitemap.xml` and

@@ -7,9 +7,6 @@
 
 export const PRIMARY_DOMAIN = "mishrashardendu22.dev";
 
-/** The portfolio's previous address; only the frozen resume showcase is still served there. */
-export const LEGACY_DOMAIN = "mishrashardendu22.is-a.dev";
-
 const rawBaseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || `https://${PRIMARY_DOMAIN}`;
 const rawBackendUrl =
@@ -33,9 +30,8 @@ export const DomainName: string = (() => {
 })();
 
 /**
- * Sibling sites. Each default is a full URL for a host that is live today, so a
- * site that has not moved to PRIMARY_DOMAIN yet keeps its old address. Point one
- * at its new host with the env var, or change its default once that host serves.
+ * Sibling sites, each on its own PRIMARY_DOMAIN subdomain. An env var can point
+ * one somewhere else.
  */
 export const SUBDOMAINS = {
   blogs: process.env.NEXT_PUBLIC_BLOGS_URL || `https://blog.${PRIMARY_DOMAIN}`,
@@ -43,10 +39,10 @@ export const SUBDOMAINS = {
   holdfast:
     process.env.NEXT_PUBLIC_HOLDFAST_URL ||
     `https://holdfast.${PRIMARY_DOMAIN}`,
-  // Frozen resume showcase: stays on this host.
+  // Frozen resume showcase.
   github:
     process.env.NEXT_PUBLIC_GITHUB_BACKUP_URL ||
-    `https://github.${LEGACY_DOMAIN}`,
+    `https://github.${PRIMARY_DOMAIN}`,
   admin: process.env.NEXT_PUBLIC_ADMIN_URL || `https://admin.${PRIMARY_DOMAIN}`,
   // Holdfast product docs and the Observatory design system site.
   docs:
@@ -58,8 +54,6 @@ export const SUBDOMAINS = {
   observatoryCdn:
     process.env.NEXT_PUBLIC_OBSERVATORY_CDN_URL ||
     `https://observatory-cdn.${PRIMARY_DOMAIN}`,
-  frozenUi:
-    process.env.NEXT_PUBLIC_FROZEN_UI_URL || "https://shardendu.is-a.dev",
 } as const;
 
 export const InternalRoutes = {

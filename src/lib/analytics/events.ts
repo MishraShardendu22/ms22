@@ -1,4 +1,4 @@
-import { LEGACY_DOMAIN, PRIMARY_DOMAIN } from "@/static/domains";
+import { PRIMARY_DOMAIN } from "@/static/domains";
 
 /**
  * The named events this site sends (docs/ANALYTICS.md#events). They show
@@ -69,13 +69,11 @@ const HOST_DESTINATIONS: Record<string, LinkDestination> = {
   "leetcode.com": "leetcode",
 };
 
-const OWN_DOMAINS = [PRIMARY_DOMAIN, LEGACY_DOMAIN, "shardendu.is-a.dev"];
-
 function destinationForHost(host: string): LinkDestination {
   const bare = host.replace(/^www\./, "");
   const known = HOST_DESTINATIONS[bare];
   if (known) return known;
-  if (OWN_DOMAINS.some((d) => bare === d || bare.endsWith(`.${d}`))) {
+  if (bare === PRIMARY_DOMAIN || bare.endsWith(`.${PRIMARY_DOMAIN}`)) {
     return "own_site";
   }
   return "other";

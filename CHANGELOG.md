@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- The "Frozen UI" link in the footer, on `/links` and in the JSON-LD, with
+  `NEXT_PUBLIC_FROZEN_UI_URL`: it opened the same page as "GitHub Backup v1".
 - The "Source data" link on `/claude`. Its repository is private, so visitors got a 404.
 - The GitHub and "Raw" links and the `skills-sync` commands on `/skills` and the skill
   pages, and the `/skills/cli` guide, which now redirects to `/skills`. They need the
@@ -63,19 +65,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   turned on, it moves only when the page scrolls. The particles are drawn with
   WebGL, and the surfaces that always sit over them no longer blur what is behind.
 - The blog and admin panel defaults moved to `blog.mishrashardendu22.dev` and
-  `admin.mishrashardendu22.dev` (both served with TLS now); the old
-  `blogs.`/`admin.mishrashardendu22.is-a.dev` hosts become permanent redirects.
-  Only the frozen GitHub Backup showcase and `shardendu.is-a.dev` stay on is-a.dev.
-- The portfolio moved from `mishrashardendu22.is-a.dev` to `mishrashardendu22.dev`.
+  `admin.mishrashardendu22.dev` (both served with TLS now).
+- The portfolio moved to `mishrashardendu22.dev`.
   `PRIMARY_DOMAIN`, the Docker and Compose `NEXT_PUBLIC_BASE_URL` defaults,
   `llms.txt`, `humans.txt`, `package.json` and the docs now name the new
   address, so the generated canonical tags, `sitemap.xml` and `robots.txt`
   point search engines at it. On Vercel, `NEXT_PUBLIC_BASE_URL` overrides
   `PRIMARY_DOMAIN`: it must be `https://mishrashardendu22.dev` (or unset) for
   the live output to change.
-- Sibling sites keep explicit defaults for hosts that are live today: the blog,
-  admin panel, Observatory CDN and the GitHub Backup showcase stay on
-  `*.mishrashardendu22.is-a.dev`; docs and the design system now link to
+- Every sibling site, the GitHub Backup showcase included, is linked on
+  `*.mishrashardendu22.dev`; docs and the design system link to
   `holdfast-docs.mishrashardendu22.dev` and `holdfast-design.mishrashardendu22.dev`.
   Each still follows its `NEXT_PUBLIC_*_URL` override.
 - The navigation's Blog link is built from `SUBDOMAINS.blogs`, so it follows
@@ -85,6 +84,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- The "Frozen UI" link in the footer, on `/links` and in the JSON-LD, with
+  `NEXT_PUBLIC_FROZEN_UI_URL`: it opened the same page as "GitHub Backup v1".
 - `public/sitemap.xml` and `public/robots.txt`. They were never served: the
   `src/app/sitemap.ts` and `src/app/robots.ts` routes take precedence, and the
   static copies had drifted (10 URLs instead of every detail page, no

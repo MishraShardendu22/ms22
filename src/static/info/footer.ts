@@ -80,12 +80,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         icon: "Observatory",
         external: true,
       },
-      {
-        label: "Frozen UI",
-        url: SUBDOMAINS.frozenUi,
-        icon: "Package",
-        external: true,
-      },
     ],
   },
   {
